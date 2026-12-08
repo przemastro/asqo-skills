@@ -1,2 +1,23 @@
-# asqo-skills
-Reusable QA skills and workflows for ASQO. Public catalog and prototype contract for remote skill discovery.
+# ASQO Skills
+
+Reusable QA skills and declarative workflows for the QA Assistant / Orchestrator.
+
+The Orchestrator reads these files, validates their contracts, and pins the exact repository revision for each run. Skills describe bounded QA procedures. Workflows compose skills, gates, retries, budgets, and stop conditions. Neither skills nor workflows decide whether a human approval gate has passed.
+
+## Structure
+
+- catalog.yaml — discoverable skills, workflows, and runtime actions.
+- skills/<skill-id>/SKILL.md — concise procedure, inputs, outputs, capabilities, and side-effect requirements.
+- workflows/*.yaml — levelled diagnostic and smoke-test plans.
+- schemas/ — contracts used by the source loader.
+- proposals/ — reviewed suggestions for future skill/workflow changes.
+
+## Runtime rules
+
+1. Load a repository ref and validate its files before planning.
+2. Pin skill and workflow versions in the run record.
+3. Keep application-specific findings and test history in the application's QA knowledge source, not in reusable skill files.
+4. Record lessons learned as suggestions linked to evidence. Never mutate this repository during a run.
+5. Apply skill changes through a separate maintenance process and review them before merging.
+
+See the catalog.yaml file and the Orchestrator architecture contract at https://github.com/przemastro/Sandbox/tree/master/docs/architecture.
