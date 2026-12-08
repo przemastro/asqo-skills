@@ -7,7 +7,7 @@ The Orchestrator reads these files, validates their contracts, and pins the exac
 ## Structure
 
 - catalog.yaml — discoverable skills, workflows, and runtime actions.
-- skills/<skill-id>/SKILL.md — concise procedure, inputs, outputs, capabilities, and side-effect requirements.
+- skills/skill-name/SKILL.md — concise procedure, inputs, outputs, capabilities, and side-effect requirements.
 - workflows/*.yaml — levelled diagnostic and smoke-test plans.
 - schemas/ — contracts used by the source loader.
 - proposals/ — reviewed suggestions for future skill/workflow changes.
