@@ -1,0 +1,54 @@
+catalog_version: 1
+repository: przemastro/asqo-skills
+skills:
+  - id: app-inspector
+    version: 0.1.0
+    path: skills/app-inspector/SKILL.md
+    description: Explore an application and produce a structured, evidence-linked application map.
+    inputs: [target, environment, mission_scope, optional_qa_knowledge]
+    outputs: [application_map, evidence_links, access_gaps]
+    capabilities: [screen_inspection, browser_dom_or_accessibility, device_accessibility]
+    side_effects: [read, browser_action, device_action]
+  - id: test-plan-designer
+    version: 0.1.0
+    path: skills/test-plan-designer/SKILL.md
+    description: Convert application context and goals into a risk-based functional and non-functional test plan.
+    inputs: [application_map, requirements, qa_knowledge]
+    outputs: [risk_ranked_plan, scenarios, coverage_gaps]
+    capabilities: [text_reasoning, knowledge_retrieval]
+    side_effects: [read, file_write]
+  - id: gherkin-to-appium
+    version: 0.1.0
+    path: skills/gherkin-to-appium/SKILL.md
+    description: Convert approved Gherkin scenarios into maintainable Appium automation.
+    inputs: [approved_gherkin, appium_project, locator_evidence]
+    outputs: [test_implementation, scenario_mapping, assumptions]
+    capabilities: [code_authoring, repository_read]
+    side_effects: [read, file_write]
+  - id: appium-self-heal
+    version: 0.1.0
+    path: skills/appium-self-heal/SKILL.md
+    description: Diagnose a broken Appium locator and propose an evidence-backed repair for review.
+    inputs: [failure, test_source, current_screen_evidence]
+    outputs: [failure_classification, locator_proposal, confidence]
+    capabilities: [test_log_read, screen_inspection, optional_code_authoring]
+    side_effects: [read, file_write]
+workflows:
+  - id: diagnostic-level-1
+    version: 0.1.0
+    path: workflows/diagnostic-level-1.yaml
+  - id: diagnostic-level-2
+    version: 0.1.0
+    path: workflows/diagnostic-level-2.yaml
+  - id: smoke-run
+    version: 0.1.0
+    path: workflows/smoke-run.yaml
+runtime_actions:
+  - id: orchestrator.approval-gate
+    description: Pause the run and record a human decision.
+  - id: orchestrator.load-approved-context
+    description: Load approved application map, requirements, and knowledge.
+  - id: runtime.approved-test-runner
+    description: Execute approved tests using a connected runner or adapter.
+  - id: orchestrator.evidence-report
+    description: Build a report from run events and evidence references.
