@@ -1,0 +1,34 @@
+id: smoke-run
+version: 0.1.0
+purpose: Execute an approved smoke subset and return evidence-linked results.
+inputs:
+  - approved-scenarios
+  - target
+  - environment
+  - adapter
+steps:
+  - id: verify-run-scope
+    use: orchestrator.approval-gate
+    approval: required-before-execution
+  - id: execute-smoke
+    use: runtime.approved-test-runner
+    when: scope-approved
+    retry:
+      max_attempts: 1
+      on:
+        - transient-adapter-unavailable
+    budget:
+      max_duration_minutes: 30
+      max_model_calls: 20
+  - id: diagnose-locator-failure
+    use: appium-self-heal
+    when: reproducible-locator-failure
+  - id: report-results
+    use: orchestrator.evidence-report
+exit_conditions:
+  - each-selected-scenario-has-a-result
+  - each-failure-has-evidence-or-an-explicit-evidence-gap
+stop_conditions:
+  - target-is-production
+  - test-data-scope-is-not-approved
+  - adapter-reports-an-unapproved-action

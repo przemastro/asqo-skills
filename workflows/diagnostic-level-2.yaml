@@ -1,0 +1,21 @@
+id: diagnostic-level-2
+version: 0.1.0
+purpose: Build a risk-based functional and non-functional test plan from approved application context.
+inputs:
+  - approved-application-map
+  - requirements
+  - qa-knowledge
+steps:
+  - id: load-context
+    use: orchestrator.load-approved-context
+  - id: design-plan
+    use: test-plan-designer
+  - id: approve-plan
+    use: orchestrator.approval-gate
+    approval: required-before-test-execution-or-external-write
+exit_conditions:
+  - scenarios-have-requirement-or-risk-traceability
+  - critical-coverage-gaps-are-visible
+stop_conditions:
+  - material-requirement-is-ambiguous
+  - source-context-is-stale-or-untrusted

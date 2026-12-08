@@ -1,0 +1,29 @@
+id: diagnostic-level-1
+version: 0.1.0
+purpose: Map an application and its visible behavior through bounded exploratory testing.
+inputs:
+  - target
+  - environment
+  - mission_scope
+steps:
+  - id: load-context
+    use: app-inspector
+  - id: approve-exploration-scope
+    use: orchestrator.approval-gate
+    approval: required-before-actions
+  - id: explore-and-map
+    use: app-inspector
+    when: scope-approved
+    budget:
+      max_duration_minutes: 60
+      max_model_calls: 80
+  - id: review-map
+    use: orchestrator.approval-gate
+    approval: required-before-saving-baseline
+exit_conditions:
+  - primary-navigation-is-mapped
+  - critical-visible-journeys-have-evidence
+stop_conditions:
+  - target-or-environment-is-uncertain
+  - action-exceeds-approved-scope
+  - human-input-required
