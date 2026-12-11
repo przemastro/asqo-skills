@@ -1,11 +1,11 @@
 {
   "id": "android-stories",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "purpose": "Run structured Android stories with a human gate.",
   "steps": [
     {
       "id": "load",
-      "use": "story-loader",
+      "use": "orchestrator.load-stories",
       "title": "Load stories",
       "input": "files",
       "output": "stories"
