@@ -1,0 +1,9 @@
+{
+  "id": "story-loader",
+  "version": "1.0.0",
+  "entry": "run.js",
+  "input": "files",
+  "output": "stories",
+  "runtime": "isolated-js-v1",
+  "capabilities": []
+}

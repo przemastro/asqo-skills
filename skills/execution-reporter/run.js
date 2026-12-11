@@ -1,0 +1,5 @@
+async function run({rows,revision,appRevision}) {
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ return '<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QA report</title><style>body{color:#dae7ee;background:#101923;font:16px/1.55 system-ui;max-width:880px;margin:auto;padding:24px;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#192939;padding:15px}img{max-width:340px;width:100%}.Pass{color:#79dfba}.Fail{color:#ff919e}article{border-top:1px solid #497282}</style><h1>Android · QA report</h1><p>Skills '+esc(revision)+'<br>Stories '+esc(appRevision)+'</p><h2>'+rows.filter(r=>r.result==='Pass').length+' / '+rows.length+' passed</h2>'+
+ rows.map(r=>'<article><h2 class="'+esc(r.result)+'">'+esc(r.result)+' · '+esc(r.file)+'</h2>'+esc(r.at)+'<pre>'+esc(r.scenario)+'</pre><pre>'+esc(r.note)+'</pre>'+(r.image?'<img alt="Result" src="'+esc(r.image)+'">':'')+'</article>').join('')+'</html>';
+}

@@ -33,7 +33,42 @@ skills:
     outputs: [failure_classification, locator_proposal, confidence]
     capabilities: [test_log_read, screen_inspection, optional_code_authoring]
     side_effects: [read, file_write]
+  - id: story-loader
+    version: 1.0.0
+    path: skills/story-loader/SKILL.md
+    description: Load UTF-8 Markdown stories and keep source attribution.
+    inputs: [files]
+    outputs: [stories]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: story-to-gherkin
+    version: 1.0.0
+    path: skills/story-to-gherkin/SKILL.md
+    description: Convert explicit Given, When and Then acceptance criteria to reviewable scenarios.
+    inputs: [stories]
+    outputs: [drafts]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: android-scenario-runner
+    version: 1.0.0
+    path: skills/android-scenario-runner/SKILL.md
+    description: Check approved Szlak QA route scenarios on Android and collect result evidence.
+    inputs: [approved]
+    outputs: [results]
+    capabilities: [isolated_js, device_accessibility]
+    side_effects: [read, device_action]
+  - id: execution-reporter
+    version: 1.0.0
+    path: skills/execution-reporter/SKILL.md
+    description: Render verified execution records as an offline HTML report.
+    inputs: [results]
+    outputs: [report]
+    capabilities: [isolated_js]
+    side_effects: [read]
 workflows:
+  - id: android-stories
+    version: 1.0.0
+    path: workflows/android-stories.json
   - id: diagnostic-level-1
     version: 0.1.0
     path: workflows/diagnostic-level-1.yaml

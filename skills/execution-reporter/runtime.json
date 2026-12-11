@@ -1,0 +1,9 @@
+{
+  "id": "execution-reporter",
+  "version": "1.0.0",
+  "entry": "run.js",
+  "input": "results",
+  "output": "report",
+  "runtime": "isolated-js-v1",
+  "capabilities": []
+}

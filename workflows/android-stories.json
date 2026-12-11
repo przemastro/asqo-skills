@@ -1,0 +1,50 @@
+{
+  "id": "android-stories",
+  "version": "1.0.0",
+  "purpose": "Run structured Android stories with a human gate.",
+  "steps": [
+    {
+      "id": "load",
+      "use": "story-loader",
+      "title": "Load stories",
+      "input": "files",
+      "output": "stories"
+    },
+    {
+      "id": "prepare",
+      "use": "story-to-gherkin",
+      "title": "Prepare Gherkin",
+      "input": "stories",
+      "output": "drafts"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "title": "Review & approve",
+      "input": "drafts",
+      "output": "approved"
+    },
+    {
+      "id": "execute",
+      "use": "android-scenario-runner",
+      "title": "Execute scenarios",
+      "input": "approved",
+      "output": "results"
+    },
+    {
+      "id": "report",
+      "use": "execution-reporter",
+      "title": "Execution report",
+      "input": "results",
+      "output": "report"
+    }
+  ],
+  "exit_conditions": [
+    "report available"
+  ],
+  "stop_conditions": [
+    "missing capability",
+    "rejected",
+    "unverified target"
+  ]
+}

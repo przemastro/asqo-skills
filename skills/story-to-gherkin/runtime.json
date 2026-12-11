@@ -1,0 +1,9 @@
+{
+  "id": "story-to-gherkin",
+  "version": "1.0.0",
+  "entry": "run.js",
+  "input": "stories",
+  "output": "drafts",
+  "runtime": "isolated-js-v1",
+  "capabilities": []
+}

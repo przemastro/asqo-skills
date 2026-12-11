@@ -21,3 +21,7 @@ The Orchestrator reads these files, validates their contracts, and pins the exac
 5. Apply skill changes through a separate maintenance process and review them before merging.
 
 See the catalog.yaml file and the Orchestrator architecture contract at https://github.com/przemastro/Sandbox/tree/master/docs/architecture.
+
+## Android stories
+
+`workflows/android-stories.json` describes the five stages. Each executable skill has a runtime.json contract and a run.js entry. Android actions require review and a separate launch. Start Szlak QA 0.2.0 in the foreground on its default route. The first runner supports QA-101 and QA-102. Unstructured prose and arbitrary UI actions are unsupported. Reports and features are downloaded explicitly. Runtime modules receive no GitHub credentials.
