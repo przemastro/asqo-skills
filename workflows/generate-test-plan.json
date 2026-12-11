@@ -1,0 +1,29 @@
+{
+  "id": "generate-test-plan",
+  "version": "1.0.0",
+  "purpose": "Generate plan",
+  "steps": [
+    {
+      "id": "plan",
+      "title": "Generate plan",
+      "use": "test-plan-designer",
+      "input": "context",
+      "output": "plan"
+    },
+    {
+      "id": "review",
+      "title": "Review & approve",
+      "use": "orchestrator.approval-gate",
+      "input": "plan",
+      "output": "approved-plan"
+    }
+  ],
+  "exit_conditions": [
+    "approved-plan available"
+  ],
+  "stop_conditions": [
+    "missing capability",
+    "rejected",
+    "unverified target"
+  ]
+}

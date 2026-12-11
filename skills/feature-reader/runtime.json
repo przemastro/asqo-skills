@@ -1,0 +1,9 @@
+{
+  "id": "feature-reader",
+  "version": "1.0.0",
+  "entry": "run.js",
+  "input": "files",
+  "output": "approved",
+  "runtime": "isolated-js-v1",
+  "capabilities": []
+}

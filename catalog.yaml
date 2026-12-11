@@ -65,7 +65,21 @@ skills:
     outputs: [report]
     capabilities: [isolated_js]
     side_effects: [read]
+  - id: feature-reader
+    version: 1.0.0
+    path: skills/feature-reader/SKILL.md
+    description: Load approved feature scenarios.
+    inputs: [files]
+    outputs: [approved]
+    capabilities: [isolated_js]
+    side_effects: [read]
 workflows:
+  - id: run-gherkin
+    version: 1.0.0
+    path: workflows/run-gherkin.json
+  - id: generate-test-plan
+    version: 1.0.0
+    path: workflows/generate-test-plan.json
   - id: android-stories
     version: 1.0.0
     path: workflows/android-stories.json

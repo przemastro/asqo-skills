@@ -1,0 +1,9 @@
+{
+  "id": "test-plan-designer",
+  "version": "1.0.0",
+  "entry": "run.js",
+  "input": "context",
+  "output": "plan",
+  "runtime": "isolated-js-v1",
+  "capabilities": []
+}

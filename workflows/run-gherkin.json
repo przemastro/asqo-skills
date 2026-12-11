@@ -1,0 +1,36 @@
+{
+  "id": "run-gherkin",
+  "version": "1.0.0",
+  "purpose": "Load approved features",
+  "steps": [
+    {
+      "id": "load",
+      "title": "Load approved features",
+      "use": "feature-reader",
+      "input": "files",
+      "output": "approved"
+    },
+    {
+      "id": "execute",
+      "use": "android-scenario-runner",
+      "title": "Execute scenarios",
+      "input": "approved",
+      "output": "results"
+    },
+    {
+      "id": "report",
+      "use": "execution-reporter",
+      "title": "Execution report",
+      "input": "results",
+      "output": "report"
+    }
+  ],
+  "exit_conditions": [
+    "report available"
+  ],
+  "stop_conditions": [
+    "missing capability",
+    "rejected",
+    "unverified target"
+  ]
+}
