@@ -17,7 +17,7 @@ async function run(scenarios,device) {
   const steps=scenario.split('\n').slice(1).map(clean).filter(Boolean);
   const via=steps.some(s=>s==='When w polu „Przez” wybieram „Skrzyczne”');
   const target=steps.find(s=>s.startsWith('Then '))?.match(/^Then widzę dystans (\d+,\d km) i czas (\d+ godz\. \d+ min)$/);
-  const path=steps.find(s=>s.startsWith('And trasa prowadzi kolejno przez '))?.split('przez ')[1]?.split(', ');
+  const path=steps.find(s=>s.startsWith('And trasa prowadzi kolejno przez '))?.split('przez ')[1]?.split(/, | i /).map(s=>s==='Szyndzielnię'?'Szyndzielnia':s);
   const alt=steps.find(s=>s.startsWith('And drugi wariant ma '))?.slice('And drugi wariant ma '.length);
   const allowed=[
    /^Given otwieram Szlak QA i ustawiam start „Żywiec” oraz cel „Szyndzielnia”$/,
@@ -27,7 +27,7 @@ async function run(scenarios,device) {
    /^(When|And) wybieram „Oblicz trasę”$/,
    /^Then widzę dystans /,/^And trasa prowadzi kolejno przez /,/^And drugi wariant ma /
   ];
-  if(!target||!path||!steps[0]?.startsWith('Given ')||!steps.some(s=>s.endsWith('wybieram „Oblicz trasę”'))||steps.some(s=>!allowed.some(re=>re.test(s))))
+  if(!target||!path||steps.filter(s=>/^Then /.test(s)).length!==1||steps.filter(s=>s.startsWith('And trasa')).length!==1||steps.length!==(via?5:6)||!steps[0]?.startsWith('Given ')||!steps.some(s=>s.endsWith('wybieram „Oblicz trasę”'))||steps.some(s=>!allowed.some(re=>re.test(s))))
    throw Error('Unsupported steps. This runner supports the two Szlak QA route scenarios only.');
   let nodes=await inspect();
   if(!has(nodes,'Oblicz trasę') && nodes.some(s=>/Najkrótsza w demo|Drugi wariant|Zmień trasę/.test(s))){
