@@ -1,14 +1,6 @@
 catalog_version: 1
 repository: przemastro/asqo-skills
 skills:
-  - id: app-inspector
-    version: 0.1.0
-    path: skills/app-inspector/SKILL.md
-    description: Explore an application and produce a structured, evidence-linked application map.
-    inputs: [target, environment, mission_scope, optional_qa_knowledge]
-    outputs: [application_map, evidence_links, access_gaps]
-    capabilities: [screen_inspection, browser_dom_or_accessibility, device_accessibility]
-    side_effects: [read, browser_action, device_action]
   - id: test-plan-designer
     version: 0.1.0
     path: skills/test-plan-designer/SKILL.md
@@ -16,22 +8,6 @@ skills:
     inputs: [application_map, requirements, qa_knowledge]
     outputs: [risk_ranked_plan, scenarios, coverage_gaps]
     capabilities: [text_reasoning, knowledge_retrieval]
-    side_effects: [read, file_write]
-  - id: gherkin-to-appium
-    version: 0.1.0
-    path: skills/gherkin-to-appium/SKILL.md
-    description: Convert approved Gherkin scenarios into maintainable Appium automation.
-    inputs: [approved_gherkin, appium_project, locator_evidence]
-    outputs: [test_implementation, scenario_mapping, assumptions]
-    capabilities: [code_authoring, repository_read]
-    side_effects: [read, file_write]
-  - id: appium-self-heal
-    version: 0.1.0
-    path: skills/appium-self-heal/SKILL.md
-    description: Diagnose a broken Appium locator and propose an evidence-backed repair for review.
-    inputs: [failure, test_source, current_screen_evidence]
-    outputs: [failure_classification, locator_proposal, confidence]
-    capabilities: [test_log_read, screen_inspection, optional_code_authoring]
     side_effects: [read, file_write]
   - id: story-loader
     version: 1.0.0
@@ -49,14 +25,6 @@ skills:
     outputs: [drafts]
     capabilities: [isolated_js]
     side_effects: [read]
-  - id: android-scenario-runner
-    version: 1.0.0
-    path: skills/android-scenario-runner/SKILL.md
-    description: Check approved Szlak QA route scenarios on Android and collect result evidence.
-    inputs: [approved]
-    outputs: [results]
-    capabilities: [isolated_js, device_accessibility]
-    side_effects: [read, device_action]
   - id: execution-reporter
     version: 1.0.0
     path: skills/execution-reporter/SKILL.md

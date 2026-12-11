@@ -1,6 +1,6 @@
 # ASQO Skills
 
-Reusable QA skills and declarative workflows for the QA Assistant / Orchestrator.
+Analysis skills and declarative workflows for the QA Assistant / Orchestrator. For workflows that use action skills, add both this repository and [asqo-action-skills](https://github.com/przemastro/asqo-action-skills) in Connect → Sources as skills and workflows sources.
 
 The Orchestrator reads these files, validates their contracts, and pins the exact repository revision for each run. Skills describe bounded QA procedures. Workflows compose skills, gates, retries, budgets, and stop conditions. Neither skills nor workflows decide whether a human approval gate has passed.
 
