@@ -1,9 +1,11 @@
 {
   "id": "story-loader",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "run.js",
   "input": "files",
   "output": "stories",
   "runtime": "isolated-js-v1",
-  "capabilities": []
+  "capabilities": [
+    "story-repository-read"
+  ]
 }
