@@ -10,12 +10,12 @@ skills:
     capabilities: [text_reasoning, knowledge_retrieval]
     side_effects: [read, file_write]
   - id: story-loader
-    version: 1.0.0
+    version: 1.1.0
     path: skills/story-loader/SKILL.md
-    description: Load UTF-8 Markdown stories and keep source attribution.
-    inputs: [files]
+    description: Load Jira-style Markdown stories from the selected application repository or local files.
+    inputs: [files_or_repository]
     outputs: [stories]
-    capabilities: [isolated_js]
+    capabilities: [isolated_js, story_repository_read]
     side_effects: [read]
   - id: story-to-gherkin
     version: 1.0.0
