@@ -1,29 +1,20 @@
 {
   "id": "generate-test-plan",
-  "version": "1.0.0",
-  "purpose": "Generate plan",
+  "version": "1.1.0",
+  "purpose": "Draft only. Review gaps and approve before any external use.",
   "steps": [
     {
-      "id": "plan",
-      "title": "Generate plan",
+      "id": "test-plan-designer",
       "use": "test-plan-designer",
       "input": "context",
       "output": "plan"
     },
     {
-      "id": "review",
-      "title": "Review & approve",
+      "id": "approve",
       "use": "orchestrator.approval-gate",
       "input": "plan",
-      "output": "approved-plan"
+      "output": "approved-plan",
+      "question": "Review risks and coverage gaps. Approve this draft?"
     }
-  ],
-  "exit_conditions": [
-    "approved-plan available"
-  ],
-  "stop_conditions": [
-    "missing capability",
-    "rejected",
-    "unverified target"
   ]
 }

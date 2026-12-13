@@ -1,0 +1,33 @@
+{
+  "id": "smoke-run",
+  "version": "1.1.0",
+  "purpose": "Stop on rejection, missing capabilities or unverified target. Finish with a report.",
+  "steps": [
+    {
+      "id": "feature-reader",
+      "use": "feature-reader",
+      "input": "files",
+      "output": "scenarios",
+      "scope": "smoke"
+    },
+    {
+      "id": "approve",
+      "use": "orchestrator.approval-gate",
+      "input": "scenarios",
+      "output": "approved",
+      "question": "Approve these exact scenarios on the selected Android target?"
+    },
+    {
+      "id": "android-scenario-runner",
+      "use": "android-scenario-runner",
+      "input": "approved",
+      "output": "results"
+    },
+    {
+      "id": "execution-reporter",
+      "use": "execution-reporter",
+      "input": "results",
+      "output": "report"
+    }
+  ]
+}

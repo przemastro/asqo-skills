@@ -39,3 +39,5 @@ description: Turn an application map, product requirements, and QA knowledge int
 ## Stop conditions
 
 Do not present assumptions as requirements. Pause if the target release, user role, or acceptance criteria materially change the plan.
+
+Runtime 1.1 accepts {files: [{file, text}], map, knowledge: string[]}. It produces a deterministic Markdown draft. Priorities and integer boundaries are suggestions. Flag partial coverage. Ask QA to confirm assumptions before execution.

@@ -1,6 +1,6 @@
 {
   "id": "test-plan-designer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "run.js",
   "input": "context",
   "output": "plan",

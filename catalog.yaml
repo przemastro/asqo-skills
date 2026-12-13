@@ -2,23 +2,23 @@ catalog_version: 1
 repository: przemastro/asqo-skills
 skills:
   - id: test-plan-designer
-    version: 0.1.0
+    version: 1.1.0
     path: skills/test-plan-designer/SKILL.md
     description: Convert application context and goals into a risk-based functional and non-functional test plan.
-    inputs: [application_map, requirements, qa_knowledge]
-    outputs: [risk_ranked_plan, scenarios, coverage_gaps]
-    capabilities: [text_reasoning, knowledge_retrieval]
-    side_effects: [read, file_write]
+    inputs: [context]
+    outputs: [plan]
+    capabilities: [isolated_js]
+    side_effects: [read]
   - id: story-loader
     version: 1.1.0
     path: skills/story-loader/SKILL.md
     description: Load Jira-style Markdown stories from the selected application repository or local files.
-    inputs: [files_or_repository]
+    inputs: [files]
     outputs: [stories]
-    capabilities: [isolated_js, story_repository_read]
+    capabilities: [isolated_js, story-repository-read]
     side_effects: [read]
   - id: story-to-gherkin
-    version: 1.0.0
+    version: 1.1.0
     path: skills/story-to-gherkin/SKILL.md
     description: Convert explicit Given, When and Then acceptance criteria to reviewable scenarios.
     inputs: [stories]
@@ -26,7 +26,7 @@ skills:
     capabilities: [isolated_js]
     side_effects: [read]
   - id: execution-reporter
-    version: 1.0.0
+    version: 1.0.1
     path: skills/execution-reporter/SKILL.md
     description: Render verified execution records as an offline HTML report.
     inputs: [results]
@@ -34,32 +34,32 @@ skills:
     capabilities: [isolated_js]
     side_effects: [read]
   - id: feature-reader
-    version: 1.0.0
+    version: 2.0.0
     path: skills/feature-reader/SKILL.md
-    description: Load approved feature scenarios.
+    description: Select tagged scenarios for human review.
     inputs: [files]
-    outputs: [approved]
+    outputs: [scenarios]
     capabilities: [isolated_js]
     side_effects: [read]
 workflows:
   - id: run-gherkin
-    version: 1.0.0
+    version: 1.1.0
     path: workflows/run-gherkin.json
   - id: generate-test-plan
-    version: 1.0.0
+    version: 1.1.0
     path: workflows/generate-test-plan.json
   - id: android-stories
-    version: 1.0.0
+    version: 1.2.0
     path: workflows/android-stories.json
   - id: diagnostic-level-1
-    version: 0.1.0
-    path: workflows/diagnostic-level-1.yaml
+    version: 1.1.0
+    path: workflows/diagnostic-level-1.json
   - id: diagnostic-level-2
-    version: 0.1.0
-    path: workflows/diagnostic-level-2.yaml
+    version: 1.1.0
+    path: workflows/diagnostic-level-2.json
   - id: smoke-run
-    version: 0.1.0
-    path: workflows/smoke-run.yaml
+    version: 1.1.0
+    path: workflows/smoke-run.json
 runtime_actions:
   - id: orchestrator.approval-gate
     description: Pause the run and record a human decision.

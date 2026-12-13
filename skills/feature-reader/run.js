@@ -1,26 +1,44 @@
 async function run({files,scope}){
+ if(!Array.isArray(files)||!files.length)throw Error('Provide feature files.');
+ const selected=files.flatMap(f=>parseFeature(f.text,scope,f.file||f.name||'feature'));
+ if(!selected.length||selected.length>30)throw Error('Choose 1–30 matching scenarios.');
+ return selected.map(row=>row.lines.join('\n'));
+}
+function parseFeature(text,scope,file){
+ const mode=String(scope||'').trim().toLowerCase();
+ if(!['sanity','smoke','regression','selected files'].includes(mode))throw Error('Choose Sanity, Smoke, Regression or Selected files.');
+ let tags=[],shared=[],current,header=false,phase=0;
  const rows=[];
- for(const {file,text} of files){
-  let featureTags=[],tags=[],current=null,hasFeature=false;
-  for(const raw of text.split(/\r?\n/)){
-   const line=raw.trim();
-   if(!line||line.startsWith('#'))continue;
-   if(line.startsWith('@')){tags.push(...line.split(/\s+/));continue}
-   if(/^Feature:/.test(line)){featureTags=tags;tags=[];hasFeature=true;current=null;continue}
-   if(/^Scenario:\s*\S/.test(line)){
-    current={file,name:line.slice(9).trim(),lines:[line],tags:[...featureTags,...tags]};rows.push(current);tags=[];continue
-   }
-   if(current&&/^(Given|When|Then|And|But)\s+\S/.test(line)){current.lines.push('  '+line);continue}
-   throw Error(file+' · Unsupported Gherkin line: '+line.slice(0,100));
+ const fail=msg=>{throw Error(file+' · '+msg)};
+ for(const raw of text.split(/\r?\n/)){
+  const line=raw.trim();
+  if(!line||line.startsWith('#'))continue;
+  if(line.startsWith('@')){
+   const add=line.toLowerCase().split(/\s+/);
+   if(add.some(t=>!/^@[^@\s]+$/.test(t)))fail('Invalid tags');
+   tags.push(...add);continue;
   }
-  if(!hasFeature)throw Error(file+' · Missing Feature header');
+  if(/^Feature:\s*\S/.test(line)){
+   if(header||current)fail('Unexpected Feature');
+   shared=tags;tags=[];header=true;continue;
+  }
+  if(/^Scenario:\s*\S/.test(line)){
+   if(!header&&mode!=='selected files')fail('Missing Feature header');
+   current={file,name:line.slice(9).trim(),lines:[line],tags:[...shared,...tags]};
+   tags=[];phase=0;rows.push(current);continue;
+  }
+  const op=line.match(/^(Given|When|Then|And|But)\s+\S/)?.[1];
+  if(!current||tags.length||!op)fail('Unsupported Gherkin line: '+line.slice(0,100));
+  const next=['','Given','When','Then'].indexOf(op);
+  if(next<0?!phase:next!==phase+1)fail('Expected Given, When, Then in order · '+current.name);
+  if(next>0)phase=next;
+  current.lines.push(line);
  }
- let selected=rows;
- if(scope==='sanity')selected=rows.filter(r=>r.tags.some(t=>['@sanity','@smoke'].includes(t.toLowerCase())));
- if(!selected.length)throw Error(scope==='sanity'?'No @sanity or @smoke scenarios. Tag a scenario or choose Selected files.':'No scenarios found.');
- if(selected.length>30)throw Error('Choose at most 30 scenarios.');
- return selected.map(({file,name,lines,tags})=>{
-  if(!['Given','When','Then'].every(k=>lines.some(l=>l.trim().startsWith(k+' '))))throw Error(file+' · Incomplete scenario: '+name);
-  return {file,name,tags,scenario:lines.join('\n')};
- });
+ if(tags.length)fail('Orphan tags');
+ if(!rows.length||rows.some(r=>!r.lines.some(l=>/^Then\s/.test(l))))fail('Missing or incomplete scenario');
+ return rows.filter(r=>matchesScope(r,mode));
+}
+function matchesScope(row,scope){
+ const mode=scope.toLowerCase();
+ return mode==='selected files'||row.tags.includes('@'+mode)||(mode==='sanity'&&row.tags.includes('@smoke'));
 }

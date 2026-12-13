@@ -1,0 +1,20 @@
+{
+  "id": "diagnostic-level-1",
+  "version": "1.1.0",
+  "purpose": "Start only on the approved Android target. Review map before reuse.",
+  "steps": [
+    {
+      "id": "app-inspector",
+      "use": "app-inspector",
+      "input": "selected-app",
+      "output": "application-map"
+    },
+    {
+      "id": "approve",
+      "use": "orchestrator.approval-gate",
+      "input": "application-map",
+      "output": "approved-map",
+      "question": "Review coverage and evidence. Approve this map?"
+    }
+  ]
+}

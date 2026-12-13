@@ -1,36 +1,32 @@
 {
   "id": "run-gherkin",
-  "version": "1.0.0",
-  "purpose": "Load approved features",
+  "version": "1.1.0",
+  "purpose": "Stop on rejection, missing capabilities or unverified target. Finish with a report.",
   "steps": [
     {
-      "id": "load",
-      "title": "Load approved features",
+      "id": "feature-reader",
       "use": "feature-reader",
       "input": "files",
-      "output": "approved"
+      "output": "scenarios"
     },
     {
-      "id": "execute",
+      "id": "approve",
+      "use": "orchestrator.approval-gate",
+      "input": "scenarios",
+      "output": "approved",
+      "question": "Approve these exact scenarios on the selected Android target?"
+    },
+    {
+      "id": "android-scenario-runner",
       "use": "android-scenario-runner",
-      "title": "Execute scenarios",
       "input": "approved",
       "output": "results"
     },
     {
-      "id": "report",
+      "id": "execution-reporter",
       "use": "execution-reporter",
-      "title": "Execution report",
       "input": "results",
       "output": "report"
     }
-  ],
-  "exit_conditions": [
-    "report available"
-  ],
-  "stop_conditions": [
-    "missing capability",
-    "rejected",
-    "unverified target"
   ]
 }

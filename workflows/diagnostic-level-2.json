@@ -1,0 +1,20 @@
+{
+  "id": "diagnostic-level-2",
+  "version": "1.1.0",
+  "purpose": "Draft only. Review gaps and approve before any external use.",
+  "steps": [
+    {
+      "id": "test-plan-designer",
+      "use": "test-plan-designer",
+      "input": "context",
+      "output": "plan"
+    },
+    {
+      "id": "approve",
+      "use": "orchestrator.approval-gate",
+      "input": "plan",
+      "output": "approved-plan",
+      "question": "Review risks and coverage gaps. Approve this draft?"
+    }
+  ]
+}
