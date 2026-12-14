@@ -1,0 +1,9 @@
+{
+  "id": "demo-missing-then",
+  "version": "1.0.0",
+  "entry": "run.js",
+  "runtime": "isolated-js-v1",
+  "capabilities": [],
+  "input": "stories",
+  "output": "drafts"
+}
