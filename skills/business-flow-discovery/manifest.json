@@ -1,0 +1,22 @@
+{
+  "id": "business-flow-discovery",
+  "version": "1.0.0",
+  "path": "skills/business-flow-discovery/SKILL.md",
+  "domain": "exploration",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Extract candidate user journeys from consecutive observed transitions.",
+  "inputs": [
+    "route-review"
+  ],
+  "outputs": [
+    "exploration-report"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

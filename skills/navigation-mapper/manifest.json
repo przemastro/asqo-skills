@@ -1,0 +1,22 @@
+{
+  "id": "navigation-mapper",
+  "version": "1.0.0",
+  "path": "skills/navigation-mapper/SKILL.md",
+  "domain": "exploration",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Build an evidence-linked directed graph from one application map.",
+  "inputs": [
+    "application-map"
+  ],
+  "outputs": [
+    "navigation-graph"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

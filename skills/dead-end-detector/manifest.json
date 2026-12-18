@@ -1,0 +1,22 @@
+{
+  "id": "dead-end-detector",
+  "version": "1.0.0",
+  "path": "skills/dead-end-detector/SKILL.md",
+  "domain": "exploration",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Flag potential terminal views and repeated self transitions with supporting observations.",
+  "inputs": [
+    "coverage-review"
+  ],
+  "outputs": [
+    "route-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

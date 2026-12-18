@@ -1,0 +1,9 @@
+{
+  "id": "dead-end-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "coverage-review",
+  "output": "route-review",
+  "capabilities": []
+}

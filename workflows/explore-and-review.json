@@ -1,0 +1,43 @@
+{
+  "id": "explore-and-review",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "exploratory-tester",
+      "use": "exploratory-tester",
+      "input": "selected-app",
+      "output": "application-map"
+    },
+    {
+      "id": "navigation-mapper",
+      "use": "navigation-mapper",
+      "input": "application-map",
+      "output": "navigation-graph"
+    },
+    {
+      "id": "unvisited-path-detector",
+      "use": "unvisited-path-detector",
+      "input": "navigation-graph",
+      "output": "coverage-review"
+    },
+    {
+      "id": "dead-end-detector",
+      "use": "dead-end-detector",
+      "input": "coverage-review",
+      "output": "route-review"
+    },
+    {
+      "id": "business-flow-discovery",
+      "use": "business-flow-discovery",
+      "input": "route-review",
+      "output": "exploration-report"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "exploration-report",
+      "output": "approved-exploration-report",
+      "question": "Review coverage, evidence and uncertainties. Approve this report for reuse?"
+    }
+  ]
+}

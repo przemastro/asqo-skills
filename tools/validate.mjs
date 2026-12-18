@@ -83,7 +83,7 @@ export function inspect(root) {
       continue;
     }
     assert(['VALIDATED','STABLE'].includes(maturity),id+' cannot be published');
-    const caps = {'app-inspector':['android-exploration'],'android-scenario-runner':['android'],'story-loader':['story-repository-read']}[id] ?? [];
+    const caps = {'exploratory-tester':['android-exploration'],'app-inspector':['android-exploration'],'android-scenario-runner':['android'],'story-loader':['story-repository-read']}[id] ?? [];
     assert.equal(action,caps.some(c=>c.startsWith('android')),id);
     assert.deepEqual(capabilities,['isolated_js',...caps]);
     assert.deepEqual(effects,action?['read','device_action']:['read']);
@@ -138,12 +138,12 @@ export function checkFlow(doc,runtime,local=false) {
         assert.equal(step.input,m.input);
         assert.equal(step.output,m.output);
         if (step.version) assert.equal(step.version,m.version);
-      } else assert(local && ['app-inspector','android-scenario-runner'].includes(step.use),'Unavailable '+step.use);
+      } else assert(local && ['app-inspector','exploratory-tester','android-scenario-runner'].includes(step.use),'Unavailable '+step.use);
       if (step.use==='android-scenario-runner') {
         assert.equal(previous?.use,'orchestrator.approval-gate');
         assert.equal(step.input,'approved');
       }
-      if (step.use==='app-inspector') assert.equal(previous,undefined);
+      if (['app-inspector','exploratory-tester'].includes(step.use)) assert.equal(previous,undefined);
     }
     previous=step;
   }

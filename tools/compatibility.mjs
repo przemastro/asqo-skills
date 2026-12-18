@@ -70,3 +70,33 @@ for(const doc of docs) {
 const runner=read('przemastro/asqo-action-skills',sha,'skills/android-scenario-runner/run.js');
 assert.equal(runner.trimEnd(),readFileSync(join(sandbox,'android-bridge/app/src/main/assets/scenario-skill.js'),'utf8').trimEnd());
 console.log('Android Bridge runner matches');
+
+// Exercise the real observation loop and preflight with a synthetic Android bridge.
+const {exploreScreens}=await load('model-exploration');
+const {preflight}=await load('contracts');
+const doc=docs.find(d=>d.id==='explore-and-review');
+const {blocks}=compileWorkflow(doc,{repo,sha,path:'workflows/explore-and-review.json'},catalog);
+const byKey=new Map([...catalog.values()].map(m=>[m.key,m]));
+assert.equal(preflight(blocks,byKey,{android:false}).errors.length,1);
+assert.deepEqual(preflight(blocks,byKey,{android:true}).errors,[]);
+const pkg='qa.synthetic.demo',report={packageName:pkg,runId:'trace',screens:[],steps:[]};
+let tapped=false;
+const bridge={connected:()=>true,target:{value:pkg},async command(op){
+  if(op==='tap'){assert(!tapped);tapped=true;return}
+  if(['select-app','prepare-scenario-app'].includes(op))return;
+  assert(['inspect','screen'].includes(op));
+  return {packageName:pkg,window:tapped?'Cart':'Main',originX:0,originY:0,width:400,height:400,
+    nodes:(tapped?['Empty']:['Cart','Help']).map((text,i)=>({text,id:String(i),enabled:true,clickable:!tapped,bounds:[0,0,50,50]}))};
+}};
+const signal=new AbortController().signal;
+let value={packageName:pkg};
+for(const step of doc.steps.slice(0,-1)){
+  const m=catalog.get(step.use);
+  value=await invoke(read(m.repo,sha,'skills/'+m.id+'/run.js'),value,m.capabilities.length?async(op,target)=>{
+    assert.equal(op,'explore');assert.equal(target,pkg);
+    return exploreScreens(bridge,report,async()=>tapped?'stop':'tap 0',signal,async()=>{});
+  }:undefined,signal);
+}
+assert.equal(value.flows[0].actions[0],'Cart');
+assert.equal(value.unvisited[0].label,'Help');
+console.log('Android preflight and exploration trace passed');

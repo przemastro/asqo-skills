@@ -1,0 +1,9 @@
+{
+  "id": "unvisited-path-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "navigation-graph",
+  "output": "coverage-review",
+  "capabilities": []
+}

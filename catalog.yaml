@@ -61,6 +61,66 @@ skills:
     outputs: [scenarios]
     capabilities: [isolated_js]
     side_effects: [read]
+  - id: navigation-mapper
+    version: 1.0.0
+    path: skills/navigation-mapper/SKILL.md
+    domain: exploration
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Build an evidence-linked directed graph from one application map.
+    inputs: [application-map]
+    outputs: [navigation-graph]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: unvisited-path-detector
+    version: 1.0.0
+    path: skills/unvisited-path-detector/SKILL.md
+    domain: exploration
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Identify observed controls without a recorded tap or confirmed destination.
+    inputs: [navigation-graph]
+    outputs: [coverage-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: dead-end-detector
+    version: 1.0.0
+    path: skills/dead-end-detector/SKILL.md
+    domain: exploration
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag potential terminal views and repeated self transitions with supporting observations.
+    inputs: [coverage-review]
+    outputs: [route-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: business-flow-discovery
+    version: 1.0.0
+    path: skills/business-flow-discovery/SKILL.md
+    domain: exploration
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Extract candidate user journeys from consecutive observed transitions.
+    inputs: [route-review]
+    outputs: [exploration-report]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: application-map-differ
+    version: 1.0.0
+    path: skills/application-map-differ/SKILL.md
+    domain: exploration
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare baseline and current observations of the same application.
+    inputs: [map-pair]
+    outputs: [map-diff]
+    capabilities: [isolated_js]
+    side_effects: [read]
 workflows:
   - id: run-gherkin
     version: 1.1.0
@@ -80,6 +140,12 @@ workflows:
   - id: smoke-run
     version: 1.1.0
     path: workflows/smoke-run.json
+  - id: explore-and-review
+    version: 1.0.0
+    path: workflows/explore-and-review.json
+  - id: compare-application-maps
+    version: 1.0.0
+    path: workflows/compare-application-maps.json
 runtime_actions:
   - id: orchestrator.approval-gate
     description: Pause the run and record a human decision.

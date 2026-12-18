@@ -1,0 +1,19 @@
+{
+  "id": "compare-application-maps",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "application-map-differ",
+      "use": "application-map-differ",
+      "input": "map-pair",
+      "output": "map-diff"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "map-diff",
+      "output": "approved-map-diff",
+      "question": "Review coverage, evidence and uncertainties. Approve this report for reuse?"
+    }
+  ]
+}

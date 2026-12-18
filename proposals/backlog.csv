@@ -26,12 +26,7 @@ end-to-end-designer,test-design,skill,3,PROPOSED
 regression-suite-designer,test-design,skill,6,PROPOSED
 smoke-suite-designer,test-design,skill,3,PROPOSED
 sanity-suite-designer,test-design,skill,3,PROPOSED
-navigation-mapper,exploration,skill,1,PROPOSED
-application-map-differ,exploration,skill,1,PROPOSED
-unvisited-path-detector,exploration,skill,1,PROPOSED
-business-flow-discovery,exploration,skill,1,PROPOSED
 application-behavior-modeler,exploration,skill,1,PROPOSED
-dead-end-detector,exploration,skill,1,PROPOSED
 openapi-analyzer,api,skill,10,PROPOSED
 api-test-designer,api,skill,10,PROPOSED
 api-breaking-change-detector,api,skill,10,PROPOSED

@@ -12,7 +12,9 @@ const runtime=new Map([...analysis.runtime,...action.runtime]);
 const story='# Search\nGiven app\nWhen find\nThen list';
 const scenario=story.replace('#','Scenario:');
 const files=[{file:'search.feature',text:'Feature: Search\n@smoke\n'+scenario+'\n@regression\n'+scenario.replace('Search','Other')}];
+const snapshot={packageName:'qa.demo',screens:[{window:'Shop',labels:['Cart']}]};
 const inputs={
+  'map-pair':{baseline:snapshot,current:{...snapshot,screens:[{window:'Shop',labels:['Order']}]}},
   files:{files,scope:'Regression'},
   context:{files:[{file:'cart.md',text:'# Cart\nFrom 1 to 50'}]},
   'selected-app':{packageName:'qa.demo'}
@@ -31,8 +33,10 @@ async function evaluate(doc,accept) {
     }
     const code=readFileSync(join(action.runtime.has(id)?actions:'.','skills',id,'run.js'),'utf8');
     if (id==='feature-reader' && step.scope) value={...value,scope:step.scope};
-    if (id==='app-inspector') {
-      value=await invoke(code,value,async()=>({packageName:'qa.demo',status:'completed',coverage:{partial:true},screens:[{nodes:[{text:'Cart'}]}]}));
+    if (['app-inspector','exploratory-tester'].includes(id)) {
+      value=await invoke(code,value,async()=>({packageName:'qa.demo',status:'completed',coverage:{partial:true},screens:[
+        {screenNumber:1,nodes:[{id:'a',text:'Cart',enabled:true,clickable:true},{id:'b',text:'Help',enabled:true,clickable:true}]},
+        {screenNumber:2,nodes:[{text:'Item'}]}],steps:[{screen:1,action:'tap a',label:'Cart'}]}));
       assert.equal(value.screens[0].labels[0],'Cart');
       assert(value.coverage.partial);
     } else if (id==='android-scenario-runner') {
@@ -53,6 +57,12 @@ async function evaluate(doc,accept) {
       assert.equal(taps,1);
     } else {
       value=await invoke(code,id==='execution-reporter'?{rows:value}:value);
+      if(id==='business-flow-discovery') {
+        assert.equal(value.flows[0].actions[0],'Cart');
+        assert.equal(value.unvisited[0].label,'Help');
+        assert.equal(value.deadEnds.candidates.length,0);
+      }
+      if(id==='application-map-differ') assert.equal(value.changed[0].added[0],'Order');
       if(id==='execution-reporter') assert.match(value,/1 \/ 1 passed/);
       if(id==='test-plan-designer') assert.match(value,/Cart/);
     }

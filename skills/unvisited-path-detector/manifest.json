@@ -1,0 +1,22 @@
+{
+  "id": "unvisited-path-detector",
+  "version": "1.0.0",
+  "path": "skills/unvisited-path-detector/SKILL.md",
+  "domain": "exploration",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Identify observed controls without a recorded tap or confirmed destination.",
+  "inputs": [
+    "navigation-graph"
+  ],
+  "outputs": [
+    "coverage-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

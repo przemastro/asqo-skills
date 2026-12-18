@@ -1,0 +1,22 @@
+{
+  "id": "application-map-differ",
+  "version": "1.0.0",
+  "path": "skills/application-map-differ/SKILL.md",
+  "domain": "exploration",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare baseline and current observations of the same application.",
+  "inputs": [
+    "map-pair"
+  ],
+  "outputs": [
+    "map-diff"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}
