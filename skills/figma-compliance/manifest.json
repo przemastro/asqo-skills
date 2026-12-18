@@ -1,0 +1,22 @@
+{
+  "id": "figma-compliance",
+  "version": "1.0.0",
+  "path": "skills/figma-compliance/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare exported flat design properties against measured UI tokens by stable element ID. No Figma access.",
+  "inputs": [
+    "design-pair"
+  ],
+  "outputs": [
+    "design-diff"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

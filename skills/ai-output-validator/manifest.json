@@ -1,0 +1,22 @@
+{
+  "id": "ai-output-validator",
+  "version": "1.0.0",
+  "path": "skills/ai-output-validator/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Check required top-level JSON field types and list unexpected keys separately.",
+  "inputs": [
+    "typed-object"
+  ],
+  "outputs": [
+    "output-violations"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

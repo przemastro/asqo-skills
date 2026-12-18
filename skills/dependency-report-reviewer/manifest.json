@@ -1,0 +1,22 @@
+{
+  "id": "dependency-report-reviewer",
+  "version": "1.0.0",
+  "path": "skills/dependency-report-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Summarize existing dependency scanner findings by severity and available remediation metadata. No scanning.",
+  "inputs": [
+    "dependency-findings"
+  ],
+  "outputs": [
+    "dependency-summary"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

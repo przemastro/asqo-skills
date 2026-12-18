@@ -1,0 +1,22 @@
+{
+  "id": "bug-detector",
+  "version": "1.0.0",
+  "path": "skills/bug-detector/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare exact scalar observations against explicit oracles. Separate missing evidence from mismatches.",
+  "inputs": [
+    "observed-checks"
+  ],
+  "outputs": [
+    "discrepancies"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

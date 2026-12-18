@@ -1,0 +1,22 @@
+{
+  "id": "security-checklist-reviewer",
+  "version": "1.0.0",
+  "path": "skills/security-checklist-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Reconcile supplied mandatory controls with evidence. A reported pass without a reference stays unverified.",
+  "inputs": [
+    "control-evidence"
+  ],
+  "outputs": [
+    "control-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

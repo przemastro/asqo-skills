@@ -1,0 +1,22 @@
+{
+  "id": "environment-drift-detector",
+  "version": "1.0.0",
+  "path": "skills/environment-drift-detector/SKILL.md",
+  "domain": "ci-cd",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare flat configuration snapshots and disclose only differing key names. Exclusions remain visible.",
+  "inputs": [
+    "config-pair"
+  ],
+  "outputs": [
+    "drift"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

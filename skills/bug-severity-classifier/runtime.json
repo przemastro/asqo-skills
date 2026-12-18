@@ -1,0 +1,9 @@
+{
+  "id": "bug-severity-classifier",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "defect-impact",
+  "output": "severity-proposal",
+  "capabilities": []
+}

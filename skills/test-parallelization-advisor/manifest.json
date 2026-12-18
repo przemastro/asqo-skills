@@ -1,0 +1,22 @@
+{
+  "id": "test-parallelization-advisor",
+  "version": "1.0.0",
+  "path": "skills/test-parallelization-advisor/SKILL.md",
+  "domain": "ci-cd",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Allocate independent enabled tests to workers by longest predicted duration first.",
+  "inputs": [
+    "test-inventory"
+  ],
+  "outputs": [
+    "shards"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "skill-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "skill-gaps",
+  "output": "skill-proposals",
+  "capabilities": []
+}

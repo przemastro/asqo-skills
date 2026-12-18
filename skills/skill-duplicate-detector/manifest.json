@@ -1,0 +1,22 @@
+{
+  "id": "skill-duplicate-detector",
+  "version": "1.0.0",
+  "path": "skills/skill-duplicate-detector/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Group distinct IDs with identical input, output and capability sets. Matching signatures do not establish equivalence.",
+  "inputs": [
+    "skill-contracts"
+  ],
+  "outputs": [
+    "overlap-candidates"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

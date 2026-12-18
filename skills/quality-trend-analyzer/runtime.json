@@ -1,0 +1,9 @@
+{
+  "id": "quality-trend-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "run-history",
+  "output": "quality-trend",
+  "capabilities": []
+}

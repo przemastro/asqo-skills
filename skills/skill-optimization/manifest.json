@@ -1,0 +1,22 @@
+{
+  "id": "skill-optimization",
+  "version": "1.0.0",
+  "path": "skills/skill-optimization/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Flag expensive or unreliable skill versions against supplied review budgets. Changes require separate evaluation.",
+  "inputs": [
+    "skill-scores"
+  ],
+  "outputs": [
+    "optimization-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

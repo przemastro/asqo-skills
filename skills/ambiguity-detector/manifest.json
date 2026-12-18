@@ -1,0 +1,22 @@
+{
+  "id": "ambiguity-detector",
+  "version": "1.0.0",
+  "path": "skills/ambiguity-detector/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Highlight vague English and Polish wording by line number. Matches are review hints.",
+  "inputs": [
+    "gap-review"
+  ],
+  "outputs": [
+    "ambiguity-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

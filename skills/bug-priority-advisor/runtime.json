@@ -1,0 +1,9 @@
+{
+  "id": "bug-priority-advisor",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "severity-proposal",
+  "output": "priority-proposal",
+  "capabilities": []
+}

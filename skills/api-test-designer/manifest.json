@@ -1,0 +1,22 @@
+{
+  "id": "api-test-designer",
+  "version": "1.0.0",
+  "path": "skills/api-test-designer/SKILL.md",
+  "domain": "api",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Draft response coverage and missing-required-input tests. Preserve unspecified expected errors for review.",
+  "inputs": [
+    "api-inventory"
+  ],
+  "outputs": [
+    "api-cases"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

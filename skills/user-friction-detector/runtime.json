@@ -1,0 +1,9 @@
+{
+  "id": "user-friction-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "journey-timings",
+  "output": "friction-signals",
+  "capabilities": []
+}

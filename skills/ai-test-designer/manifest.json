@@ -1,0 +1,22 @@
+{
+  "id": "ai-test-designer",
+  "version": "1.0.0",
+  "path": "skills/ai-test-designer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Derive baseline, whitespace invariance and missing-input review cases from labeled text examples.",
+  "inputs": [
+    "ai-examples"
+  ],
+  "outputs": [
+    "evaluation-cases"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

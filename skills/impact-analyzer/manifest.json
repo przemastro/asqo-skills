@@ -1,0 +1,22 @@
+{
+  "id": "impact-analyzer",
+  "version": "1.0.0",
+  "path": "skills/impact-analyzer/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compute transitive downstream story impact per changed dependency including external IDs.",
+  "inputs": [
+    "dependency-review"
+  ],
+  "outputs": [
+    "impact-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

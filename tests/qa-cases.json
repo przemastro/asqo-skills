@@ -1,0 +1,4593 @@
+{
+  "story-analysis": {
+    "input": "stories",
+    "output": "story-review",
+    "sample": [
+      {
+        "file": "QA-1.md",
+        "text": "# QA-1 Cart\nAs a buyer I want a cart so that I can order\nGiven cart\nWhen I add an item\nThen the cart updates quickly\nLimit: 5\nLimit: 7\nDepends on: QA-2"
+      }
+    ],
+    "expected": {
+      "stories.0.actor": "buyer",
+      "stories.0.id": "QA-1"
+    },
+    "invalid": [
+      {
+        "text": " "
+      }
+    ]
+  },
+  "acceptance-criteria-reviewer": {
+    "input": "story-review",
+    "output": "criteria-review",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "stories.0.criteria.0.complete": true
+    },
+    "invalid": {
+      "stories": [
+        {}
+      ]
+    }
+  },
+  "requirements-gap-detector": {
+    "input": "criteria-review",
+    "output": "gap-review",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": []
+        }
+      ]
+    },
+    "expected": {
+      "stories.0.gaps.0": "actor"
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ambiguity-detector": {
+    "input": "gap-review",
+    "output": "ambiguity-review",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "stories.0.ambiguities.0.n": 3
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": []
+        }
+      ]
+    }
+  },
+  "requirements-conflict-detector": {
+    "input": "ambiguity-review",
+    "output": "conflict-review",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": []
+        }
+      ]
+    },
+    "expected": {
+      "stories.0.conflicts.0.key": "limit"
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ]
+        }
+      ]
+    }
+  },
+  "business-rules-extractor": {
+    "input": "conflict-review",
+    "output": "rules-review",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": []
+        }
+      ]
+    },
+    "expected": {
+      "stories.0.rules.0.n": 3
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": []
+        }
+      ]
+    }
+  },
+  "dependency-analyzer": {
+    "input": "rules-review",
+    "output": "dependency-review",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": [],
+          "rules": []
+        }
+      ]
+    },
+    "expected": {
+      "external.0": "QA-2"
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": []
+        }
+      ]
+    }
+  },
+  "impact-analyzer": {
+    "input": "dependency-review",
+    "output": "impact-review",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": [],
+          "rules": [],
+          "depends": [
+            "QA-2"
+          ]
+        }
+      ],
+      "external": [
+        "QA-2"
+      ],
+      "cycles": []
+    },
+    "expected": {
+      "impact.0.affected.0": "QA-1"
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": [],
+          "rules": []
+        }
+      ]
+    }
+  },
+  "testability-reviewer": {
+    "input": "impact-review",
+    "output": "testability-review",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": [],
+          "rules": [],
+          "depends": [
+            "QA-2"
+          ]
+        }
+      ],
+      "external": [
+        "QA-2"
+      ],
+      "cycles": [],
+      "impact": []
+    },
+    "expected": {
+      "stories.0.blockers.0": "No complete acceptance scenario"
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": [],
+          "rules": [],
+          "depends": [
+            "QA-2"
+          ]
+        }
+      ],
+      "external": [
+        "QA-2"
+      ],
+      "cycles": []
+    }
+  },
+  "refinement-assistant": {
+    "input": "testability-review",
+    "output": "refinement-report",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": [],
+          "rules": [],
+          "depends": [
+            "QA-2"
+          ],
+          "blockers": []
+        }
+      ],
+      "external": [
+        "QA-2"
+      ],
+      "cycles": [],
+      "impact": []
+    },
+    "expected": {
+      "questions.0.id": "QA-1"
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [],
+          "gaps": [
+            "actor"
+          ],
+          "ambiguities": [],
+          "conflicts": [],
+          "rules": [],
+          "depends": [
+            "QA-2"
+          ]
+        }
+      ],
+      "external": [
+        "QA-2"
+      ],
+      "cycles": [],
+      "impact": []
+    }
+  },
+  "qa-estimator": {
+    "input": "task-estimates",
+    "output": "effort-estimate",
+    "sample": {
+      "tasks": [
+        {
+          "id": "QA-1",
+          "low": 1,
+          "likely": 2,
+          "high": 3
+        }
+      ],
+      "bufferPercent": 10
+    },
+    "expected": {
+      "hours": 2.2
+    },
+    "invalid": {
+      "tasks": [
+        {
+          "id": "a",
+          "low": 3,
+          "likely": 2,
+          "high": 4
+        }
+      ]
+    }
+  },
+  "boundary-value-analyzer": {
+    "input": "integer-range",
+    "output": "boundaries",
+    "sample": {
+      "min": 1,
+      "max": 4
+    },
+    "expected": {
+      "cases.0.value": 0,
+      "cases.5.valid": false
+    },
+    "invalid": {
+      "min": 3,
+      "max": 2
+    }
+  },
+  "equivalence-partitioner": {
+    "input": "integer-range",
+    "output": "partitions",
+    "sample": {
+      "min": 1,
+      "max": 4
+    },
+    "expected": {
+      "partitions.2.example": 5
+    },
+    "invalid": {
+      "min": 3,
+      "max": 2
+    }
+  },
+  "negative-test-designer": {
+    "input": "integer-range",
+    "output": "negative-cases",
+    "sample": {
+      "min": 1,
+      "max": 4
+    },
+    "expected": {
+      "cases.1.input": 5
+    },
+    "invalid": {
+      "min": 3,
+      "max": 2
+    }
+  },
+  "pairwise-generator": {
+    "input": "factor-levels",
+    "output": "pairwise-suite",
+    "sample": {
+      "factors": {
+        "os": [
+          "android",
+          "ios"
+        ],
+        "mode": [
+          "on",
+          "off"
+        ],
+        "lang": [
+          "pl",
+          "en"
+        ]
+      }
+    },
+    "expected": {
+      "pairs": 12,
+      "cases.length": 4
+    },
+    "invalid": {
+      "factors": {
+        "a": [
+          "x"
+        ],
+        "b": [
+          "z",
+          "z"
+        ]
+      }
+    }
+  },
+  "decision-table-designer": {
+    "input": "decision-rules",
+    "output": "decision-table",
+    "sample": {
+      "factors": {
+        "os": [
+          "android",
+          "ios"
+        ],
+        "mode": [
+          "on",
+          "off"
+        ],
+        "lang": [
+          "pl",
+          "en"
+        ]
+      },
+      "rules": [
+        {
+          "when": {
+            "os": "ios"
+          },
+          "then": "allow"
+        },
+        {
+          "when": {
+            "mode": "off"
+          },
+          "then": "deny"
+        }
+      ]
+    },
+    "expected": {
+      "gaps": 2,
+      "conflicts": 2
+    },
+    "invalid": {
+      "factors": {
+        "os": [
+          "android",
+          "ios"
+        ],
+        "mode": [
+          "on",
+          "off"
+        ],
+        "lang": [
+          "pl",
+          "en"
+        ]
+      },
+      "rules": [
+        {
+          "when": {
+            "os": "other"
+          },
+          "then": "ok"
+        }
+      ]
+    }
+  },
+  "state-transition-designer": {
+    "input": "state-model",
+    "output": "transition-tests",
+    "sample": {
+      "initial": "draft",
+      "transitions": [
+        {
+          "from": "draft",
+          "action": "submit",
+          "to": "sent"
+        },
+        {
+          "from": "sent",
+          "action": "accept",
+          "to": "done"
+        },
+        {
+          "from": "lost",
+          "action": "retry",
+          "to": "draft"
+        }
+      ]
+    },
+    "expected": {
+      "tests.1.setup.0": "submit",
+      "unreachable.0.from": "lost"
+    },
+    "invalid": {
+      "initial": "draft",
+      "transitions": [
+        {
+          "from": "draft",
+          "action": "submit",
+          "to": "sent"
+        },
+        {
+          "from": "draft",
+          "action": "submit",
+          "to": "sent"
+        }
+      ]
+    }
+  },
+  "end-to-end-designer": {
+    "input": "state-model",
+    "output": "journey-tests",
+    "sample": {
+      "initial": "draft",
+      "transitions": [
+        {
+          "from": "draft",
+          "action": "submit",
+          "to": "sent"
+        },
+        {
+          "from": "sent",
+          "action": "accept",
+          "to": "done"
+        },
+        {
+          "from": "lost",
+          "action": "retry",
+          "to": "draft"
+        }
+      ]
+    },
+    "expected": {
+      "journeys.0.goal": "done"
+    },
+    "invalid": {
+      "initial": "",
+      "transitions": [
+        {
+          "from": "draft",
+          "action": "submit",
+          "to": "sent"
+        },
+        {
+          "from": "sent",
+          "action": "accept",
+          "to": "done"
+        },
+        {
+          "from": "lost",
+          "action": "retry",
+          "to": "draft"
+        }
+      ]
+    }
+  },
+  "risk-based-testing": {
+    "input": "risk-register",
+    "output": "risk-ranking",
+    "sample": {
+      "risks": [
+        {
+          "id": "cart",
+          "likelihood": 3,
+          "impact": 5
+        },
+        {
+          "id": "faq",
+          "likelihood": 1,
+          "impact": 2
+        }
+      ]
+    },
+    "expected": {
+      "ranked.0.score": 15
+    },
+    "invalid": {
+      "risks": [
+        {
+          "id": "a",
+          "impact": 8,
+          "likelihood": 2
+        }
+      ]
+    }
+  },
+  "exploratory-charter-designer": {
+    "input": "risk-ranking",
+    "output": "charters",
+    "sample": {
+      "ranked": [
+        {
+          "id": "cart",
+          "score": 3
+        },
+        {
+          "id": "faq",
+          "score": 1
+        }
+      ],
+      "minutes": 20
+    },
+    "expected": {
+      "charters.0.minutes": 15
+    },
+    "invalid": {
+      "ranked": [
+        {
+          "id": "x",
+          "score": 0
+        }
+      ]
+    }
+  },
+  "smoke-suite-designer": {
+    "input": "test-inventory",
+    "output": "smoke-selection",
+    "sample": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ]
+    },
+    "expected": {
+      "selected.0": "a"
+    },
+    "invalid": {
+      "tests": [
+        {}
+      ]
+    }
+  },
+  "sanity-suite-designer": {
+    "input": "test-inventory",
+    "output": "sanity-selection",
+    "sample": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ]
+    },
+    "expected": {
+      "selected.1": "b"
+    },
+    "invalid": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": []
+    }
+  },
+  "regression-suite-designer": {
+    "input": "test-inventory",
+    "output": "regression-selection",
+    "sample": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ]
+    },
+    "expected": {
+      "selected.0": "b"
+    },
+    "invalid": {
+      "tests": []
+    }
+  },
+  "change-based-test-selector": {
+    "input": "test-inventory",
+    "output": "change-selection",
+    "sample": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ]
+    },
+    "expected": {
+      "selected.0": "b",
+      "selected.1": "c"
+    },
+    "invalid": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": []
+    }
+  },
+  "traceability-matrix-generator": {
+    "input": "test-inventory",
+    "output": "trace-matrix",
+    "sample": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ]
+    },
+    "expected": {
+      "matrix.0.tests.1": "c"
+    },
+    "invalid": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [],
+      "changed": [
+        "R2"
+      ]
+    }
+  },
+  "coverage-analyzer": {
+    "input": "trace-matrix",
+    "output": "coverage-metrics",
+    "sample": {
+      "matrix": [
+        {
+          "id": "A",
+          "tests": [
+            "a"
+          ],
+          "disabled": []
+        },
+        {
+          "id": "B",
+          "tests": [],
+          "disabled": [
+            "b"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "percent": 50
+    },
+    "invalid": {
+      "matrix": [
+        {
+          "id": "b"
+        }
+      ]
+    }
+  },
+  "test-gap-analyzer": {
+    "input": "coverage-metrics",
+    "output": "coverage-gaps",
+    "sample": {
+      "matrix": [
+        {
+          "id": "A",
+          "tests": [
+            "a"
+          ],
+          "disabled": []
+        },
+        {
+          "id": "B",
+          "tests": [],
+          "disabled": [
+            "b"
+          ]
+        }
+      ],
+      "covered": 1,
+      "total": 2,
+      "percent": 50
+    },
+    "expected": {
+      "gaps.0.reason": "disabled-only"
+    },
+    "invalid": {
+      "matrix": [
+        {
+          "id": "A",
+          "tests": [
+            "a"
+          ],
+          "disabled": []
+        },
+        {
+          "id": "B",
+          "tests": [],
+          "disabled": [
+            "b"
+          ]
+        }
+      ]
+    }
+  },
+  "regression-optimizer": {
+    "input": "test-inventory",
+    "output": "optimized-suite",
+    "sample": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ]
+    },
+    "expected": {
+      "missing.0": "R3",
+      "selected.0": "a"
+    },
+    "invalid": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 0
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ]
+    }
+  },
+  "test-parallelization-advisor": {
+    "input": "test-inventory",
+    "output": "shards",
+    "sample": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ],
+      "workers": 2
+    },
+    "expected": {
+      "makespan": 6
+    },
+    "invalid": {
+      "tests": [
+        {
+          "id": "a",
+          "tags": [
+            "smoke"
+          ],
+          "requirements": [
+            "R1"
+          ],
+          "duration": 2
+        },
+        {
+          "id": "b",
+          "tags": [
+            "sanity"
+          ],
+          "requirements": [
+            "R2"
+          ],
+          "duration": 4
+        },
+        {
+          "id": "c",
+          "tags": [
+            "regression"
+          ],
+          "requirements": [
+            "R1",
+            "R2"
+          ],
+          "duration": 5
+        }
+      ],
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "changed": [
+        "R2"
+      ],
+      "workers": 0
+    }
+  },
+  "flaky-test-analyzer": {
+    "input": "run-history",
+    "output": "flaky-candidates",
+    "sample": {
+      "runs": [
+        {
+          "id": "a",
+          "result": "Fail",
+          "duration": 4,
+          "build": "1"
+        },
+        {
+          "id": "a",
+          "result": "Pass",
+          "duration": 2,
+          "build": "1"
+        },
+        {
+          "id": "b",
+          "result": "Inconclusive",
+          "duration": 3,
+          "build": "2"
+        }
+      ]
+    },
+    "expected": {
+      "candidates.0.id": "a"
+    },
+    "invalid": {
+      "runs": [
+        {
+          "id": "x",
+          "result": "unknown"
+        }
+      ]
+    }
+  },
+  "quality-trend-analyzer": {
+    "input": "run-history",
+    "output": "quality-trend",
+    "sample": {
+      "runs": [
+        {
+          "id": "a",
+          "result": "Fail",
+          "duration": 4,
+          "build": "1"
+        },
+        {
+          "id": "a",
+          "result": "Pass",
+          "duration": 2,
+          "build": "1"
+        },
+        {
+          "id": "b",
+          "result": "Inconclusive",
+          "duration": 3,
+          "build": "2"
+        }
+      ]
+    },
+    "expected": {
+      "builds.0.passRate": 0.5,
+      "builds.1.passRate": null
+    },
+    "invalid": {
+      "runs": [
+        {
+          "id": "x",
+          "result": "unknown"
+        }
+      ]
+    }
+  },
+  "release-readiness-reviewer": {
+    "input": "release-evidence",
+    "output": "readiness",
+    "sample": {
+      "runs": [
+        {
+          "id": "a",
+          "result": "Pass",
+          "build": "1"
+        },
+        {
+          "id": "b",
+          "result": "Fail",
+          "build": "1"
+        }
+      ],
+      "required": [
+        "a",
+        "b",
+        "c"
+      ],
+      "blockers": []
+    },
+    "expected": {
+      "missing.0": "c",
+      "failed.0": "b"
+    },
+    "invalid": {
+      "runs": [
+        {
+          "id": "a",
+          "result": "Fail",
+          "duration": 4,
+          "build": "1"
+        },
+        {
+          "id": "a",
+          "result": "Pass",
+          "duration": 2,
+          "build": "1"
+        },
+        {
+          "id": "b",
+          "result": "Inconclusive",
+          "duration": 3,
+          "build": "2"
+        }
+      ],
+      "required": [
+        "a",
+        "b",
+        "c"
+      ],
+      "blockers": []
+    }
+  },
+  "go-no-go-advisor": {
+    "input": "readiness",
+    "output": "release-advice",
+    "sample": {
+      "build": "1",
+      "blockers": [],
+      "failed": [
+        "a"
+      ],
+      "missing": [],
+      "unresolved": []
+    },
+    "expected": {
+      "recommendation": "hold"
+    },
+    "invalid": {
+      "build": "1"
+    }
+  },
+  "sprint-quality-summary": {
+    "input": "run-history",
+    "output": "sprint-summary",
+    "sample": {
+      "runs": [
+        {
+          "id": "a",
+          "result": "Fail",
+          "duration": 4,
+          "build": "1"
+        },
+        {
+          "id": "a",
+          "result": "Pass",
+          "duration": 2,
+          "build": "1"
+        },
+        {
+          "id": "b",
+          "result": "Inconclusive",
+          "duration": 3,
+          "build": "2"
+        }
+      ]
+    },
+    "expected": {
+      "attempts": 3,
+      "recovered.0": "a"
+    },
+    "invalid": {
+      "runs": [
+        {
+          "id": "x",
+          "result": "unknown"
+        }
+      ]
+    }
+  },
+  "allure-report-analyzer": {
+    "input": "allure-results",
+    "output": "allure-summary",
+    "sample": {
+      "results": [
+        {
+          "uuid": "u1",
+          "status": "broken",
+          "start": 2,
+          "stop": 9
+        }
+      ]
+    },
+    "expected": {
+      "broken.0": "u1",
+      "slowest.0.ms": 7
+    },
+    "invalid": {
+      "results": [
+        {
+          "uuid": "u",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "performance-regression-analyzer": {
+    "input": "latency-samples",
+    "output": "latency-comparison",
+    "sample": {
+      "baseline": [
+        10,
+        20,
+        30
+      ],
+      "current": [
+        15,
+        25,
+        60
+      ],
+      "tolerancePercent": 20
+    },
+    "expected": {
+      "metrics.1.deltaPercent": 100,
+      "metrics.1.regression": true
+    },
+    "invalid": {
+      "baseline": [
+        10,
+        20,
+        30
+      ],
+      "current": [],
+      "tolerancePercent": 20
+    }
+  },
+  "bottleneck-analyzer": {
+    "input": "stage-timings",
+    "output": "stage-ranking",
+    "sample": {
+      "stages": [
+        {
+          "id": "sql",
+          "ms": 8
+        },
+        {
+          "id": "ui",
+          "ms": 2
+        }
+      ]
+    },
+    "expected": {
+      "ranked.0.share": 0.8
+    },
+    "invalid": {
+      "stages": [
+        {
+          "id": "s",
+          "ms": -1
+        }
+      ]
+    }
+  },
+  "bug-detector": {
+    "input": "observed-checks",
+    "output": "discrepancies",
+    "sample": {
+      "checks": [
+        {
+          "id": "QA-1",
+          "steps": [
+            "open",
+            "add"
+          ],
+          "expected": "Cart 1",
+          "actual": "Cart 0",
+          "build": "b1",
+          "area": "cart",
+          "evidence": [
+            "img-1"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "candidates.0.id": "QA-1"
+    },
+    "invalid": {
+      "checks": [
+        {
+          "id": "x",
+          "expected": [],
+          "actual": []
+        }
+      ]
+    }
+  },
+  "bug-report-generator": {
+    "input": "discrepancies",
+    "output": "defect-drafts",
+    "sample": {
+      "candidates": [
+        {
+          "id": "QA-1",
+          "steps": [
+            "open",
+            "add"
+          ],
+          "expected": "Cart 1",
+          "actual": "Cart 0",
+          "build": "b1",
+          "area": "cart",
+          "evidence": [
+            "img-1"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "drafts.0.status": "review",
+      "drafts.0.steps.1": "2. add"
+    },
+    "invalid": {
+      "candidates": [
+        {
+          "id": "x"
+        }
+      ]
+    }
+  },
+  "duplicate-bug-detector": {
+    "input": "defect-list",
+    "output": "duplicate-bugs",
+    "sample": {
+      "defects": [
+        {
+          "id": "D1",
+          "area": "Cart",
+          "title": "Wrong count",
+          "found": "production",
+          "severity": 1
+        },
+        {
+          "id": "D2",
+          "area": "cart",
+          "title": "wrong  count",
+          "found": "qa",
+          "severity": 3
+        }
+      ]
+    },
+    "expected": {
+      "groups.0.1": "D2"
+    },
+    "invalid": {
+      "defects": [
+        {
+          "id": "x"
+        }
+      ]
+    }
+  },
+  "defect-pattern-analyzer": {
+    "input": "defect-list",
+    "output": "defect-clusters",
+    "sample": {
+      "defects": [
+        {
+          "id": "D1",
+          "area": "Cart",
+          "title": "Wrong count",
+          "found": "production",
+          "severity": 1
+        },
+        {
+          "id": "D2",
+          "area": "cart",
+          "title": "wrong  count",
+          "found": "qa",
+          "severity": 3
+        }
+      ]
+    },
+    "expected": {
+      "areas.0.count": 2
+    },
+    "invalid": {
+      "defects": []
+    }
+  },
+  "escaped-defect-analyzer": {
+    "input": "defect-list",
+    "output": "escape-summary",
+    "sample": {
+      "defects": [
+        {
+          "id": "D1",
+          "area": "Cart",
+          "title": "Wrong count",
+          "found": "production",
+          "severity": 1
+        },
+        {
+          "id": "D2",
+          "area": "cart",
+          "title": "wrong  count",
+          "found": "qa",
+          "severity": 3
+        }
+      ]
+    },
+    "expected": {
+      "share": 0.5
+    },
+    "invalid": {
+      "defects": [
+        {}
+      ]
+    }
+  },
+  "ai-cost-analyzer": {
+    "input": "model-usage",
+    "output": "usage-cost",
+    "sample": {
+      "calls": [
+        {
+          "model": "demo",
+          "input": 1000,
+          "output": 500,
+          "inputPerMillion": 2,
+          "outputPerMillion": 6,
+          "accepted": true
+        }
+      ],
+      "budget": 0.004
+    },
+    "expected": {
+      "total": 0.005,
+      "overBudget": true
+    },
+    "invalid": {
+      "calls": [
+        {
+          "model": "demo",
+          "input": -1,
+          "output": 500,
+          "inputPerMillion": 2,
+          "outputPerMillion": 6,
+          "accepted": true
+        }
+      ]
+    }
+  },
+  "token-efficiency-analyzer": {
+    "input": "model-usage",
+    "output": "token-efficiency",
+    "sample": {
+      "calls": [
+        {
+          "model": "demo",
+          "input": 1000,
+          "output": 500,
+          "inputPerMillion": 2,
+          "outputPerMillion": 6,
+          "accepted": true
+        }
+      ],
+      "budget": 0.004
+    },
+    "expected": {
+      "models.0.perAccepted": 1500
+    },
+    "invalid": {
+      "calls": [
+        {}
+      ]
+    }
+  },
+  "model-comparison": {
+    "input": "graded-runs",
+    "output": "paired-scores",
+    "sample": {
+      "runs": [
+        {
+          "model": "m1",
+          "id": "a",
+          "score": 1
+        },
+        {
+          "model": "m2",
+          "id": "a",
+          "score": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "ranked.0.model": "m1"
+    },
+    "invalid": {
+      "runs": [
+        {
+          "model": "m1",
+          "id": "a",
+          "score": 1
+        }
+      ]
+    }
+  },
+  "prompt-regression-analyzer": {
+    "input": "paired-grades",
+    "output": "prompt-regressions",
+    "sample": {
+      "cases": [
+        {
+          "id": "Q1",
+          "before": 1,
+          "after": 0.5
+        },
+        {
+          "id": "Q2",
+          "before": 0,
+          "after": 1
+        }
+      ]
+    },
+    "expected": {
+      "regressions.0.id": "Q1"
+    },
+    "invalid": {
+      "cases": [
+        {
+          "id": "a",
+          "before": 1,
+          "after": 2
+        }
+      ]
+    }
+  },
+  "model-drift-analyzer": {
+    "input": "paired-grades",
+    "output": "grade-drift",
+    "sample": {
+      "cases": [
+        {
+          "id": "Q1",
+          "before": 1,
+          "after": 0.5
+        },
+        {
+          "id": "Q2",
+          "before": 0,
+          "after": 1
+        }
+      ]
+    },
+    "expected": {
+      "meanAbsolute": 0.75
+    },
+    "invalid": {
+      "cases": []
+    }
+  },
+  "answer-consistency-reviewer": {
+    "input": "repeated-answers",
+    "output": "answer-variants",
+    "sample": {
+      "answers": [
+        {
+          "id": "q",
+          "text": "Yes"
+        },
+        {
+          "id": "q",
+          "text": "no"
+        }
+      ]
+    },
+    "expected": {
+      "questions.0.variants": 2
+    },
+    "invalid": {
+      "answers": [
+        {}
+      ]
+    }
+  },
+  "rag-quality-reviewer": {
+    "input": "retrieval-results",
+    "output": "retrieval-metrics",
+    "sample": {
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "retrieved": [
+        "z",
+        "b"
+      ]
+    },
+    "expected": {
+      "recall": 0.5,
+      "reciprocalRank": 0.5
+    },
+    "invalid": {
+      "relevant": [],
+      "retrieved": [
+        "x"
+      ]
+    }
+  },
+  "agent-permission-reviewer": {
+    "input": "permission-trace",
+    "output": "permission-findings",
+    "sample": {
+      "allowed": [
+        "read",
+        "save"
+      ],
+      "requiresApproval": [
+        "save"
+      ],
+      "events": [
+        {
+          "op": "save"
+        },
+        {
+          "op": "send"
+        }
+      ]
+    },
+    "expected": {
+      "findings.0.reason": "missing approval",
+      "findings.1.reason": "outside scope"
+    },
+    "invalid": {
+      "events": [
+        {}
+      ]
+    }
+  },
+  "openapi-analyzer": {
+    "input": "openapi-document",
+    "output": "api-inventory",
+    "sample": {
+      "openapi": "3.0.3",
+      "paths": {
+        "/items": {
+          "get": {
+            "parameters": [
+              {
+                "in": "query",
+                "name": "q",
+                "required": true
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations.0.key": "GET /items",
+      "operations.0.required.0": "query:q"
+    },
+    "invalid": {
+      "paths": {}
+    }
+  },
+  "api-test-designer": {
+    "input": "api-inventory",
+    "output": "api-cases",
+    "sample": {
+      "operations": [
+        {
+          "key": "GET /items",
+          "required": [
+            "query:q"
+          ],
+          "responses": [
+            "200"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    "expected": {
+      "cases.1.omit": "query:q"
+    },
+    "invalid": {
+      "operations": [
+        {}
+      ]
+    }
+  },
+  "api-breaking-change-detector": {
+    "input": "inventory-pair",
+    "output": "api-compatibility",
+    "sample": {
+      "baseline": {
+        "operations": [
+          {
+            "key": "GET /items",
+            "required": [
+              "query:q"
+            ],
+            "responses": [
+              "200"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "current": {
+        "operations": [
+          {
+            "key": "GET /items",
+            "required": [
+              "query:q",
+              "body"
+            ],
+            "responses": [
+              "200"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "changes.0.newRequired.0": "body"
+    },
+    "invalid": {
+      "baseline": {
+        "operations": [
+          {
+            "key": "GET /items",
+            "required": [
+              "query:q"
+            ],
+            "responses": [
+              "200"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "current": {}
+    }
+  },
+  "data-quality-analyzer": {
+    "input": "tabular-data",
+    "output": "data-findings",
+    "sample": {
+      "rows": [
+        {
+          "id": "a",
+          "n": 1
+        },
+        {
+          "id": "a",
+          "n": null
+        }
+      ],
+      "key": "id",
+      "required": [
+        "n"
+      ]
+    },
+    "expected": {
+      "duplicates.0.row": 2,
+      "missing.0.column": "n"
+    },
+    "invalid": {
+      "rows": [],
+      "key": "id",
+      "required": [
+        "n"
+      ]
+    }
+  },
+  "test-data-designer": {
+    "input": "integer-fields",
+    "output": "data-blueprint",
+    "sample": {
+      "fields": [
+        {
+          "name": "qty",
+          "min": 1,
+          "max": 4
+        }
+      ]
+    },
+    "expected": {
+      "invalid.0.qty": 0
+    },
+    "invalid": {
+      "fields": [
+        {
+          "min": 3,
+          "max": 2,
+          "name": "qty"
+        }
+      ]
+    }
+  },
+  "sql-query-generator": {
+    "input": "column-checks",
+    "output": "read-queries",
+    "sample": {
+      "table": "orders",
+      "columns": [
+        "id"
+      ]
+    },
+    "expected": {
+      "queries.length": 2
+    },
+    "invalid": {
+      "table": "a;b",
+      "columns": [
+        "x"
+      ]
+    }
+  },
+  "layout-defect-detector": {
+    "input": "layout-snapshot",
+    "output": "layout-findings",
+    "sample": {
+      "width": 320,
+      "height": 500,
+      "elements": [
+        {
+          "id": "buy",
+          "x": 300,
+          "y": 0,
+          "width": 30,
+          "height": 30,
+          "interactive": true,
+          "scrollWidth": 50,
+          "clientWidth": 30
+        }
+      ]
+    },
+    "expected": {
+      "overflow.0": "buy"
+    },
+    "invalid": {
+      "width": -1,
+      "height": 500,
+      "elements": [
+        {
+          "id": "buy",
+          "x": 300,
+          "y": 0,
+          "width": 30,
+          "height": 30,
+          "interactive": true,
+          "scrollWidth": 50,
+          "clientWidth": 30
+        }
+      ]
+    }
+  },
+  "text-truncation-detector": {
+    "input": "text-measurements",
+    "output": "overflow-check",
+    "sample": {
+      "width": 320,
+      "height": 500,
+      "elements": [
+        {
+          "id": "buy",
+          "x": 300,
+          "y": 0,
+          "width": 30,
+          "height": 30,
+          "interactive": true,
+          "scrollWidth": 50,
+          "clientWidth": 30
+        }
+      ]
+    },
+    "expected": {
+      "candidates.0.id": "buy"
+    },
+    "invalid": {
+      "elements": [
+        {
+          "id": "x"
+        }
+      ]
+    }
+  },
+  "touch-target-analyzer": {
+    "input": "layout-snapshot",
+    "output": "small-controls",
+    "sample": {
+      "width": 320,
+      "height": 500,
+      "elements": [
+        {
+          "id": "buy",
+          "x": 300,
+          "y": 0,
+          "width": 30,
+          "height": 30,
+          "interactive": true,
+          "scrollWidth": 50,
+          "clientWidth": 30
+        }
+      ]
+    },
+    "expected": {
+      "small.0": "buy"
+    },
+    "invalid": {
+      "width": 320,
+      "height": 500,
+      "elements": [
+        {
+          "id": "buy",
+          "x": 300,
+          "y": 0,
+          "width": 30,
+          "height": 30,
+          "interactive": true,
+          "scrollWidth": 50,
+          "clientWidth": 30
+        }
+      ],
+      "threshold": -1
+    }
+  },
+  "contrast-analyzer": {
+    "input": "color-pairs",
+    "output": "contrast-ratios",
+    "sample": {
+      "pairs": [
+        {
+          "foreground": "#000000",
+          "background": "#ffffff"
+        }
+      ]
+    },
+    "expected": {
+      "ratios.0.ratio": 21
+    },
+    "invalid": {
+      "pairs": [
+        {
+          "foreground": "#aaa"
+        }
+      ]
+    }
+  },
+  "missing-translation-detector": {
+    "input": "locale-pair",
+    "output": "locale-gaps",
+    "sample": {
+      "source": {
+        "title": "Cart {n}",
+        "save": "Save"
+      },
+      "target": {
+        "title": "Koszyk {m}",
+        "extra": "x"
+      }
+    },
+    "expected": {
+      "missing.0": "save",
+      "extra.0": "extra"
+    },
+    "invalid": {
+      "source": {},
+      "target": {}
+    }
+  },
+  "translation-reviewer": {
+    "input": "locale-pair",
+    "output": "locale-review",
+    "sample": {
+      "source": {
+        "title": "Cart {n}",
+        "save": "Save"
+      },
+      "target": {
+        "title": "Koszyk {m}",
+        "extra": "x"
+      }
+    },
+    "expected": {
+      "placeholderMismatch.0": "title"
+    },
+    "invalid": {
+      "source": {
+        "x": 1
+      },
+      "target": {}
+    }
+  },
+  "environment-drift-detector": {
+    "input": "config-pair",
+    "output": "drift",
+    "sample": {
+      "baseline": {
+        "version": "1",
+        "region": "pl"
+      },
+      "current": {
+        "version": "2",
+        "platform": "android"
+      }
+    },
+    "expected": {
+      "modified.0": "version"
+    },
+    "invalid": {
+      "baseline": []
+    }
+  },
+  "build-diff-analyzer": {
+    "input": "artifact-checksums",
+    "output": "build-diff",
+    "sample": {
+      "baseline": {
+        "app.js": "aaa"
+      },
+      "current": {
+        "app.js": "bbb"
+      }
+    },
+    "expected": {
+      "modified.0": "app.js"
+    },
+    "invalid": {
+      "baseline": {
+        "a": null
+      },
+      "current": {}
+    }
+  },
+  "git-diff-analyzer": {
+    "input": "unified-diff",
+    "output": "change-summary",
+    "sample": {
+      "patch": "diff --git a/a.js b/a.js\n--- a/a.js\n+++ b/a.js\n@@ -1 +1 @@\n-old\n+new"
+    },
+    "expected": {
+      "files.0.added": 1,
+      "files.0.removed": 1
+    },
+    "invalid": {
+      "patch": "not a patch"
+    }
+  },
+  "pull-request-qa-reviewer": {
+    "input": "change-summary",
+    "output": "pr-checks",
+    "sample": {
+      "files": [
+        {
+          "path": "app.js",
+          "added": 2,
+          "removed": 1
+        }
+      ]
+    },
+    "expected": {
+      "needsTestEvidence": true
+    },
+    "invalid": {
+      "files": [
+        {}
+      ]
+    }
+  },
+  "automation-code-reviewer": {
+    "input": "test-sources",
+    "output": "code-hints",
+    "sample": {
+      "files": [
+        {
+          "path": "test.ts",
+          "text": "await page.waitForTimeout(1000);\nexpect(true).toBe(true);"
+        }
+      ]
+    },
+    "expected": {
+      "hints.0.reason": "fixed wait"
+    },
+    "invalid": {
+      "files": []
+    }
+  },
+  "assertion-reviewer": {
+    "input": "test-sources",
+    "output": "assertion-hints",
+    "sample": {
+      "files": [
+        {
+          "path": "test.ts",
+          "text": "await page.waitForTimeout(1000);\nexpect(true).toBe(true);"
+        }
+      ]
+    },
+    "expected": {
+      "suspect.0.line": 2
+    },
+    "invalid": {
+      "files": [
+        {}
+      ]
+    }
+  },
+  "locator-strategy-advisor": {
+    "input": "control-candidates",
+    "output": "locator-options",
+    "sample": {
+      "controls": [
+        {
+          "testId": "add",
+          "label": "Add"
+        },
+        {
+          "label": "Add"
+        }
+      ]
+    },
+    "expected": {
+      "options.0.strategy": "testId",
+      "options.1.strategy": "review"
+    },
+    "invalid": {
+      "controls": []
+    }
+  },
+  "duplicate-test-detector": {
+    "input": "test-steps",
+    "output": "duplicate-tests",
+    "sample": {
+      "tests": [
+        {
+          "id": "a",
+          "steps": [
+            "go"
+          ],
+          "expected": "ok"
+        },
+        {
+          "id": "b",
+          "steps": [
+            "go"
+          ],
+          "expected": "ok"
+        }
+      ]
+    },
+    "expected": {
+      "duplicates.0.1": "b"
+    },
+    "invalid": {
+      "tests": [
+        {}
+      ]
+    }
+  },
+  "automation-candidate-selector": {
+    "input": "automation-estimates",
+    "output": "automation-roi",
+    "sample": {
+      "tests": [
+        {
+          "id": "A",
+          "manualMinutes": 10,
+          "automatedMinutes": 2,
+          "buildMinutes": 50,
+          "maintenanceMinutes": 10,
+          "runs": 10
+        }
+      ]
+    },
+    "expected": {
+      "ranked.0.savedMinutes": 20
+    },
+    "invalid": {
+      "tests": [
+        {}
+      ]
+    }
+  },
+  "automation-maintenance-analyzer": {
+    "input": "repair-history",
+    "output": "repair-cost",
+    "sample": {
+      "hourlyRate": 100,
+      "repairs": [
+        {
+          "id": "A",
+          "minutes": 30
+        }
+      ]
+    },
+    "expected": {
+      "cost": 50
+    },
+    "invalid": {
+      "repairs": []
+    }
+  },
+  "log-analyzer": {
+    "input": "log-text",
+    "output": "log-counts",
+    "sample": {
+      "text": "INFO ready\nERROR timeout\nWARN retry"
+    },
+    "expected": {
+      "counts.ERROR": 1,
+      "errors.0": 2
+    },
+    "invalid": {
+      "text": ""
+    }
+  },
+  "stacktrace-analyzer": {
+    "input": "log-text",
+    "output": "stack-summary",
+    "sample": {
+      "text": "java.lang.IllegalStateException: detail\n at app.Main.go(Main.java:47)"
+    },
+    "expected": {
+      "frames.0.line": 47
+    },
+    "invalid": {
+      "text": 0
+    }
+  },
+  "failure-classifier": {
+    "input": "log-text",
+    "output": "failure-signals",
+    "sample": {
+      "text": "INFO ready\nERROR timeout\nWARN retry"
+    },
+    "expected": {
+      "signals.0.category": "timeout"
+    },
+    "invalid": {
+      "text": null
+    }
+  },
+  "pipeline-failure-analyzer": {
+    "input": "pipeline-jobs",
+    "output": "failed-jobs",
+    "sample": {
+      "jobs": [
+        {
+          "id": "test",
+          "status": "failed"
+        },
+        {
+          "id": "report",
+          "status": "skipped",
+          "needs": [
+            "test"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "blocked.0": "report"
+    },
+    "invalid": {
+      "jobs": []
+    }
+  },
+  "test-case-designer": {
+    "input": "criteria-review",
+    "output": "test-cases",
+    "sample": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ],
+          "criteria": [
+            {
+              "complete": true,
+              "steps": [
+                {
+                  "n": 1,
+                  "kind": "given",
+                  "text": "Given cart"
+                },
+                {
+                  "n": 2,
+                  "kind": "when",
+                  "text": "When adding"
+                },
+                {
+                  "n": 3,
+                  "kind": "then",
+                  "text": "Then updates"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "cases.0.id": "QA-1/1"
+    },
+    "invalid": {
+      "stories": [
+        {
+          "id": "QA-1",
+          "lines": [
+            {
+              "n": 1,
+              "text": "Given cart"
+            },
+            {
+              "n": 2,
+              "text": "When adding"
+            },
+            {
+              "n": 3,
+              "text": "Then updates quickly"
+            },
+            {
+              "n": 4,
+              "text": "Limit: 5"
+            },
+            {
+              "n": 5,
+              "text": "Limit: 7"
+            },
+            {
+              "n": 6,
+              "text": "Depends on: QA-2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "test-oracle-designer": {
+    "input": "test-cases",
+    "output": "test-oracles",
+    "sample": {
+      "cases": [
+        {
+          "id": "one",
+          "expected": [
+            {
+              "line": 4,
+              "text": "Then count = 4"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "oracles.0.operator": "="
+    },
+    "invalid": {
+      "cases": [
+        {}
+      ]
+    }
+  },
+  "edge-case-hunter": {
+    "input": "integer-fields",
+    "output": "edge-cases",
+    "sample": {
+      "fields": [
+        {
+          "name": "qty",
+          "min": 1,
+          "max": 4
+        }
+      ]
+    },
+    "expected": {
+      "fields.0.probes.0": 0
+    },
+    "invalid": {
+      "fields": [
+        {
+          "min": 3,
+          "max": 2
+        }
+      ]
+    }
+  },
+  "error-guessing": {
+    "input": "failure-history",
+    "output": "error-hypotheses",
+    "sample": {
+      "failures": [
+        {
+          "area": "cart",
+          "trigger": "retry",
+          "symptom": "duplicate"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses.0.trigger": "retry"
+    },
+    "invalid": {
+      "failures": [
+        {}
+      ]
+    }
+  },
+  "application-behavior-modeler": {
+    "input": "navigation-graph",
+    "output": "observed-model",
+    "sample": {
+      "nodes": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "b",
+          "action": "tap",
+          "label": "Next"
+        }
+      ]
+    },
+    "expected": {
+      "transitions.0.destinations.0": "b"
+    },
+    "invalid": {
+      "nodes": [
+        {
+          "id": "a"
+        }
+      ],
+      "edges": [
+        {}
+      ]
+    }
+  },
+  "figma-compliance": {
+    "input": "design-pair",
+    "output": "design-diff",
+    "sample": {
+      "design": [
+        {
+          "id": "cart",
+          "color": "blue",
+          "font": 14
+        }
+      ],
+      "actual": [
+        {
+          "id": "cart",
+          "color": "red",
+          "font": 14
+        }
+      ]
+    },
+    "expected": {
+      "mismatches.0.property": "color"
+    },
+    "invalid": {
+      "design": [],
+      "actual": []
+    }
+  },
+  "design-consistency-reviewer": {
+    "input": "component-tokens",
+    "output": "inconsistent-tokens",
+    "sample": {
+      "components": [
+        {
+          "variant": "primary",
+          "font": 12
+        },
+        {
+          "variant": "primary",
+          "font": 14
+        }
+      ],
+      "tokens": [
+        "font"
+      ]
+    },
+    "expected": {
+      "differences.0.token": "font"
+    },
+    "invalid": {
+      "components": [
+        {}
+      ]
+    }
+  },
+  "visual-regression": {
+    "input": "pixel-pair",
+    "output": "pixel-diff",
+    "sample": {
+      "width": 2,
+      "height": 1,
+      "before": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        1,
+        4,
+        1
+      ]
+    },
+    "expected": {
+      "changed": 1,
+      "ratio": 0.5
+    },
+    "invalid": {
+      "width": 1,
+      "height": 1,
+      "before": [],
+      "after": []
+    }
+  },
+  "user-friction-detector": {
+    "input": "journey-timings",
+    "output": "friction-signals",
+    "sample": {
+      "steps": [
+        {
+          "screen": "A",
+          "ms": 200
+        },
+        {
+          "screen": "B",
+          "ms": 3000
+        },
+        {
+          "screen": "A",
+          "ms": 30
+        }
+      ],
+      "limitMs": 1000
+    },
+    "expected": {
+      "returns.0": 3,
+      "slow.0": 2
+    },
+    "invalid": {
+      "steps": [
+        {
+          "screen": "A",
+          "ms": 200
+        },
+        {
+          "screen": "B",
+          "ms": 3000
+        },
+        {
+          "screen": "A",
+          "ms": 30
+        }
+      ],
+      "limitMs": -1
+    }
+  },
+  "loading-state-reviewer": {
+    "input": "loading-trace",
+    "output": "loading-issues",
+    "sample": {
+      "events": [
+        {
+          "id": "a",
+          "type": "start",
+          "ms": 0
+        },
+        {
+          "id": "a",
+          "type": "end",
+          "ms": 2000
+        }
+      ],
+      "limitMs": 500
+    },
+    "expected": {
+      "slow.0": "a"
+    },
+    "invalid": {
+      "events": [
+        {
+          "id": "a",
+          "type": "end",
+          "ms": 0
+        }
+      ],
+      "limitMs": 1
+    }
+  },
+  "error-message-reviewer": {
+    "input": "error-copy",
+    "output": "copy-hints",
+    "sample": {
+      "messages": [
+        {
+          "id": "a",
+          "text": "Error"
+        },
+        {
+          "id": "b",
+          "text": "Please retry"
+        }
+      ]
+    },
+    "expected": {
+      "hints.0.generic": true
+    },
+    "invalid": {
+      "messages": [
+        {}
+      ]
+    }
+  },
+  "skill-gap-detector": {
+    "input": "skill-needs",
+    "output": "skill-gaps",
+    "sample": {
+      "skills": [
+        {
+          "id": "one",
+          "provides": [
+            "map"
+          ],
+          "allowed": true
+        },
+        {
+          "id": "two",
+          "provides": [
+            "plan"
+          ],
+          "allowed": false
+        }
+      ],
+      "required": [
+        "map",
+        "plan",
+        "run"
+      ]
+    },
+    "expected": {
+      "missing.0": "run",
+      "blocked.0": "plan"
+    },
+    "invalid": {
+      "skills": [
+        {
+          "id": "one",
+          "provides": [
+            "map"
+          ],
+          "allowed": true
+        },
+        {
+          "id": "two",
+          "provides": [
+            "plan"
+          ],
+          "allowed": false
+        }
+      ],
+      "required": []
+    }
+  },
+  "skill-designer": {
+    "input": "skill-gaps",
+    "output": "skill-proposals",
+    "sample": {
+      "missing": [
+        "run"
+      ],
+      "blocked": [
+        "save"
+      ],
+      "available": [
+        "read"
+      ]
+    },
+    "expected": {
+      "proposals.0.status": "PROPOSED"
+    },
+    "invalid": {
+      "missing": [
+        "a"
+      ],
+      "blocked": [
+        "a"
+      ],
+      "available": []
+    }
+  },
+  "skill-duplicate-detector": {
+    "input": "skill-contracts",
+    "output": "overlap-candidates",
+    "sample": {
+      "skills": [
+        {
+          "id": "a",
+          "input": "x",
+          "output": "y",
+          "capabilities": []
+        },
+        {
+          "id": "b",
+          "input": "x",
+          "output": "y",
+          "capabilities": []
+        }
+      ]
+    },
+    "expected": {
+      "overlap.0.1": "b"
+    },
+    "invalid": {
+      "skills": []
+    }
+  },
+  "skill-evaluation": {
+    "input": "skill-trials",
+    "output": "skill-scores",
+    "sample": {
+      "runs": [
+        {
+          "id": "x",
+          "version": "1",
+          "passed": true,
+          "tokens": 40
+        },
+        {
+          "id": "x",
+          "version": "1",
+          "passed": false,
+          "tokens": 60
+        }
+      ]
+    },
+    "expected": {
+      "scores.0.passRate": 0.5
+    },
+    "invalid": {
+      "runs": [
+        {}
+      ]
+    }
+  },
+  "skill-optimization": {
+    "input": "skill-scores",
+    "output": "optimization-review",
+    "sample": {
+      "scores": [
+        {
+          "id": "x",
+          "version": "1",
+          "trials": 2,
+          "passRate": 0.5,
+          "tokens": 100
+        }
+      ],
+      "maxTokensPerTrial": 30,
+      "minPassRate": 0.8
+    },
+    "expected": {
+      "review.0.excessTokens": 20
+    },
+    "invalid": {
+      "scores": []
+    }
+  },
+  "workflow-reviewer": {
+    "input": "workflow-spec",
+    "output": "workflow-issues",
+    "sample": {
+      "steps": [
+        {
+          "id": "a",
+          "use": "one",
+          "input": "x",
+          "output": "y"
+        }
+      ]
+    },
+    "expected": {
+      "issues.0.reason": "missing review"
+    },
+    "invalid": {
+      "steps": [
+        {}
+      ]
+    }
+  },
+  "knowledge-conflict-detector": {
+    "input": "facts",
+    "output": "conflicting-facts",
+    "sample": {
+      "facts": [
+        {
+          "id": "a",
+          "key": "limit",
+          "value": 1,
+          "source": "docs"
+        },
+        {
+          "id": "b",
+          "key": "limit",
+          "value": 2,
+          "source": "spec"
+        }
+      ]
+    },
+    "expected": {
+      "conflicts.0.ids.1": "b"
+    },
+    "invalid": {
+      "facts": []
+    }
+  },
+  "knowledge-freshness-reviewer": {
+    "input": "dated-evidence",
+    "output": "stale-evidence",
+    "sample": {
+      "asOf": "2026-03-01",
+      "maxDays": 30,
+      "items": [
+        {
+          "id": "old",
+          "date": "2026-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "stale.0.id": "old"
+    },
+    "invalid": {
+      "asOf": "2026-02-31"
+    }
+  },
+  "model-routing-advisor": {
+    "input": "model-options",
+    "output": "model-recommendation",
+    "sample": {
+      "required": [
+        "vision"
+      ],
+      "budget": 1,
+      "models": [
+        {
+          "id": "m",
+          "approved": true,
+          "capabilities": [
+            "vision"
+          ],
+          "cost": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "recommended": "m"
+    },
+    "invalid": {
+      "models": []
+    }
+  },
+  "security-checklist-reviewer": {
+    "input": "control-evidence",
+    "output": "control-review",
+    "sample": {
+      "checks": [
+        {
+          "id": "a",
+          "status": "pass",
+          "evidence": [
+            "r1"
+          ]
+        },
+        {
+          "id": "b",
+          "status": "fail",
+          "evidence": [
+            "r2"
+          ]
+        }
+      ],
+      "required": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "failed.0": "b",
+      "missing.0": "c"
+    },
+    "invalid": {
+      "required": []
+    }
+  },
+  "wcag-reviewer": {
+    "input": "accessibility-evidence",
+    "output": "accessibility-review",
+    "sample": {
+      "required": [
+        "1.4.3"
+      ],
+      "pages": [
+        {
+          "url": "demo",
+          "checks": [
+            {
+              "id": "1.4.3",
+              "status": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "pages.0.unverified.0": "1.4.3"
+    },
+    "invalid": {
+      "pages": []
+    }
+  },
+  "gdpr-checklist-reviewer": {
+    "input": "privacy-evidence",
+    "output": "privacy-open-items",
+    "sample": {
+      "checks": [
+        {
+          "id": "a",
+          "status": "pass",
+          "evidence": [
+            "r1"
+          ]
+        },
+        {
+          "id": "b",
+          "status": "fail",
+          "evidence": [
+            "r2"
+          ]
+        }
+      ],
+      "required": [
+        "a",
+        "b",
+        "c"
+      ],
+      "activity": "demo",
+      "owners": {
+        "b": "team"
+      }
+    },
+    "expected": {
+      "open.0.owner": "team",
+      "open.1.id": "c"
+    },
+    "invalid": {
+      "checks": [
+        {
+          "id": "a",
+          "status": "pass",
+          "evidence": [
+            "r1"
+          ]
+        },
+        {
+          "id": "b",
+          "status": "fail",
+          "evidence": [
+            "r2"
+          ]
+        }
+      ],
+      "required": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  "security-requirements-reviewer": {
+    "input": "control-requirements",
+    "output": "control-trace",
+    "sample": {
+      "required": [
+        "a",
+        "b"
+      ],
+      "requirements": [
+        {
+          "id": "R",
+          "control": "a",
+          "expected": "Denied"
+        }
+      ]
+    },
+    "expected": {
+      "missing.0": "b",
+      "untested.0": "R"
+    },
+    "invalid": {
+      "requirements": []
+    }
+  },
+  "permission-matrix-reviewer": {
+    "input": "role-matrix",
+    "output": "role-diff",
+    "sample": {
+      "roles": [
+        {
+          "role": "user",
+          "allowed": [
+            "read"
+          ],
+          "actual": [
+            "read",
+            "save"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "roles.0.excess.0": "save"
+    },
+    "invalid": {
+      "roles": [
+        {}
+      ]
+    }
+  },
+  "mobile-permission-reviewer": {
+    "input": "mobile-permissions",
+    "output": "mobile-review",
+    "sample": {
+      "declared": [
+        "CAMERA",
+        "AUDIO"
+      ],
+      "rationales": {
+        "CAMERA": "scan"
+      },
+      "used": [
+        "CAMERA"
+      ]
+    },
+    "expected": {
+      "unjustified.0": "AUDIO"
+    },
+    "invalid": {
+      "declared": []
+    }
+  },
+  "privacy-reviewer": {
+    "input": "data-inventory",
+    "output": "privacy-review",
+    "sample": {
+      "fields": [
+        {
+          "name": "email",
+          "purpose": "receipt"
+        }
+      ]
+    },
+    "expected": {
+      "items.0.missing.0": "owner"
+    },
+    "invalid": {
+      "fields": []
+    }
+  },
+  "sensitive-data-reviewer": {
+    "input": "text-artifacts",
+    "output": "sensitive-locations",
+    "sample": {
+      "artifacts": [
+        "qa@example.invalid"
+      ]
+    },
+    "expected": {
+      "findings.0.kinds.0": "email"
+    },
+    "invalid": {
+      "artifacts": [
+        1
+      ]
+    }
+  },
+  "log-privacy-reviewer": {
+    "input": "log-text",
+    "output": "privacy-locations",
+    "sample": {
+      "text": "OK\ntoken=example"
+    },
+    "expected": {
+      "lines.0": 2
+    },
+    "invalid": {
+      "text": ""
+    }
+  },
+  "session-policy-reviewer": {
+    "input": "session-settings",
+    "output": "session-gaps",
+    "sample": {
+      "policy": {
+        "idle": 300,
+        "absolute": 3600
+      },
+      "actual": {
+        "idle": 600,
+        "absolute": 3600
+      }
+    },
+    "expected": {
+      "exceeded.0": "idle"
+    },
+    "invalid": {
+      "policy": {}
+    }
+  },
+  "authentication-flow-reviewer": {
+    "input": "authentication-trace",
+    "output": "authentication-issues",
+    "sample": {
+      "events": [
+        "login",
+        "logout",
+        "protected-view"
+      ]
+    },
+    "expected": {
+      "unexpectedViews.0": 3
+    },
+    "invalid": {
+      "events": [
+        "other"
+      ]
+    }
+  },
+  "dependency-report-reviewer": {
+    "input": "dependency-findings",
+    "output": "dependency-summary",
+    "sample": {
+      "findings": [
+        {
+          "id": "A",
+          "severity": "high",
+          "fixedVersion": "2"
+        }
+      ]
+    },
+    "expected": {
+      "counts.high": 1,
+      "withFix.0": "A"
+    },
+    "invalid": {
+      "findings": [
+        {}
+      ]
+    }
+  },
+  "bug-severity-classifier": {
+    "input": "defect-impact",
+    "output": "severity-proposal",
+    "sample": {
+      "id": "D1",
+      "dataLoss": false,
+      "blocked": true,
+      "workaround": false
+    },
+    "expected": {
+      "severity": "major"
+    },
+    "invalid": {
+      "id": "x"
+    }
+  },
+  "bug-priority-advisor": {
+    "input": "severity-proposal",
+    "output": "priority-proposal",
+    "sample": {
+      "id": "D1",
+      "dataLoss": false,
+      "blocked": true,
+      "workaround": false,
+      "severity": "major",
+      "releaseBlocker": true,
+      "reach": 0.1
+    },
+    "expected": {
+      "priority": "P0"
+    },
+    "invalid": {
+      "id": "D1",
+      "dataLoss": false,
+      "blocked": true,
+      "workaround": false
+    }
+  },
+  "minimal-reproduction-designer": {
+    "input": "reproduction-steps",
+    "output": "reduction-trials",
+    "sample": {
+      "steps": [
+        "open",
+        "menu",
+        "check"
+      ],
+      "required": [
+        0,
+        2
+      ]
+    },
+    "expected": {
+      "trials.0.omit": 1
+    },
+    "invalid": {
+      "steps": []
+    }
+  },
+  "root-cause-analyzer": {
+    "input": "causal-evidence",
+    "output": "cause-hypotheses",
+    "sample": {
+      "hypotheses": [
+        {
+          "id": "cache",
+          "support": [
+            "E1"
+          ],
+          "against": []
+        }
+      ]
+    },
+    "expected": {
+      "ranked.0.score": 1
+    },
+    "invalid": {
+      "hypotheses": [
+        {}
+      ]
+    }
+  },
+  "business-loss-analyzer": {
+    "input": "impact-inputs",
+    "output": "loss-range",
+    "sample": {
+      "exposure": 100,
+      "low": 0.1,
+      "high": 0.2,
+      "unitCost": 5
+    },
+    "expected": {
+      "low": 50,
+      "high": 100
+    },
+    "invalid": {
+      "low": 2,
+      "high": 3
+    }
+  },
+  "silent-failure-detector": {
+    "input": "operation-evidence",
+    "output": "silent-failures",
+    "sample": {
+      "operations": [
+        {
+          "id": "save",
+          "success": true,
+          "persisted": false
+        }
+      ]
+    },
+    "expected": {
+      "suspects.0": "save"
+    },
+    "invalid": {
+      "operations": []
+    }
+  },
+  "performance-test-designer": {
+    "input": "workload-profile",
+    "output": "load-plan",
+    "sample": {
+      "sessionsPerHour": 3600,
+      "requestsPerSession": 4,
+      "meanResponseMs": 500
+    },
+    "expected": {
+      "requestsPerSecond": 4,
+      "meanConcurrent": 2
+    },
+    "invalid": {
+      "sessionsPerHour": -1
+    }
+  },
+  "ux-reviewer": {
+    "input": "usability-trials",
+    "output": "usability-summary",
+    "sample": {
+      "trials": [
+        {
+          "task": "cart",
+          "success": true,
+          "assisted": false,
+          "ms": 200
+        }
+      ]
+    },
+    "expected": {
+      "tasks.0.independent": 1
+    },
+    "invalid": {
+      "trials": []
+    }
+  },
+  "empty-state-reviewer": {
+    "input": "empty-states",
+    "output": "empty-findings",
+    "sample": {
+      "states": [
+        {
+          "id": "cart",
+          "count": 0,
+          "loading": false,
+          "message": "Empty"
+        }
+      ]
+    },
+    "expected": {
+      "issues.0.reason": "no next step"
+    },
+    "invalid": {
+      "states": [
+        {
+          "id": "x",
+          "count": 4
+        }
+      ]
+    }
+  },
+  "dark-mode-reviewer": {
+    "input": "theme-captures",
+    "output": "theme-findings",
+    "sample": {
+      "threshold": 4,
+      "items": [
+        {
+          "id": "logo",
+          "light": 6,
+          "dark": 2
+        }
+      ]
+    },
+    "expected": {
+      "regressions.0": "logo"
+    },
+    "invalid": {
+      "items": []
+    }
+  },
+  "qa-daily-assistant": {
+    "input": "work-items",
+    "output": "daily-summary",
+    "sample": {
+      "items": [
+        {
+          "id": "A",
+          "state": "blocked",
+          "reason": "device"
+        },
+        {
+          "id": "B",
+          "state": "done"
+        }
+      ]
+    },
+    "expected": {
+      "blocked.0.id": "A"
+    },
+    "invalid": {
+      "items": [
+        {
+          "id": "a",
+          "state": "other"
+        }
+      ]
+    }
+  },
+  "qa-retrospective": {
+    "input": "work-items",
+    "output": "retro-themes",
+    "sample": {
+      "items": [
+        {
+          "id": "A",
+          "state": "blocked",
+          "reason": "device"
+        },
+        {
+          "id": "B",
+          "state": "done"
+        }
+      ]
+    },
+    "expected": {
+      "themes.0.reason": "device"
+    },
+    "invalid": {
+      "items": []
+    }
+  },
+  "ai-evaluation-designer": {
+    "input": "grading-rubric",
+    "output": "evaluation-plan",
+    "sample": {
+      "dimensions": [
+        {
+          "name": "accuracy",
+          "weight": 3
+        },
+        {
+          "name": "format",
+          "weight": 1
+        }
+      ],
+      "minimum": 0.8
+    },
+    "expected": {
+      "rubric.0.weight": 0.75
+    },
+    "invalid": {
+      "dimensions": []
+    }
+  },
+  "ai-test-designer": {
+    "input": "ai-examples",
+    "output": "evaluation-cases",
+    "sample": {
+      "examples": [
+        {
+          "id": "q",
+          "prompt": "Hello",
+          "expected": "Hi"
+        }
+      ]
+    },
+    "expected": {
+      "cases.2.review": true
+    },
+    "invalid": {
+      "examples": []
+    }
+  },
+  "hallucination-reviewer": {
+    "input": "claim-citations",
+    "output": "grounding-gaps",
+    "sample": {
+      "sources": {
+        "x": "A"
+      },
+      "claims": [
+        {
+          "id": "q",
+          "source": "x",
+          "quote": "B"
+        }
+      ]
+    },
+    "expected": {
+      "issues.0.reason": "quote mismatch"
+    },
+    "invalid": {
+      "claims": []
+    }
+  },
+  "ai-output-validator": {
+    "input": "typed-object",
+    "output": "output-violations",
+    "sample": {
+      "types": {
+        "name": "string",
+        "count": "integer"
+      },
+      "value": {
+        "name": "cart",
+        "count": "3"
+      }
+    },
+    "expected": {
+      "wrongType.0": "count"
+    },
+    "invalid": {
+      "types": {
+        "a": "x"
+      },
+      "value": {}
+    }
+  },
+  "context-relevance-analyzer": {
+    "input": "query-context",
+    "output": "lexical-ranking",
+    "sample": {
+      "query": "Cart total",
+      "fragments": [
+        {
+          "id": "a",
+          "text": "Cart"
+        }
+      ]
+    },
+    "expected": {
+      "ranked.0.coverage": 0.5
+    },
+    "invalid": {
+      "query": ""
+    }
+  },
+  "agent-trajectory-reviewer": {
+    "input": "plan-trace",
+    "output": "trajectory-deviations",
+    "sample": {
+      "plan": [
+        "a",
+        "b"
+      ],
+      "actual": [
+        "a",
+        "c"
+      ]
+    },
+    "expected": {
+      "firstDifference": 1
+    },
+    "invalid": {
+      "plan": []
+    }
+  },
+  "mission-postmortem": {
+    "input": "mission-events",
+    "output": "mission-analysis",
+    "sample": {
+      "runId": "R",
+      "steps": [
+        {
+          "id": "s",
+          "status": "Failed",
+          "expected": "A",
+          "actual": "B",
+          "evidence": [
+            "e1"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "first.id": "s"
+    },
+    "invalid": {
+      "steps": []
+    }
+  },
+  "skill-reflection": {
+    "input": "mission-analysis",
+    "output": "reflection",
+    "sample": {
+      "runId": "R",
+      "first": {
+        "id": "s",
+        "status": "Failed",
+        "expected": "A",
+        "actual": "B",
+        "evidence": [
+          "e1"
+        ]
+      }
+    },
+    "expected": {
+      "status": "review"
+    },
+    "invalid": {}
+  },
+  "lessons-learned-extractor": {
+    "input": "reflection",
+    "output": "lesson-drafts",
+    "sample": {
+      "runId": "r",
+      "step": "s",
+      "status": "review",
+      "expected": "A",
+      "actual": "B",
+      "evidence": [
+        "e"
+      ]
+    },
+    "expected": {
+      "drafts.0.status": "PROPOSED"
+    },
+    "invalid": {
+      "runId": "r",
+      "status": "review"
+    }
+  },
+  "skill-reviewer": {
+    "input": "skill-metadata",
+    "output": "metadata-review",
+    "sample": {
+      "id": "one",
+      "path": "skills/one/SKILL.md",
+      "side_effects": [
+        "file_write"
+      ],
+      "capabilities": [
+        "isolated_js"
+      ],
+      "maturity": "DRAFT"
+    },
+    "expected": {
+      "issues.0": "non-read effect"
+    },
+    "invalid": {
+      "id": "one"
+    }
+  },
+  "workflow-designer": {
+    "input": "ordered-contracts",
+    "output": "workflow-spec",
+    "sample": {
+      "skills": [
+        {
+          "id": "a",
+          "input": "x",
+          "output": "y",
+          "capabilities": []
+        }
+      ]
+    },
+    "expected": {
+      "steps.1.use": "orchestrator.approval-gate"
+    },
+    "invalid": {
+      "skills": []
+    }
+  },
+  "knowledge-consolidator": {
+    "input": "facts",
+    "output": "consolidated-facts",
+    "sample": {
+      "facts": [
+        {
+          "id": "a",
+          "key": "limit",
+          "value": 1,
+          "source": "docs"
+        },
+        {
+          "id": "b",
+          "key": "limit",
+          "value": 2,
+          "source": "spec"
+        }
+      ]
+    },
+    "expected": {
+      "items.length": 2
+    },
+    "invalid": {
+      "facts": []
+    }
+  },
+  "bug-archaeologist": {
+    "input": "defect-history",
+    "output": "historical-defects",
+    "sample": {
+      "changes": [
+        "cart"
+      ],
+      "defects": [
+        {
+          "id": "D",
+          "area": "cart",
+          "test": "T",
+          "fixed": "b1",
+          "reopened": true
+        }
+      ]
+    },
+    "expected": {
+      "matches.0.id": "D"
+    },
+    "invalid": {
+      "changes": []
+    }
+  },
+  "historical-memory-tester": {
+    "input": "historical-defects",
+    "output": "retest-proposals",
+    "sample": {
+      "matches": [
+        {
+          "id": "D",
+          "area": "cart",
+          "test": "T",
+          "fixed": "b1",
+          "reopened": true
+        }
+      ]
+    },
+    "expected": {
+      "tests.0": "T"
+    },
+    "invalid": {}
+  },
+  "regression-predictor": {
+    "input": "defect-history",
+    "output": "historical-risk",
+    "sample": {
+      "changes": [
+        "cart"
+      ],
+      "defects": [
+        {
+          "id": "D",
+          "area": "cart",
+          "test": "T",
+          "fixed": "b1",
+          "reopened": true
+        }
+      ]
+    },
+    "expected": {
+      "ranking.0.score": 2
+    },
+    "invalid": {
+      "changes": []
+    }
+  },
+  "invisible-requirements": {
+    "input": "action-inventory",
+    "output": "implicit-questions",
+    "sample": {
+      "actions": [
+        "save",
+        "search"
+      ],
+      "documented": [
+        "save:offline"
+      ]
+    },
+    "expected": {
+      "questions.length": 5
+    },
+    "invalid": {
+      "actions": []
+    }
+  },
+  "what-if-analyzer": {
+    "input": "process-faults",
+    "output": "fault-scenarios",
+    "sample": {
+      "stages": [
+        "pay"
+      ],
+      "faults": [
+        "offline"
+      ]
+    },
+    "expected": {
+      "scenarios.0.fault": "offline"
+    },
+    "invalid": {
+      "stages": []
+    }
+  },
+  "quality-devils-advocate": {
+    "input": "review-claims",
+    "output": "challenge-questions",
+    "sample": {
+      "claims": [
+        {
+          "id": "a",
+          "evidence": [
+            "r"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "questions.0.field": "scope"
+    },
+    "invalid": {
+      "claims": []
+    }
+  },
+  "unknown-unknowns-explorer": {
+    "input": "coverage-dimensions",
+    "output": "untested-intersections",
+    "sample": {
+      "factors": {
+        "os": [
+          "android",
+          "ios"
+        ],
+        "mode": [
+          "on",
+          "off"
+        ],
+        "lang": [
+          "pl",
+          "en"
+        ]
+      },
+      "observed": []
+    },
+    "expected": {
+      "missing.length": 8
+    },
+    "invalid": {
+      "factors": {}
+    }
+  }
+}

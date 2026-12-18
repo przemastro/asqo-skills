@@ -1,0 +1,22 @@
+{
+  "id": "ai-evaluation-designer",
+  "version": "1.0.0",
+  "path": "skills/ai-evaluation-designer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Normalize positive rubric weights and derive per-dimension maximum contribution to a supplied threshold.",
+  "inputs": [
+    "grading-rubric"
+  ],
+  "outputs": [
+    "evaluation-plan"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

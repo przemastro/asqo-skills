@@ -1,0 +1,22 @@
+{
+  "id": "boundary-value-analyzer",
+  "version": "1.0.0",
+  "path": "skills/boundary-value-analyzer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Produce three-point boundary values for inclusive integer limits.",
+  "inputs": [
+    "integer-range"
+  ],
+  "outputs": [
+    "boundaries"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

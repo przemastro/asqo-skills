@@ -1,0 +1,22 @@
+{
+  "id": "model-routing-advisor",
+  "version": "1.0.0",
+  "path": "skills/model-routing-advisor/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Rank approved models satisfying all required capabilities by supplied estimated cost under an explicit budget.",
+  "inputs": [
+    "model-options"
+  ],
+  "outputs": [
+    "model-recommendation"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "mission-postmortem",
+  "version": "1.0.0",
+  "path": "skills/mission-postmortem/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Identify first interruption, preceding completed steps and later side effects requiring review.",
+  "inputs": [
+    "mission-events"
+  ],
+  "outputs": [
+    "mission-analysis"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

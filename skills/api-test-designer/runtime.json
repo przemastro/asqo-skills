@@ -1,0 +1,9 @@
+{
+  "id": "api-test-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "api-inventory",
+  "output": "api-cases",
+  "capabilities": []
+}

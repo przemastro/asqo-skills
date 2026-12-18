@@ -1,0 +1,22 @@
+{
+  "id": "log-privacy-reviewer",
+  "version": "1.0.0",
+  "path": "skills/log-privacy-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find potentially sensitive log lines by pattern and return line numbers only. No completeness guarantee.",
+  "inputs": [
+    "log-text"
+  ],
+  "outputs": [
+    "privacy-locations"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

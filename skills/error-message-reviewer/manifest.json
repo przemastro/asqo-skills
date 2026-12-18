@@ -1,0 +1,22 @@
+{
+  "id": "error-message-reviewer",
+  "version": "1.0.0",
+  "path": "skills/error-message-reviewer/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Flag generic errors, unhandled exception text and messages without a recognized Polish or English recovery action.",
+  "inputs": [
+    "error-copy"
+  ],
+  "outputs": [
+    "copy-hints"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

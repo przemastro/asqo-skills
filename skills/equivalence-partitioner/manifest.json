@@ -1,0 +1,22 @@
+{
+  "id": "equivalence-partitioner",
+  "version": "1.0.0",
+  "path": "skills/equivalence-partitioner/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Partition integers into below, inside and above an inclusive range.",
+  "inputs": [
+    "integer-range"
+  ],
+  "outputs": [
+    "partitions"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

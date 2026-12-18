@@ -1,0 +1,19 @@
+{
+  "id": "ui-api-db-consistency",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "database-validator",
+      "use": "database-validator",
+      "input": "layer-exports",
+      "output": "layer-diff"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "layer-diff",
+      "output": "approved-layer-diff",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

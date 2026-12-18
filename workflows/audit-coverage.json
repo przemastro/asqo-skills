@@ -1,0 +1,31 @@
+{
+  "id": "audit-coverage",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "traceability-matrix-generator",
+      "use": "traceability-matrix-generator",
+      "input": "test-inventory",
+      "output": "trace-matrix"
+    },
+    {
+      "id": "coverage-analyzer",
+      "use": "coverage-analyzer",
+      "input": "trace-matrix",
+      "output": "coverage-metrics"
+    },
+    {
+      "id": "test-gap-analyzer",
+      "use": "test-gap-analyzer",
+      "input": "coverage-metrics",
+      "output": "coverage-gaps"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "coverage-gaps",
+      "output": "approved-coverage-gaps",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

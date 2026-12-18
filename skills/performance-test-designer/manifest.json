@@ -1,0 +1,22 @@
+{
+  "id": "performance-test-designer",
+  "version": "1.0.0",
+  "path": "skills/performance-test-designer/SKILL.md",
+  "domain": "performance",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Estimate steady-state request rates and concurrent requests for an approved workload model. No traffic generation.",
+  "inputs": [
+    "workload-profile"
+  ],
+  "outputs": [
+    "load-plan"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

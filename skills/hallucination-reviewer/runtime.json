@@ -1,0 +1,9 @@
+{
+  "id": "hallucination-reviewer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "claim-citations",
+  "output": "grounding-gaps",
+  "capabilities": []
+}

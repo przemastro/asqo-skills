@@ -1,0 +1,22 @@
+{
+  "id": "pairwise-generator",
+  "version": "1.0.0",
+  "path": "skills/pairwise-generator/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Cover all pairs of distinct categorical factors using deterministic greedy selection. No constraints.",
+  "inputs": [
+    "factor-levels"
+  ],
+  "outputs": [
+    "pairwise-suite"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

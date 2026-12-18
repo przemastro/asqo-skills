@@ -1,0 +1,9 @@
+{
+  "id": "lessons-learned-extractor",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "reflection",
+  "output": "lesson-drafts",
+  "capabilities": []
+}

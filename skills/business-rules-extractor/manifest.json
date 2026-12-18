@@ -1,0 +1,22 @@
+{
+  "id": "business-rules-extractor",
+  "version": "1.0.0",
+  "path": "skills/business-rules-extractor/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Extract explicit obligations, conditions, assignments and outcomes with original wording.",
+  "inputs": [
+    "conflict-review"
+  ],
+  "outputs": [
+    "rules-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

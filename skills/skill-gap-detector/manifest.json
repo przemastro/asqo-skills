@@ -1,0 +1,22 @@
+{
+  "id": "skill-gap-detector",
+  "version": "1.0.0",
+  "path": "skills/skill-gap-detector/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Distinguish unavailable capabilities from available but unapproved providers without enabling them.",
+  "inputs": [
+    "skill-needs"
+  ],
+  "outputs": [
+    "skill-gaps"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "mobile-permission-reviewer",
+  "version": "1.0.0",
+  "path": "skills/mobile-permission-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare declared mobile permission names with reviewed feature rationales and recorded use.",
+  "inputs": [
+    "mobile-permissions"
+  ],
+  "outputs": [
+    "mobile-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

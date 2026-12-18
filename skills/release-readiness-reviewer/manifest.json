@@ -1,0 +1,22 @@
+{
+  "id": "release-readiness-reviewer",
+  "version": "1.0.0",
+  "path": "skills/release-readiness-reviewer/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Check one build against mandatory test IDs, open blockers and non-passing results. Reject ambiguous retries.",
+  "inputs": [
+    "release-evidence"
+  ],
+  "outputs": [
+    "readiness"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

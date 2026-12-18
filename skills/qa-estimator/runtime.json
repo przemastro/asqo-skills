@@ -1,0 +1,9 @@
+{
+  "id": "qa-estimator",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "task-estimates",
+  "output": "effort-estimate",
+  "capabilities": []
+}

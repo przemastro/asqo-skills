@@ -1,0 +1,22 @@
+{
+  "id": "prompt-regression-analyzer",
+  "version": "1.0.0",
+  "path": "skills/prompt-regression-analyzer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Identify per-case grade regressions across two prompt versions with optional absolute tolerance.",
+  "inputs": [
+    "paired-grades"
+  ],
+  "outputs": [
+    "prompt-regressions"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

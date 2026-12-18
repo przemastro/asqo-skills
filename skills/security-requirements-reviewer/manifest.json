@@ -1,0 +1,22 @@
+{
+  "id": "security-requirements-reviewer",
+  "version": "1.0.0",
+  "path": "skills/security-requirements-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Check supplied control IDs for linked requirements, explicit expected outcomes and verification cases.",
+  "inputs": [
+    "control-requirements"
+  ],
+  "outputs": [
+    "control-trace"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "duplicate-test-detector",
+  "version": "1.0.0",
+  "path": "skills/duplicate-test-detector/SKILL.md",
+  "domain": "automation",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find exact normalized ordered step and oracle matches across test IDs. Data-sensitive differences remain distinct.",
+  "inputs": [
+    "test-steps"
+  ],
+  "outputs": [
+    "duplicate-tests"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

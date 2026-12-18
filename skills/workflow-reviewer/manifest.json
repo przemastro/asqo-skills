@@ -1,0 +1,22 @@
+{
+  "id": "workflow-reviewer",
+  "version": "1.0.0",
+  "path": "skills/workflow-reviewer/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Report duplicate step IDs, discontinuous data types and missing review gates in declarative workflow JSON.",
+  "inputs": [
+    "workflow-spec"
+  ],
+  "outputs": [
+    "workflow-issues"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

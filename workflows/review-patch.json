@@ -1,0 +1,25 @@
+{
+  "id": "review-patch",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "git-diff-analyzer",
+      "use": "git-diff-analyzer",
+      "input": "unified-diff",
+      "output": "change-summary"
+    },
+    {
+      "id": "pull-request-qa-reviewer",
+      "use": "pull-request-qa-reviewer",
+      "input": "change-summary",
+      "output": "pr-checks"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "pr-checks",
+      "output": "approved-pr-checks",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

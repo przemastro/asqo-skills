@@ -1,0 +1,22 @@
+{
+  "id": "application-behavior-modeler",
+  "version": "1.0.0",
+  "path": "skills/application-behavior-modeler/SKILL.md",
+  "domain": "exploration",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Group observed transitions per state and action, marking ambiguous destinations. No inferred transitions.",
+  "inputs": [
+    "navigation-graph"
+  ],
+  "outputs": [
+    "observed-model"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

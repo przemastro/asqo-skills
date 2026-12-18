@@ -1,0 +1,22 @@
+{
+  "id": "exploratory-charter-designer",
+  "version": "1.0.0",
+  "path": "skills/exploratory-charter-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Allocate a limited exploration timebox proportionally to reviewed risk scores with explicit omissions.",
+  "inputs": [
+    "risk-ranking"
+  ],
+  "outputs": [
+    "charters"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

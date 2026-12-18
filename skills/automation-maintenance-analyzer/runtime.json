@@ -1,0 +1,9 @@
+{
+  "id": "automation-maintenance-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "repair-history",
+  "output": "repair-cost",
+  "capabilities": []
+}

@@ -1,0 +1,9 @@
+{
+  "id": "decision-table-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "decision-rules",
+  "output": "decision-table",
+  "capabilities": []
+}

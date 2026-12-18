@@ -1,0 +1,9 @@
+{
+  "id": "automation-candidate-selector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "automation-estimates",
+  "output": "automation-roi",
+  "capabilities": []
+}

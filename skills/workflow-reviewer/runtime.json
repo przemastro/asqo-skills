@@ -1,0 +1,9 @@
+{
+  "id": "workflow-reviewer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "workflow-spec",
+  "output": "workflow-issues",
+  "capabilities": []
+}

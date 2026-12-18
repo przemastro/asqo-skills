@@ -1,0 +1,9 @@
+{
+  "id": "historical-memory-tester",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "historical-defects",
+  "output": "retest-proposals",
+  "capabilities": []
+}

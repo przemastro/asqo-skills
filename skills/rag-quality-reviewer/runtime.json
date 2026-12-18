@@ -1,0 +1,9 @@
+{
+  "id": "rag-quality-reviewer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "retrieval-results",
+  "output": "retrieval-metrics",
+  "capabilities": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "test-oracle-designer",
+  "version": "1.0.0",
+  "path": "skills/test-oracle-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Extract expected statements and line references. Numeric and text expectations remain subject to human approval.",
+  "inputs": [
+    "test-cases"
+  ],
+  "outputs": [
+    "test-oracles"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

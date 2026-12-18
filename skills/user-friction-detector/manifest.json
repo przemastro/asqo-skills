@@ -1,0 +1,22 @@
+{
+  "id": "user-friction-detector",
+  "version": "1.0.0",
+  "path": "skills/user-friction-detector/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find slow steps and immediate A to B to A returns. These signals need contextual review.",
+  "inputs": [
+    "journey-timings"
+  ],
+  "outputs": [
+    "friction-signals"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

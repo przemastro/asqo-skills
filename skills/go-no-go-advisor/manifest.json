@@ -1,0 +1,22 @@
+{
+  "id": "go-no-go-advisor",
+  "version": "1.0.0",
+  "path": "skills/go-no-go-advisor/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Recommend holding or requesting release review. Never authorize deployment.",
+  "inputs": [
+    "readiness"
+  ],
+  "outputs": [
+    "release-advice"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

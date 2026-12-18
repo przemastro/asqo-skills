@@ -1,0 +1,22 @@
+{
+  "id": "test-data-designer",
+  "version": "1.0.0",
+  "path": "skills/test-data-designer/SKILL.md",
+  "domain": "database",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Create valid baseline and single-field invalid variants for bounded integer columns.",
+  "inputs": [
+    "integer-fields"
+  ],
+  "outputs": [
+    "data-blueprint"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

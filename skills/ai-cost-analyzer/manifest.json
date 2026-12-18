@@ -1,0 +1,22 @@
+{
+  "id": "ai-cost-analyzer",
+  "version": "1.0.0",
+  "path": "skills/ai-cost-analyzer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Estimate cost from supplied uncached per-million token rates in a single currency. No provider calls.",
+  "inputs": [
+    "model-usage"
+  ],
+  "outputs": [
+    "usage-cost"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

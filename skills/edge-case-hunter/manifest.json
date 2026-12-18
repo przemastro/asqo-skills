@@ -1,0 +1,22 @@
+{
+  "id": "edge-case-hunter",
+  "version": "1.0.0",
+  "path": "skills/edge-case-hunter/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find singletons, zero crossings, signed limits and lengths around the maximal inclusive value.",
+  "inputs": [
+    "integer-fields"
+  ],
+  "outputs": [
+    "edge-cases"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "root-cause-analyzer",
+  "version": "1.0.0",
+  "path": "skills/root-cause-analyzer/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Sort supplied hypotheses by supporting minus contrary evidence references and retain contradictions. No proof of causation.",
+  "inputs": [
+    "causal-evidence"
+  ],
+  "outputs": [
+    "cause-hypotheses"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

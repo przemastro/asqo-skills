@@ -1,0 +1,22 @@
+{
+  "id": "bug-report-generator",
+  "version": "1.0.0",
+  "path": "skills/bug-report-generator/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Draft reproducible defect records with missing evidence identified. No issue is submitted.",
+  "inputs": [
+    "discrepancies"
+  ],
+  "outputs": [
+    "defect-drafts"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

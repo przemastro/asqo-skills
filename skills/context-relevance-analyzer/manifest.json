@@ -1,0 +1,22 @@
+{
+  "id": "context-relevance-analyzer",
+  "version": "1.0.0",
+  "path": "skills/context-relevance-analyzer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Rank context fragments by normalized query word coverage. Lexical overlap is only a retrieval hint.",
+  "inputs": [
+    "query-context"
+  ],
+  "outputs": [
+    "lexical-ranking"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

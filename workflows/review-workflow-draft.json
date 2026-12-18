@@ -1,0 +1,25 @@
+{
+  "id": "review-workflow-draft",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "workflow-designer",
+      "use": "workflow-designer",
+      "input": "ordered-contracts",
+      "output": "workflow-spec"
+    },
+    {
+      "id": "workflow-reviewer",
+      "use": "workflow-reviewer",
+      "input": "workflow-spec",
+      "output": "workflow-issues"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "workflow-issues",
+      "output": "approved-workflow-issues",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

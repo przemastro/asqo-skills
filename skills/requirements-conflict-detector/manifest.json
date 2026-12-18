@@ -1,0 +1,22 @@
+{
+  "id": "requirements-conflict-detector",
+  "version": "1.0.0",
+  "path": "skills/requirements-conflict-detector/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find incompatible values for repeated equals or colon assignments inside a story. Check context manually.",
+  "inputs": [
+    "ambiguity-review"
+  ],
+  "outputs": [
+    "conflict-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "translation-reviewer",
+  "version": "1.0.0",
+  "path": "skills/translation-reviewer/SKILL.md",
+  "domain": "accessibility",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Check brace and printf placeholders and unchanged translations. No semantic translation grading.",
+  "inputs": [
+    "locale-pair"
+  ],
+  "outputs": [
+    "locale-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

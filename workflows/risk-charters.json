@@ -1,0 +1,25 @@
+{
+  "id": "risk-charters",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "risk-based-testing",
+      "use": "risk-based-testing",
+      "input": "risk-register",
+      "output": "risk-ranking"
+    },
+    {
+      "id": "exploratory-charter-designer",
+      "use": "exploratory-charter-designer",
+      "input": "risk-ranking",
+      "output": "charters"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "charters",
+      "output": "approved-charters",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

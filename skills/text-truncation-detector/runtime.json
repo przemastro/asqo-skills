@@ -1,0 +1,9 @@
+{
+  "id": "text-truncation-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "text-measurements",
+  "output": "overflow-check",
+  "capabilities": []
+}

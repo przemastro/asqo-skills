@@ -1,0 +1,22 @@
+{
+  "id": "change-based-test-selector",
+  "version": "1.0.0",
+  "path": "skills/change-based-test-selector/SKILL.md",
+  "domain": "ci-cd",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Select enabled tests directly tracing changed IDs. Flag missing coverage.",
+  "inputs": [
+    "test-inventory"
+  ],
+  "outputs": [
+    "change-selection"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

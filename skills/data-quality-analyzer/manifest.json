@@ -1,0 +1,22 @@
+{
+  "id": "data-quality-analyzer",
+  "version": "1.0.0",
+  "path": "skills/data-quality-analyzer/SKILL.md",
+  "domain": "database",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find duplicate scalar keys and blank required fields. Only row numbers and column names are returned.",
+  "inputs": [
+    "tabular-data"
+  ],
+  "outputs": [
+    "data-findings"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

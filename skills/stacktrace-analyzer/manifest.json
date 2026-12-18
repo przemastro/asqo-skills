@@ -1,0 +1,22 @@
+{
+  "id": "stacktrace-analyzer",
+  "version": "1.0.0",
+  "path": "skills/stacktrace-analyzer/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Extract JVM exception classes and source file locations from stack frames. Do not retain arbitrary messages.",
+  "inputs": [
+    "log-text"
+  ],
+  "outputs": [
+    "stack-summary"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

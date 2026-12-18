@@ -1,0 +1,9 @@
+{
+  "id": "skill-evaluation",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "skill-trials",
+  "output": "skill-scores",
+  "capabilities": []
+}

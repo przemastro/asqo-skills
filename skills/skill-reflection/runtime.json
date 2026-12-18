@@ -1,0 +1,9 @@
+{
+  "id": "skill-reflection",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "mission-analysis",
+  "output": "reflection",
+  "capabilities": []
+}

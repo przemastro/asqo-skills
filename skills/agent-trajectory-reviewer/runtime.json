@@ -1,0 +1,9 @@
+{
+  "id": "agent-trajectory-reviewer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "plan-trace",
+  "output": "trajectory-deviations",
+  "capabilities": []
+}

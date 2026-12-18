@@ -1,0 +1,22 @@
+{
+  "id": "rag-quality-reviewer",
+  "version": "1.0.0",
+  "path": "skills/rag-quality-reviewer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Measure precision, recall and reciprocal rank on ordered unique document IDs against supplied relevance labels.",
+  "inputs": [
+    "retrieval-results"
+  ],
+  "outputs": [
+    "retrieval-metrics"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

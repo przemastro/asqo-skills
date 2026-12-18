@@ -1,0 +1,22 @@
+{
+  "id": "flaky-test-analyzer",
+  "version": "1.0.0",
+  "path": "skills/flaky-test-analyzer/SKILL.md",
+  "domain": "automation",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Flag tests with both passes and failures on the same build and environment. Mixed outcomes require investigation.",
+  "inputs": [
+    "run-history"
+  ],
+  "outputs": [
+    "flaky-candidates"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

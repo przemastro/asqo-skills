@@ -1,0 +1,22 @@
+{
+  "id": "invisible-requirements",
+  "version": "1.0.0",
+  "path": "skills/invisible-requirements/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Generate clarification questions for undocumented cancellation, retry and offline behavior. No implied acceptance criteria.",
+  "inputs": [
+    "action-inventory"
+  ],
+  "outputs": [
+    "implicit-questions"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

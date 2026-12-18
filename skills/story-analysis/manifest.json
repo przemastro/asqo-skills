@@ -1,0 +1,22 @@
+{
+  "id": "story-analysis",
+  "version": "1.0.0",
+  "path": "skills/story-analysis/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Parse English or Polish stories and preserve line evidence, actor, goal and benefit when explicit.",
+  "inputs": [
+    "stories"
+  ],
+  "outputs": [
+    "story-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

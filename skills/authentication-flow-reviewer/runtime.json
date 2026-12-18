@@ -1,0 +1,9 @@
+{
+  "id": "authentication-flow-reviewer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "authentication-trace",
+  "output": "authentication-issues",
+  "capabilities": []
+}

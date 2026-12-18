@@ -1,0 +1,22 @@
+{
+  "id": "skill-reviewer",
+  "version": "1.0.0",
+  "path": "skills/skill-reviewer/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Review manifest paths, permission declarations and status for local isolated skills. Never grant trust.",
+  "inputs": [
+    "skill-metadata"
+  ],
+  "outputs": [
+    "metadata-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

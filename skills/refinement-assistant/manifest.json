@@ -1,0 +1,22 @@
+{
+  "id": "refinement-assistant",
+  "version": "1.0.0",
+  "path": "skills/refinement-assistant/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Build evidence-linked refinement questions in Polish from gaps, conflicts, vague wording and dependencies.",
+  "inputs": [
+    "testability-review"
+  ],
+  "outputs": [
+    "refinement-report"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

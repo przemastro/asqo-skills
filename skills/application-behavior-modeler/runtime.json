@@ -1,0 +1,9 @@
+{
+  "id": "application-behavior-modeler",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "navigation-graph",
+  "output": "observed-model",
+  "capabilities": []
+}

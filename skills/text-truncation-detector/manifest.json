@@ -1,0 +1,22 @@
+{
+  "id": "text-truncation-detector",
+  "version": "1.0.0",
+  "path": "skills/text-truncation-detector/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Flag horizontal or vertical text overflow from captured client and scroll dimensions. Confirm intentional clipping.",
+  "inputs": [
+    "text-measurements"
+  ],
+  "outputs": [
+    "overflow-check"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

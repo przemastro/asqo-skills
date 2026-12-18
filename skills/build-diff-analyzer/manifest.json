@@ -1,0 +1,22 @@
+{
+  "id": "build-diff-analyzer",
+  "version": "1.0.0",
+  "path": "skills/build-diff-analyzer/SKILL.md",
+  "domain": "ci-cd",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare artifact path to checksum manifests. Report unchanged counts and changed paths.",
+  "inputs": [
+    "artifact-checksums"
+  ],
+  "outputs": [
+    "build-diff"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

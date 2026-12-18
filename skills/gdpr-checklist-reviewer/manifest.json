@@ -1,0 +1,22 @@
+{
+  "id": "gdpr-checklist-reviewer",
+  "version": "1.0.0",
+  "path": "skills/gdpr-checklist-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Track supplied privacy checklist evidence, owners and unresolved items per processing activity. No legal verdict.",
+  "inputs": [
+    "privacy-evidence"
+  ],
+  "outputs": [
+    "privacy-open-items"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

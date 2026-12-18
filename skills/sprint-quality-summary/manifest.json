@@ -1,0 +1,22 @@
+{
+  "id": "sprint-quality-summary",
+  "version": "1.0.0",
+  "path": "skills/sprint-quality-summary/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Report distinct test outcomes, attempts and recovered failures in chronological input order.",
+  "inputs": [
+    "run-history"
+  ],
+  "outputs": [
+    "sprint-summary"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

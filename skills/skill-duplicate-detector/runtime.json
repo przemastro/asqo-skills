@@ -1,0 +1,9 @@
+{
+  "id": "skill-duplicate-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "skill-contracts",
+  "output": "overlap-candidates",
+  "capabilities": []
+}

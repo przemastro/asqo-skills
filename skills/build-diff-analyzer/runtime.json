@@ -1,0 +1,9 @@
+{
+  "id": "build-diff-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "artifact-checksums",
+  "output": "build-diff",
+  "capabilities": []
+}

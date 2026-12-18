@@ -1,0 +1,9 @@
+{
+  "id": "model-routing-advisor",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "model-options",
+  "output": "model-recommendation",
+  "capabilities": []
+}

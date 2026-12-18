@@ -1,0 +1,9 @@
+{
+  "id": "allure-report-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "allure-results",
+  "output": "allure-summary",
+  "capabilities": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "end-to-end-designer",
+  "version": "1.0.0",
+  "path": "skills/end-to-end-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find one shortest action sequence per reachable explicit goal or terminal state.",
+  "inputs": [
+    "state-model"
+  ],
+  "outputs": [
+    "journey-tests"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

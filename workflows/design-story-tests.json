@@ -1,0 +1,37 @@
+{
+  "id": "design-story-tests",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "story-analysis",
+      "use": "story-analysis",
+      "input": "stories",
+      "output": "story-review"
+    },
+    {
+      "id": "acceptance-criteria-reviewer",
+      "use": "acceptance-criteria-reviewer",
+      "input": "story-review",
+      "output": "criteria-review"
+    },
+    {
+      "id": "test-case-designer",
+      "use": "test-case-designer",
+      "input": "criteria-review",
+      "output": "test-cases"
+    },
+    {
+      "id": "test-oracle-designer",
+      "use": "test-oracle-designer",
+      "input": "test-cases",
+      "output": "test-oracles"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "test-oracles",
+      "output": "approved-test-oracles",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sql-query-generator",
+  "version": "1.0.0",
+  "path": "skills/sql-query-generator/SKILL.md",
+  "domain": "database",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Render PostgreSQL read-only null and duplicate count queries using simple quoted identifiers. No database connection.",
+  "inputs": [
+    "column-checks"
+  ],
+  "outputs": [
+    "read-queries"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

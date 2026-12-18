@@ -1,0 +1,22 @@
+{
+  "id": "bug-severity-classifier",
+  "version": "1.0.0",
+  "path": "skills/bug-severity-classifier/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Propose impact severity from explicit data loss, blocked flow and workaround flags. Human triage required.",
+  "inputs": [
+    "defect-impact"
+  ],
+  "outputs": [
+    "severity-proposal"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sanity-suite-designer",
+  "version": "1.0.0",
+  "path": "skills/sanity-suite-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Select smoke checks and sanity cases tied to changed requirements.",
+  "inputs": [
+    "test-inventory"
+  ],
+  "outputs": [
+    "sanity-selection"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

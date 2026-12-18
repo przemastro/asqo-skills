@@ -1,0 +1,22 @@
+{
+  "id": "duplicate-bug-detector",
+  "version": "1.0.0",
+  "path": "skills/duplicate-bug-detector/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find possible duplicates by normalized exact title and area. Never merge issues automatically.",
+  "inputs": [
+    "defect-list"
+  ],
+  "outputs": [
+    "duplicate-bugs"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "historical-retest-plan",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "bug-archaeologist",
+      "use": "bug-archaeologist",
+      "input": "defect-history",
+      "output": "historical-defects"
+    },
+    {
+      "id": "historical-memory-tester",
+      "use": "historical-memory-tester",
+      "input": "historical-defects",
+      "output": "retest-proposals"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "retest-proposals",
+      "output": "approved-retest-proposals",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

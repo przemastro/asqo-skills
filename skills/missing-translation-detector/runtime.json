@@ -1,0 +1,9 @@
+{
+  "id": "missing-translation-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "locale-pair",
+  "output": "locale-gaps",
+  "capabilities": []
+}

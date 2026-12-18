@@ -1,0 +1,22 @@
+{
+  "id": "loading-state-reviewer",
+  "version": "1.0.0",
+  "path": "skills/loading-state-reviewer/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Match start, completion and failure events by request ID and report unresolved or late UI states.",
+  "inputs": [
+    "loading-trace"
+  ],
+  "outputs": [
+    "loading-issues"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

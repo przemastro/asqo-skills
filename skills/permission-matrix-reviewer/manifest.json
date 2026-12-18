@@ -1,0 +1,22 @@
+{
+  "id": "permission-matrix-reviewer",
+  "version": "1.0.0",
+  "path": "skills/permission-matrix-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare approved and observed role-action grants in exported matrices. No requests or account changes.",
+  "inputs": [
+    "role-matrix"
+  ],
+  "outputs": [
+    "role-diff"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

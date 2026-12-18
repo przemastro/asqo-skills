@@ -1,0 +1,22 @@
+{
+  "id": "testability-reviewer",
+  "version": "1.0.0",
+  "path": "skills/testability-reviewer/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Identify missing observable outcomes, unresolved ambiguity and conflicting expectations for each story.",
+  "inputs": [
+    "impact-review"
+  ],
+  "outputs": [
+    "testability-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "failure-classifier",
+  "version": "1.0.0",
+  "path": "skills/failure-classifier/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Identify assertion, locator, connectivity and timeout signals without assigning an unverified root cause.",
+  "inputs": [
+    "log-text"
+  ],
+  "outputs": [
+    "failure-signals"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

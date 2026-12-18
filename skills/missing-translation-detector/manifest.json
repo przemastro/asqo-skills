@@ -1,0 +1,22 @@
+{
+  "id": "missing-translation-detector",
+  "version": "1.0.0",
+  "path": "skills/missing-translation-detector/SKILL.md",
+  "domain": "accessibility",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find missing, blank and unexpected locale keys in flat dictionaries.",
+  "inputs": [
+    "locale-pair"
+  ],
+  "outputs": [
+    "locale-gaps"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

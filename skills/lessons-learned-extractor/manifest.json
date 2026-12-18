@@ -1,0 +1,22 @@
+{
+  "id": "lessons-learned-extractor",
+  "version": "1.0.0",
+  "path": "skills/lessons-learned-extractor/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Draft a regression lesson only from a reviewable discrepancy with evidence. Publication requires independent review.",
+  "inputs": [
+    "reflection"
+  ],
+  "outputs": [
+    "lesson-drafts"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

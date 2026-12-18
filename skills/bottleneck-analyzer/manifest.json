@@ -1,0 +1,22 @@
+{
+  "id": "bottleneck-analyzer",
+  "version": "1.0.0",
+  "path": "skills/bottleneck-analyzer/SKILL.md",
+  "domain": "performance",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Rank non-overlapping stage durations by total share and average. Parallel spans must be separated first.",
+  "inputs": [
+    "stage-timings"
+  ],
+  "outputs": [
+    "stage-ranking"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

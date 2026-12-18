@@ -1,0 +1,9 @@
+{
+  "id": "dependency-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "rules-review",
+  "output": "dependency-review",
+  "capabilities": []
+}

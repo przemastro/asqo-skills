@@ -1,0 +1,9 @@
+{
+  "id": "escaped-defect-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "defect-list",
+  "output": "escape-summary",
+  "capabilities": []
+}

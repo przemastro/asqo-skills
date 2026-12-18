@@ -1,0 +1,22 @@
+{
+  "id": "assertion-reviewer",
+  "version": "1.0.0",
+  "path": "skills/assertion-reviewer/SKILL.md",
+  "domain": "automation",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find literal boolean expectations, identical simple operands and files with no recognized assertions. Lexical checks only.",
+  "inputs": [
+    "test-sources"
+  ],
+  "outputs": [
+    "assertion-hints"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

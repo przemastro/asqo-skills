@@ -1,0 +1,9 @@
+{
+  "id": "empty-state-reviewer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "empty-states",
+  "output": "empty-findings",
+  "capabilities": []
+}

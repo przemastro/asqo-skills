@@ -1,0 +1,22 @@
+{
+  "id": "visual-regression",
+  "version": "1.0.0",
+  "path": "skills/visual-regression/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare small equal-sized opaque RGB crops using a per-channel tolerance. No resizing or alignment.",
+  "inputs": [
+    "pixel-pair"
+  ],
+  "outputs": [
+    "pixel-diff"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

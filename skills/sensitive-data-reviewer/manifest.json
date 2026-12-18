@@ -1,0 +1,22 @@
+{
+  "id": "sensitive-data-reviewer",
+  "version": "1.0.0",
+  "path": "skills/sensitive-data-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Flag possible email, credential field and long-number patterns by artifact index. Never return matched values.",
+  "inputs": [
+    "text-artifacts"
+  ],
+  "outputs": [
+    "sensitive-locations"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "automation-maintenance-analyzer",
+  "version": "1.0.0",
+  "path": "skills/automation-maintenance-analyzer/SKILL.md",
+  "domain": "automation",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Aggregate actual repair minutes per test and estimate total cost using an explicit hourly rate.",
+  "inputs": [
+    "repair-history"
+  ],
+  "outputs": [
+    "repair-cost"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

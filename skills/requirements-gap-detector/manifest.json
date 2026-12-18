@@ -1,0 +1,22 @@
+{
+  "id": "requirements-gap-detector",
+  "version": "1.0.0",
+  "path": "skills/requirements-gap-detector/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Flag absent actor, goal, acceptance criteria, missing outcomes and negative paths for clarification.",
+  "inputs": [
+    "criteria-review"
+  ],
+  "outputs": [
+    "gap-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "test-data-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "integer-fields",
+  "output": "data-blueprint",
+  "capabilities": []
+}

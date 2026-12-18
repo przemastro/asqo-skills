@@ -1,0 +1,22 @@
+{
+  "id": "answer-consistency-reviewer",
+  "version": "1.0.0",
+  "path": "skills/answer-consistency-reviewer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Group normalized text variants by question. This measures lexical rather than semantic variation.",
+  "inputs": [
+    "repeated-answers"
+  ],
+  "outputs": [
+    "answer-variants"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

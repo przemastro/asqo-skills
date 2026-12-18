@@ -1,0 +1,9 @@
+{
+  "id": "knowledge-consolidator",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "facts",
+  "output": "consolidated-facts",
+  "capabilities": []
+}

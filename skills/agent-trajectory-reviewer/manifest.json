@@ -1,0 +1,22 @@
+{
+  "id": "agent-trajectory-reviewer",
+  "version": "1.0.0",
+  "path": "skills/agent-trajectory-reviewer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare ordered planned and observed skill IDs and report the first divergence and unfinished suffix.",
+  "inputs": [
+    "plan-trace"
+  ],
+  "outputs": [
+    "trajectory-deviations"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

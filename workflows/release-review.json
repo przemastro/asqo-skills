@@ -1,0 +1,25 @@
+{
+  "id": "release-review",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "release-readiness-reviewer",
+      "use": "release-readiness-reviewer",
+      "input": "release-evidence",
+      "output": "readiness"
+    },
+    {
+      "id": "go-no-go-advisor",
+      "use": "go-no-go-advisor",
+      "input": "readiness",
+      "output": "release-advice"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "release-advice",
+      "output": "approved-release-advice",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

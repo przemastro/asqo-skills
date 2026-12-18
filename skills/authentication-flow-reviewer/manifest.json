@@ -1,0 +1,22 @@
+{
+  "id": "authentication-flow-reviewer",
+  "version": "1.0.0",
+  "path": "skills/authentication-flow-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Check recorded login, logout and protected-view events against an explicit signed-out initial state.",
+  "inputs": [
+    "authentication-trace"
+  ],
+  "outputs": [
+    "authentication-issues"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

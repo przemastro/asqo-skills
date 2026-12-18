@@ -1,0 +1,22 @@
+{
+  "id": "session-policy-reviewer",
+  "version": "1.0.0",
+  "path": "skills/session-policy-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare configured idle and absolute timeouts with an explicit project policy in seconds.",
+  "inputs": [
+    "session-settings"
+  ],
+  "outputs": [
+    "session-gaps"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

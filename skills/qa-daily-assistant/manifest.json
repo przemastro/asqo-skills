@@ -1,0 +1,22 @@
+{
+  "id": "qa-daily-assistant",
+  "version": "1.0.0",
+  "path": "skills/qa-daily-assistant/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Separate completed, active, planned and blocked QA items for a daily update.",
+  "inputs": [
+    "work-items"
+  ],
+  "outputs": [
+    "daily-summary"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

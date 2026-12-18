@@ -1,0 +1,22 @@
+{
+  "id": "dark-mode-reviewer",
+  "version": "1.0.0",
+  "path": "skills/dark-mode-reviewer/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare measured light and dark contrast ratios per component using an explicit project threshold.",
+  "inputs": [
+    "theme-captures"
+  ],
+  "outputs": [
+    "theme-findings"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

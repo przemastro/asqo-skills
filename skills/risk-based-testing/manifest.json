@@ -1,0 +1,22 @@
+{
+  "id": "risk-based-testing",
+  "version": "1.0.0",
+  "path": "skills/risk-based-testing/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Rank risks by likelihood times impact using explicit one-to-five scores.",
+  "inputs": [
+    "risk-register"
+  ],
+  "outputs": [
+    "risk-ranking"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

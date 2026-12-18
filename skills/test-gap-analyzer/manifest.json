@@ -1,0 +1,22 @@
+{
+  "id": "test-gap-analyzer",
+  "version": "1.0.0",
+  "path": "skills/test-gap-analyzer/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Distinguish disabled-only coverage from requirements with no tests.",
+  "inputs": [
+    "coverage-metrics"
+  ],
+  "outputs": [
+    "coverage-gaps"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

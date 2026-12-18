@@ -1,0 +1,22 @@
+{
+  "id": "regression-predictor",
+  "version": "1.0.0",
+  "path": "skills/regression-predictor/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Rank changed areas by historical issue count plus reopened cases. Heuristic priority, not a probability.",
+  "inputs": [
+    "defect-history"
+  ],
+  "outputs": [
+    "historical-risk"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

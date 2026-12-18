@@ -1,0 +1,9 @@
+{
+  "id": "regression-suite-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "test-inventory",
+  "output": "regression-selection",
+  "capabilities": []
+}

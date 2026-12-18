@@ -1,0 +1,73 @@
+{
+  "id": "review-requirements",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "story-analysis",
+      "use": "story-analysis",
+      "input": "stories",
+      "output": "story-review"
+    },
+    {
+      "id": "acceptance-criteria-reviewer",
+      "use": "acceptance-criteria-reviewer",
+      "input": "story-review",
+      "output": "criteria-review"
+    },
+    {
+      "id": "requirements-gap-detector",
+      "use": "requirements-gap-detector",
+      "input": "criteria-review",
+      "output": "gap-review"
+    },
+    {
+      "id": "ambiguity-detector",
+      "use": "ambiguity-detector",
+      "input": "gap-review",
+      "output": "ambiguity-review"
+    },
+    {
+      "id": "requirements-conflict-detector",
+      "use": "requirements-conflict-detector",
+      "input": "ambiguity-review",
+      "output": "conflict-review"
+    },
+    {
+      "id": "business-rules-extractor",
+      "use": "business-rules-extractor",
+      "input": "conflict-review",
+      "output": "rules-review"
+    },
+    {
+      "id": "dependency-analyzer",
+      "use": "dependency-analyzer",
+      "input": "rules-review",
+      "output": "dependency-review"
+    },
+    {
+      "id": "impact-analyzer",
+      "use": "impact-analyzer",
+      "input": "dependency-review",
+      "output": "impact-review"
+    },
+    {
+      "id": "testability-reviewer",
+      "use": "testability-reviewer",
+      "input": "impact-review",
+      "output": "testability-review"
+    },
+    {
+      "id": "refinement-assistant",
+      "use": "refinement-assistant",
+      "input": "testability-review",
+      "output": "refinement-report"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "refinement-report",
+      "output": "approved-refinement-report",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

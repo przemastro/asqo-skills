@@ -1,0 +1,22 @@
+{
+  "id": "openapi-analyzer",
+  "version": "1.0.0",
+  "path": "skills/openapi-analyzer/SKILL.md",
+  "domain": "api",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Inventory OpenAPI 3 HTTP operations, required parameters, request bodies and response codes. Keep unresolved references explicit.",
+  "inputs": [
+    "openapi-document"
+  ],
+  "outputs": [
+    "api-inventory"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

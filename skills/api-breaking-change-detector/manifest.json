@@ -1,0 +1,22 @@
+{
+  "id": "api-breaking-change-detector",
+  "version": "1.0.0",
+  "path": "skills/api-breaking-change-detector/SKILL.md",
+  "domain": "api",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare operation inventories for removed operations, lost response codes and newly mandatory parameters. Schema compatibility is outside scope.",
+  "inputs": [
+    "inventory-pair"
+  ],
+  "outputs": [
+    "api-compatibility"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

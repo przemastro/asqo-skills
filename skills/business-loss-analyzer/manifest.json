@@ -1,0 +1,22 @@
+{
+  "id": "business-loss-analyzer",
+  "version": "1.0.0",
+  "path": "skills/business-loss-analyzer/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compute scenario loss ranges using supplied exposure, incident fractions and unit costs in one currency.",
+  "inputs": [
+    "impact-inputs"
+  ],
+  "outputs": [
+    "loss-range"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

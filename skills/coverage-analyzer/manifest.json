@@ -1,0 +1,22 @@
+{
+  "id": "coverage-analyzer",
+  "version": "1.0.0",
+  "path": "skills/coverage-analyzer/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Measure linked enabled requirement coverage independently from execution outcomes.",
+  "inputs": [
+    "trace-matrix"
+  ],
+  "outputs": [
+    "coverage-metrics"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

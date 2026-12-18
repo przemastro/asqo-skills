@@ -1,0 +1,19 @@
+{
+  "id": "cross-platform-parity",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "device-compatibility-tester",
+      "use": "device-compatibility-tester",
+      "input": "platform-results",
+      "output": "platform-diff"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "platform-diff",
+      "output": "approved-platform-diff",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "silent-failure-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "operation-evidence",
+  "output": "silent-failures",
+  "capabilities": []
+}

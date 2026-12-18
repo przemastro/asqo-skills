@@ -1,0 +1,9 @@
+{
+  "id": "ambiguity-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "gap-review",
+  "output": "ambiguity-review",
+  "capabilities": []
+}

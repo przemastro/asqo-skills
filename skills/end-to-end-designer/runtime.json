@@ -1,0 +1,9 @@
+{
+  "id": "end-to-end-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "state-model",
+  "output": "journey-tests",
+  "capabilities": []
+}

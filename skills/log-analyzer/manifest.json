@@ -1,0 +1,22 @@
+{
+  "id": "log-analyzer",
+  "version": "1.0.0",
+  "path": "skills/log-analyzer/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Count first recognized severity per line and list error locations without copying log contents.",
+  "inputs": [
+    "log-text"
+  ],
+  "outputs": [
+    "log-counts"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

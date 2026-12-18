@@ -1,0 +1,31 @@
+{
+  "id": "review-interrupted-mission",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "mission-postmortem",
+      "use": "mission-postmortem",
+      "input": "mission-events",
+      "output": "mission-analysis"
+    },
+    {
+      "id": "skill-reflection",
+      "use": "skill-reflection",
+      "input": "mission-analysis",
+      "output": "reflection"
+    },
+    {
+      "id": "lessons-learned-extractor",
+      "use": "lessons-learned-extractor",
+      "input": "reflection",
+      "output": "lesson-drafts"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "lesson-drafts",
+      "output": "approved-lesson-drafts",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "test-case-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "criteria-review",
+  "output": "test-cases",
+  "capabilities": []
+}

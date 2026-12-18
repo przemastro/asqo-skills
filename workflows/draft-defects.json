@@ -1,0 +1,25 @@
+{
+  "id": "draft-defects",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "bug-detector",
+      "use": "bug-detector",
+      "input": "observed-checks",
+      "output": "discrepancies"
+    },
+    {
+      "id": "bug-report-generator",
+      "use": "bug-report-generator",
+      "input": "discrepancies",
+      "output": "defect-drafts"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "defect-drafts",
+      "output": "approved-defect-drafts",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "allure-report-analyzer",
+  "version": "1.0.0",
+  "path": "skills/allure-report-analyzer/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Summarize exported Allure result JSON with failed, broken and slowest test IDs.",
+  "inputs": [
+    "allure-results"
+  ],
+  "outputs": [
+    "allure-summary"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

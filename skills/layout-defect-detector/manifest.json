@@ -1,0 +1,22 @@
+{
+  "id": "layout-defect-detector",
+  "version": "1.0.0",
+  "path": "skills/layout-defect-detector/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find viewport overflow and overlapping interactive rectangles in one visible layer. Confirm intended scrolling or overlays.",
+  "inputs": [
+    "layout-snapshot"
+  ],
+  "outputs": [
+    "layout-findings"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

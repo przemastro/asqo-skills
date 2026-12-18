@@ -1,0 +1,9 @@
+{
+  "id": "exploratory-charter-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "risk-ranking",
+  "output": "charters",
+  "capabilities": []
+}

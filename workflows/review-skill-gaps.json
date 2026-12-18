@@ -1,0 +1,25 @@
+{
+  "id": "review-skill-gaps",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "skill-gap-detector",
+      "use": "skill-gap-detector",
+      "input": "skill-needs",
+      "output": "skill-gaps"
+    },
+    {
+      "id": "skill-designer",
+      "use": "skill-designer",
+      "input": "skill-gaps",
+      "output": "skill-proposals"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "skill-proposals",
+      "output": "approved-skill-proposals",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

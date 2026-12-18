@@ -1,0 +1,22 @@
+{
+  "id": "knowledge-freshness-reviewer",
+  "version": "1.0.0",
+  "path": "skills/knowledge-freshness-reviewer/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare UTC calendar dates to an explicit review horizon. Future timestamps are separate.",
+  "inputs": [
+    "dated-evidence"
+  ],
+  "outputs": [
+    "stale-evidence"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "performance-regression-analyzer",
+  "version": "1.0.0",
+  "path": "skills/performance-regression-analyzer/SKILL.md",
+  "domain": "performance",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare nearest-rank p50, p95 and p99 on like-for-like latency samples. Flag small samples and zero baselines.",
+  "inputs": [
+    "latency-samples"
+  ],
+  "outputs": [
+    "latency-comparison"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

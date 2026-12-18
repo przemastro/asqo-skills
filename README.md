@@ -51,3 +51,24 @@ The example shows Tempo as an added label. Missing coverage sets partial to true
 Graph nodes group observations by window, optional viewKey and normalized labels. Dynamic text may split a view. Identical labels can merge views. Unvisited means an observed control with no linked tap. Unconfirmed means a tap lacked a supported destination. Unknown means the control inventory was unavailable, as with legacy label-only exports. Observed controls can include off-screen items. Flows and dead ends are review candidates, never confirmed defects. The graph records a trace, not all possible routes.
 
 Run the checks in FOUNDATION.md with the Package 1 revision of Sandbox. The compatibility check includes simulated device preflight and a synthetic trace through the actual observation loop.
+
+## Local QA expansion
+
+See [skill contracts and examples](SKILLS.md). Use the matching Sandbox validator, refresh the sources and review pinned revisions. No added network or device permissions. Run `node --test` before publishing changes.
+
+### Getting started
+
+Start with review-requirements in Custom workflow. Supply a JSON array, for example
+
+```json
+[
+  {
+    "file": "QA-1.md",
+    "text": "# QA-1 Koszyk\nJako klient chcę kupić, aby dostać przesyłkę\nZakładając pusty koszyk\nKiedy dodam produkt\nWtedy wynik pojawia się szybko\nLimit: 5\nLimit: 7"
+  }
+]
+```
+
+Look for the vague outcome on line 5 and conflicting limits on lines 6 and 7. The rules are deterministic heuristics. Free prose without structured steps may require clarification. Human review remains mandatory for the supplied workflows.
+
+The comparison workflows digital-twin-tester, cross-platform-parity and ui-api-db-consistency use exported evidence from asqo-action-skills. They compare two flat record sets, per-platform test outcomes and three layer exports respectively. They do not operate two live devices. The executable examples are in the linked skill instructions and tests/qa-cases.json. For integration checks run the commands in FOUNDATION.md using the matching versions of both repositories and Sandbox. The Package 0 audit is historical.

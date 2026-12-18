@@ -1,0 +1,9 @@
+{
+  "id": "visual-regression",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "pixel-pair",
+  "output": "pixel-diff",
+  "capabilities": []
+}

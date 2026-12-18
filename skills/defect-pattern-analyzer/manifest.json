@@ -1,0 +1,22 @@
+{
+  "id": "defect-pattern-analyzer",
+  "version": "1.0.0",
+  "path": "skills/defect-pattern-analyzer/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Group defects by normalized area and rank recurring areas by frequency.",
+  "inputs": [
+    "defect-list"
+  ],
+  "outputs": [
+    "defect-clusters"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

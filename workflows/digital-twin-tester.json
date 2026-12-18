@@ -1,0 +1,19 @@
+{
+  "id": "digital-twin-tester",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "data-reconciliation",
+      "use": "data-reconciliation",
+      "input": "record-pair",
+      "output": "reconciliation"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "reconciliation",
+      "output": "approved-reconciliation",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

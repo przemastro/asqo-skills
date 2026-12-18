@@ -1,0 +1,22 @@
+{
+  "id": "contrast-analyzer",
+  "version": "1.0.0",
+  "path": "skills/contrast-analyzer/SKILL.md",
+  "domain": "accessibility",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Measure relative luminance contrast for opaque six-digit sRGB hex colors against supplied thresholds. Default is 4.5.",
+  "inputs": [
+    "color-pairs"
+  ],
+  "outputs": [
+    "contrast-ratios"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

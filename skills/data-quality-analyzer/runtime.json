@@ -1,0 +1,9 @@
+{
+  "id": "data-quality-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "tabular-data",
+  "output": "data-findings",
+  "capabilities": []
+}

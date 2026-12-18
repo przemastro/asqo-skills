@@ -1,0 +1,22 @@
+{
+  "id": "test-case-designer",
+  "version": "1.0.0",
+  "path": "skills/test-case-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Convert explicit complete acceptance scenarios into reviewable tests and list incomplete scenarios without inventing steps.",
+  "inputs": [
+    "criteria-review"
+  ],
+  "outputs": [
+    "test-cases"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

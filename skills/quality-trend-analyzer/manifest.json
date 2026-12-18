@@ -1,0 +1,22 @@
+{
+  "id": "quality-trend-analyzer",
+  "version": "1.0.0",
+  "path": "skills/quality-trend-analyzer/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Summarize pass rate per build in supplied order. Exclude skipped and inconclusive results from the denominator.",
+  "inputs": [
+    "run-history"
+  ],
+  "outputs": [
+    "quality-trend"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

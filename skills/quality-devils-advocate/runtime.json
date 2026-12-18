@@ -1,0 +1,9 @@
+{
+  "id": "quality-devils-advocate",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "review-claims",
+  "output": "challenge-questions",
+  "capabilities": []
+}

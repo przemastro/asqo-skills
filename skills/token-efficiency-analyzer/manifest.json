@@ -1,0 +1,22 @@
+{
+  "id": "token-efficiency-analyzer",
+  "version": "1.0.0",
+  "path": "skills/token-efficiency-analyzer/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Group token usage per model and include rejected calls in tokens per accepted result.",
+  "inputs": [
+    "model-usage"
+  ],
+  "outputs": [
+    "token-efficiency"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

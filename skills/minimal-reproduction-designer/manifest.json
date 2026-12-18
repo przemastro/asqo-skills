@@ -1,0 +1,22 @@
+{
+  "id": "minimal-reproduction-designer",
+  "version": "1.0.0",
+  "path": "skills/minimal-reproduction-designer/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Propose one-step omission experiments preserving mandatory setup and assertion steps. No replay or minimality claim.",
+  "inputs": [
+    "reproduction-steps"
+  ],
+  "outputs": [
+    "reduction-trials"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

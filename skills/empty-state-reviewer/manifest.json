@@ -1,0 +1,22 @@
+{
+  "id": "empty-state-reviewer",
+  "version": "1.0.0",
+  "path": "skills/empty-state-reviewer/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Review empty collection captures for explanations, next steps and contradictory loaders.",
+  "inputs": [
+    "empty-states"
+  ],
+  "outputs": [
+    "empty-findings"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

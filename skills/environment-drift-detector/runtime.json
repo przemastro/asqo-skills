@@ -1,0 +1,9 @@
+{
+  "id": "environment-drift-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "config-pair",
+  "output": "drift",
+  "capabilities": []
+}

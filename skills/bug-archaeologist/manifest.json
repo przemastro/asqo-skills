@@ -1,0 +1,22 @@
+{
+  "id": "bug-archaeologist",
+  "version": "1.0.0",
+  "path": "skills/bug-archaeologist/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Retrieve past defects in changed areas and prioritize previously reopened cases.",
+  "inputs": [
+    "defect-history"
+  ],
+  "outputs": [
+    "historical-defects"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

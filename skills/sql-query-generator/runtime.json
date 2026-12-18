@@ -1,0 +1,9 @@
+{
+  "id": "sql-query-generator",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "column-checks",
+  "output": "read-queries",
+  "capabilities": []
+}

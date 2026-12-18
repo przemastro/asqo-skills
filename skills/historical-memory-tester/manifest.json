@@ -1,0 +1,22 @@
+{
+  "id": "historical-memory-tester",
+  "version": "1.0.0",
+  "path": "skills/historical-memory-tester/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Extract linked regression test IDs for historical issues and show gaps without executing them.",
+  "inputs": [
+    "historical-defects"
+  ],
+  "outputs": [
+    "retest-proposals"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

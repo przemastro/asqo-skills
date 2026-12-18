@@ -1,0 +1,22 @@
+{
+  "id": "workflow-designer",
+  "version": "1.0.0",
+  "path": "skills/workflow-designer/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Draft a linear read-only workflow with type checks and final human review. No execution or publication.",
+  "inputs": [
+    "ordered-contracts"
+  ],
+  "outputs": [
+    "workflow-spec"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -26,7 +26,8 @@ for(const [repo,root] of roots) {
     return readdirSync(join(root,dir),{withFileTypes:true}).filter(x=>x.name!=='.git').flatMap(x=>{
       const path=dir+x.name;
       if(x.isDirectory()) return walk(path+'/');
-      return [{path,type:'blob',sha:createHash('sha1').update(read(repo,sha,path)).digest('hex')}];
+      const text=read(repo,sha,path),size=Buffer.byteLength(text);
+      return [{path,type:'blob',size,sha:createHash('sha1').update('blob '+size+'\0').update(text).digest('hex')}];
     });
   }
   const tree={tree:walk()};
@@ -34,6 +35,11 @@ for(const [repo,root] of roots) {
   try {
     globalThis.fetch=async url=>{
       const path=decodeURIComponent(new URL(url).pathname);
+      if(new URL(url).hostname==='raw.githubusercontent.com'){
+        const prefix='/'+repo+'/'+sha+'/';
+        assert(path.startsWith(prefix));
+        return new Response(read(repo,sha,path.slice(prefix.length)));
+      }
       assert(path.startsWith('/repos/'+repo+'/'));
       if(path.includes('/commits/')) return Response.json({sha,commit:{tree:{sha}}});
       if(path.includes('/git/trees/')) return Response.json(tree);

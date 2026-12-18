@@ -1,0 +1,9 @@
+{
+  "id": "ai-test-designer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "ai-examples",
+  "output": "evaluation-cases",
+  "capabilities": []
+}

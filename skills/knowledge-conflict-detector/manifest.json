@@ -1,0 +1,22 @@
+{
+  "id": "knowledge-conflict-detector",
+  "version": "1.0.0",
+  "path": "skills/knowledge-conflict-detector/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Report conflicting explicit values under the same normalized key and scope with source references.",
+  "inputs": [
+    "facts"
+  ],
+  "outputs": [
+    "conflicting-facts"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

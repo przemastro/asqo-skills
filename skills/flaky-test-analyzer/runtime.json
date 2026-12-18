@@ -1,0 +1,9 @@
+{
+  "id": "flaky-test-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "run-history",
+  "output": "flaky-candidates",
+  "capabilities": []
+}

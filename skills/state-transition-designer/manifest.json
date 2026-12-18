@@ -1,0 +1,22 @@
+{
+  "id": "state-transition-designer",
+  "version": "1.0.0",
+  "path": "skills/state-transition-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Create shortest setup paths for reachable transitions and identify unreachable edges.",
+  "inputs": [
+    "state-model"
+  ],
+  "outputs": [
+    "transition-tests"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

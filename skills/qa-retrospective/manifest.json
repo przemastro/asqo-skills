@@ -1,0 +1,22 @@
+{
+  "id": "qa-retrospective",
+  "version": "1.0.0",
+  "path": "skills/qa-retrospective/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Cluster recorded blocker reasons by frequency and retain affected work IDs for review.",
+  "inputs": [
+    "work-items"
+  ],
+  "outputs": [
+    "retro-themes"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "acceptance-criteria-reviewer",
+  "version": "1.0.0",
+  "path": "skills/acceptance-criteria-reviewer/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Check ordered Given When Then or Zakładając Kiedy Wtedy groups. Flag missing steps and preserve source lines.",
+  "inputs": [
+    "story-review"
+  ],
+  "outputs": [
+    "criteria-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

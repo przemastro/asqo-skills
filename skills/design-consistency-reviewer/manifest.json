@@ -1,0 +1,22 @@
+{
+  "id": "design-consistency-reviewer",
+  "version": "1.0.0",
+  "path": "skills/design-consistency-reviewer/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find inconsistent token values across instances of the same component variant.",
+  "inputs": [
+    "component-tokens"
+  ],
+  "outputs": [
+    "inconsistent-tokens"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

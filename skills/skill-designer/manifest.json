@@ -1,0 +1,22 @@
+{
+  "id": "skill-designer",
+  "version": "1.0.0",
+  "path": "skills/skill-designer/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Draft non-executable proposals for missing capabilities only. Blocked capabilities remain blocked.",
+  "inputs": [
+    "skill-gaps"
+  ],
+  "outputs": [
+    "skill-proposals"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

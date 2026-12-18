@@ -1,0 +1,22 @@
+{
+  "id": "regression-suite-designer",
+  "version": "1.0.0",
+  "path": "skills/regression-suite-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Prioritize enabled tests by criticality and direct impact and retain unlinked cases for review.",
+  "inputs": [
+    "test-inventory"
+  ],
+  "outputs": [
+    "regression-selection"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

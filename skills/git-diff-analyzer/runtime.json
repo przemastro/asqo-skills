@@ -1,0 +1,9 @@
+{
+  "id": "git-diff-analyzer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "unified-diff",
+  "output": "change-summary",
+  "capabilities": []
+}

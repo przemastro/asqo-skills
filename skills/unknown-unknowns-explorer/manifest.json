@@ -1,0 +1,22 @@
+{
+  "id": "unknown-unknowns-explorer",
+  "version": "1.0.0",
+  "path": "skills/unknown-unknowns-explorer/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find missing intersections in supplied coverage dimensions. Cannot infer truly unknown behavior.",
+  "inputs": [
+    "coverage-dimensions"
+  ],
+  "outputs": [
+    "untested-intersections"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

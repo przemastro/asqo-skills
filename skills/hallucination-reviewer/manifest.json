@@ -1,0 +1,22 @@
+{
+  "id": "hallucination-reviewer",
+  "version": "1.0.0",
+  "path": "skills/hallucination-reviewer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Check exact quote attribution and missing citations against supplied excerpts. No semantic truth judgment.",
+  "inputs": [
+    "claim-citations"
+  ],
+  "outputs": [
+    "grounding-gaps"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

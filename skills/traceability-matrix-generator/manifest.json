@@ -1,0 +1,22 @@
+{
+  "id": "traceability-matrix-generator",
+  "version": "1.0.0",
+  "path": "skills/traceability-matrix-generator/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Build a requirement to test matrix with disabled and orphan references separated.",
+  "inputs": [
+    "test-inventory"
+  ],
+  "outputs": [
+    "trace-matrix"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

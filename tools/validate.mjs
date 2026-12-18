@@ -37,6 +37,7 @@ export function parse(text) {
     const field = /^    ([a-z][a-z_]*): (.+)$/.exec(line);
     assert(field && row, 'Unsupported catalog line '+line);
     const [,key,value] = field;
+    if(key==='description') assert(!/:\s|\s#/.test(value),'Unsafe plain YAML description');
     assert(!(key in row),'Duplicate '+key);
     if (['inputs','outputs','capabilities','side_effects'].includes(key)) {
       assert(/^\[[\w-]+(?:, *[\w-]+)*\]$/.test(value),line);
@@ -84,9 +85,14 @@ export function inspect(root) {
     }
     assert(['VALIDATED','STABLE'].includes(maturity),id+' cannot be published');
     const caps = {'exploratory-tester':['android-exploration'],'app-inspector':['android-exploration'],'android-scenario-runner':['android'],'story-loader':['story-repository-read']}[id] ?? [];
-    assert.equal(action,caps.some(c=>c.startsWith('android')),id);
+    const device=caps.some(c=>c.startsWith('android'));
+    if(device) assert(action,id);
+    if(action && !device) {
+      assert.deepEqual(caps,[],id);
+      assert.equal(s.mode,'isolated-js-v1');
+    }
     assert.deepEqual(capabilities,['isolated_js',...caps]);
-    assert.deepEqual(effects,action?['read','device_action']:['read']);
+    assert.deepEqual(effects,device?['read','device_action']:['read']);
     const m = json(dir+'runtime.json');
     assert.deepEqual(m,{id,version:s.version,runtime:mode,entry:'run.js',input:s.inputs[0],output:s.outputs[0],capabilities:caps});
     assert.equal(s.inputs.length,1);
@@ -138,7 +144,7 @@ export function checkFlow(doc,runtime,local=false) {
         assert.equal(step.input,m.input);
         assert.equal(step.output,m.output);
         if (step.version) assert.equal(step.version,m.version);
-      } else assert(local && ['app-inspector','exploratory-tester','android-scenario-runner'].includes(step.use),'Unavailable '+step.use);
+      } else assert(local && ['app-inspector','exploratory-tester','android-scenario-runner','device-compatibility-tester','data-reconciliation','database-validator'].includes(step.use),'Unavailable '+step.use);
       if (step.use==='android-scenario-runner') {
         assert.equal(previous?.use,'orchestrator.approval-gate');
         assert.equal(step.input,'approved');

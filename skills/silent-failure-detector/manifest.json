@@ -1,0 +1,22 @@
+{
+  "id": "silent-failure-detector",
+  "version": "1.0.0",
+  "path": "skills/silent-failure-detector/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Find success messages contradicted by explicit persisted-state checks. Missing checks remain unknown.",
+  "inputs": [
+    "operation-evidence"
+  ],
+  "outputs": [
+    "silent-failures"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "model-drift-analyzer",
+  "version": "1.0.0",
+  "path": "skills/model-drift-analyzer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Measure signed and absolute mean changes for paired benchmark scores. No statistical significance claim.",
+  "inputs": [
+    "paired-grades"
+  ],
+  "outputs": [
+    "grade-drift"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

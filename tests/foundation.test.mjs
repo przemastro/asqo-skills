@@ -8,7 +8,7 @@ import {inspect,parse} from '../tools/validate.mjs';
 const root = process.cwd();
 const source = inspect(root);
 test('catalog, manifests, contracts and non-executable backlog agree',()=>{
-  assert(source.runtime.size && source.backlog.length);
+  assert(source.runtime.size && Array.isArray(source.backlog));
   assert.throws(()=>parse('skills:\n  - id: a\n    mode: x\n    mode: y'),/Duplicate/);
 });
 function mutate(t,file,change) {
@@ -34,8 +34,12 @@ test('quarantined runtime cannot be published',t=>{
   assert.throws(mutate(t,'catalog.yaml',raw=>raw.replace(/maturity: (VALIDATED|STABLE)/,'maturity: QUARANTINED')),/Manifest drift|cannot be published/);
 });
 test('duplicate backlog entries fail',t=>{
-  assert.throws(mutate(t,'proposals/backlog.csv',raw=>raw+raw.split('\n')[1]+'\n'),/Duplicate/);
+  assert.throws(mutate(t,'proposals/backlog.csv',raw=>raw+'duplicate-probe,testing,skill,later,PROPOSED\n'.repeat(2)),/Duplicate/);
 });
 test('catalog path must stay under its skill',t=>{
   assert.throws(mutate(t,'catalog.yaml',raw=>raw.replace('path: skills/','path: ../skills/')),/SKILL.md/);
+});
+
+test('plain YAML descriptions cannot introduce nested keys',()=>{
+  assert.throws(()=>parse('skills:\n  - id: a\n    description: Key: Value'),/plain YAML/);
 });

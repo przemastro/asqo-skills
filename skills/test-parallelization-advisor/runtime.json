@@ -1,0 +1,9 @@
+{
+  "id": "test-parallelization-advisor",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "test-inventory",
+  "output": "shards",
+  "capabilities": []
+}

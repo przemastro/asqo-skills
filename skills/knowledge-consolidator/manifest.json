@@ -1,0 +1,22 @@
+{
+  "id": "knowledge-consolidator",
+  "version": "1.0.0",
+  "path": "skills/knowledge-consolidator/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Consolidate equal scalar facts by scope and preserve each source. Contradictions stay separate.",
+  "inputs": [
+    "facts"
+  ],
+  "outputs": [
+    "consolidated-facts"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "bug-priority-advisor",
+  "version": "1.0.0",
+  "path": "skills/bug-priority-advisor/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Combine impact severity with explicit release blocking and reach. Use project triage for final priority.",
+  "inputs": [
+    "severity-proposal"
+  ],
+  "outputs": [
+    "priority-proposal"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

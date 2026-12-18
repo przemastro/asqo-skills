@@ -1,0 +1,22 @@
+{
+  "id": "model-comparison",
+  "version": "1.0.0",
+  "path": "skills/model-comparison/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare mean scores only across cases shared by every model. Use one score in the range zero to one per case.",
+  "inputs": [
+    "graded-runs"
+  ],
+  "outputs": [
+    "paired-scores"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

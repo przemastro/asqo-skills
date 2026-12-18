@@ -1,0 +1,22 @@
+{
+  "id": "escaped-defect-analyzer",
+  "version": "1.0.0",
+  "path": "skills/escaped-defect-analyzer/SKILL.md",
+  "domain": "defects",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Calculate production escapes as a share of known QA and production discoveries. Report unclassified issues separately.",
+  "inputs": [
+    "defect-list"
+  ],
+  "outputs": [
+    "escape-summary"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

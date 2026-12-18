@@ -1,0 +1,22 @@
+{
+  "id": "quality-devils-advocate",
+  "version": "1.0.0",
+  "path": "skills/quality-devils-advocate/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Challenge claims lacking references, counterexamples or explicit scope.",
+  "inputs": [
+    "review-claims"
+  ],
+  "outputs": [
+    "challenge-questions"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

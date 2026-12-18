@@ -1,0 +1,22 @@
+{
+  "id": "pull-request-qa-reviewer",
+  "version": "1.0.0",
+  "path": "skills/pull-request-qa-reviewer/SKILL.md",
+  "domain": "ci-cd",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Identify changed source without accompanying test files and surface migration, dependency or binary review needs.",
+  "inputs": [
+    "change-summary"
+  ],
+  "outputs": [
+    "pr-checks"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

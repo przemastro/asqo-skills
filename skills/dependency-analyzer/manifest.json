@@ -1,0 +1,22 @@
+{
+  "id": "dependency-analyzer",
+  "version": "1.0.0",
+  "path": "skills/dependency-analyzer/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Link explicit Depends on or Zależy od lines to issue IDs and report external references and cycles.",
+  "inputs": [
+    "rules-review"
+  ],
+  "outputs": [
+    "dependency-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

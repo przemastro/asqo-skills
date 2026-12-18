@@ -1,0 +1,22 @@
+{
+  "id": "git-diff-analyzer",
+  "version": "1.0.0",
+  "path": "skills/git-diff-analyzer/SKILL.md",
+  "domain": "ci-cd",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Count changed lines per standard unquoted Git patch file, tracking binary changes and renames without returning source.",
+  "inputs": [
+    "unified-diff"
+  ],
+  "outputs": [
+    "change-summary"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

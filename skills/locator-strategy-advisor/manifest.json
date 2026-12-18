@@ -1,0 +1,22 @@
+{
+  "id": "locator-strategy-advisor",
+  "version": "1.0.0",
+  "path": "skills/locator-strategy-advisor/SKILL.md",
+  "domain": "automation",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Rank unique test IDs, role and accessible name pairs, then unique labels. No positional fallback.",
+  "inputs": [
+    "control-candidates"
+  ],
+  "outputs": [
+    "locator-options"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

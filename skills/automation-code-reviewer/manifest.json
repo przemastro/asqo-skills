@@ -1,0 +1,22 @@
+{
+  "id": "automation-code-reviewer",
+  "version": "1.0.0",
+  "path": "skills/automation-code-reviewer/SKILL.md",
+  "domain": "automation",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Heuristic line checks for static waits, focused tests and skipped tests. Report locations only.",
+  "inputs": [
+    "test-sources"
+  ],
+  "outputs": [
+    "code-hints"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

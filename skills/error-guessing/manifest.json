@@ -1,0 +1,22 @@
+{
+  "id": "error-guessing",
+  "version": "1.0.0",
+  "path": "skills/error-guessing/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Derive targeted exploratory checks from repeated historical triggers and their observed fault symptoms.",
+  "inputs": [
+    "failure-history"
+  ],
+  "outputs": [
+    "error-hypotheses"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

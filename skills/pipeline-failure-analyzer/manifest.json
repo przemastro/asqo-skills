@@ -1,0 +1,22 @@
+{
+  "id": "pipeline-failure-analyzer",
+  "version": "1.0.0",
+  "path": "skills/pipeline-failure-analyzer/SKILL.md",
+  "domain": "ci-cd",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Separate blocking and allowed failed jobs and list skipped downstream jobs from a pipeline export.",
+  "inputs": [
+    "pipeline-jobs"
+  ],
+  "outputs": [
+    "failed-jobs"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

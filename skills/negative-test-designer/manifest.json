@@ -1,0 +1,22 @@
+{
+  "id": "negative-test-designer",
+  "version": "1.0.0",
+  "path": "skills/negative-test-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Propose invalid values for a required strictly typed integer. Confirm rejection policy before use.",
+  "inputs": [
+    "integer-range"
+  ],
+  "outputs": [
+    "negative-cases"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

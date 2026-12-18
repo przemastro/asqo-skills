@@ -121,6 +121,1674 @@ skills:
     outputs: [map-diff]
     capabilities: [isolated_js]
     side_effects: [read]
+  - id: story-analysis
+    version: 1.0.0
+    path: skills/story-analysis/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Parse English or Polish stories and preserve line evidence, actor, goal and benefit when explicit.
+    inputs: [stories]
+    outputs: [story-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: acceptance-criteria-reviewer
+    version: 1.0.0
+    path: skills/acceptance-criteria-reviewer/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Check ordered Given When Then or Zakładając Kiedy Wtedy groups. Flag missing steps and preserve source lines.
+    inputs: [story-review]
+    outputs: [criteria-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: requirements-gap-detector
+    version: 1.0.0
+    path: skills/requirements-gap-detector/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag absent actor, goal, acceptance criteria, missing outcomes and negative paths for clarification.
+    inputs: [criteria-review]
+    outputs: [gap-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: ambiguity-detector
+    version: 1.0.0
+    path: skills/ambiguity-detector/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Highlight vague English and Polish wording by line number. Matches are review hints.
+    inputs: [gap-review]
+    outputs: [ambiguity-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: requirements-conflict-detector
+    version: 1.0.0
+    path: skills/requirements-conflict-detector/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find incompatible values for repeated equals or colon assignments inside a story. Check context manually.
+    inputs: [ambiguity-review]
+    outputs: [conflict-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: business-rules-extractor
+    version: 1.0.0
+    path: skills/business-rules-extractor/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Extract explicit obligations, conditions, assignments and outcomes with original wording.
+    inputs: [conflict-review]
+    outputs: [rules-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: dependency-analyzer
+    version: 1.0.0
+    path: skills/dependency-analyzer/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Link explicit Depends on or Zależy od lines to issue IDs and report external references and cycles.
+    inputs: [rules-review]
+    outputs: [dependency-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: impact-analyzer
+    version: 1.0.0
+    path: skills/impact-analyzer/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compute transitive downstream story impact per changed dependency including external IDs.
+    inputs: [dependency-review]
+    outputs: [impact-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: testability-reviewer
+    version: 1.0.0
+    path: skills/testability-reviewer/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Identify missing observable outcomes, unresolved ambiguity and conflicting expectations for each story.
+    inputs: [impact-review]
+    outputs: [testability-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: refinement-assistant
+    version: 1.0.0
+    path: skills/refinement-assistant/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Build evidence-linked refinement questions in Polish from gaps, conflicts, vague wording and dependencies.
+    inputs: [testability-review]
+    outputs: [refinement-report]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: qa-estimator
+    version: 1.0.0
+    path: skills/qa-estimator/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Estimate QA hours using three-point PERT assumptions and explicit contingency. No inferred team velocity.
+    inputs: [task-estimates]
+    outputs: [effort-estimate]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: boundary-value-analyzer
+    version: 1.0.0
+    path: skills/boundary-value-analyzer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Produce three-point boundary values for inclusive integer limits.
+    inputs: [integer-range]
+    outputs: [boundaries]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: equivalence-partitioner
+    version: 1.0.0
+    path: skills/equivalence-partitioner/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Partition integers into below, inside and above an inclusive range.
+    inputs: [integer-range]
+    outputs: [partitions]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: negative-test-designer
+    version: 1.0.0
+    path: skills/negative-test-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Propose invalid values for a required strictly typed integer. Confirm rejection policy before use.
+    inputs: [integer-range]
+    outputs: [negative-cases]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: pairwise-generator
+    version: 1.0.0
+    path: skills/pairwise-generator/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Cover all pairs of distinct categorical factors using deterministic greedy selection. No constraints.
+    inputs: [factor-levels]
+    outputs: [pairwise-suite]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: decision-table-designer
+    version: 1.0.0
+    path: skills/decision-table-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Enumerate categorical conditions and flag absent or conflicting matching rules. Omitted conditions match all.
+    inputs: [decision-rules]
+    outputs: [decision-table]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: state-transition-designer
+    version: 1.0.0
+    path: skills/state-transition-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Create shortest setup paths for reachable transitions and identify unreachable edges.
+    inputs: [state-model]
+    outputs: [transition-tests]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: end-to-end-designer
+    version: 1.0.0
+    path: skills/end-to-end-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find one shortest action sequence per reachable explicit goal or terminal state.
+    inputs: [state-model]
+    outputs: [journey-tests]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: risk-based-testing
+    version: 1.0.0
+    path: skills/risk-based-testing/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Rank risks by likelihood times impact using explicit one-to-five scores.
+    inputs: [risk-register]
+    outputs: [risk-ranking]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: exploratory-charter-designer
+    version: 1.0.0
+    path: skills/exploratory-charter-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Allocate a limited exploration timebox proportionally to reviewed risk scores with explicit omissions.
+    inputs: [risk-ranking]
+    outputs: [charters]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: smoke-suite-designer
+    version: 1.0.0
+    path: skills/smoke-suite-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Select enabled smoke tags and critical-path tests. Report disabled matching cases.
+    inputs: [test-inventory]
+    outputs: [smoke-selection]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: sanity-suite-designer
+    version: 1.0.0
+    path: skills/sanity-suite-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Select smoke checks and sanity cases tied to changed requirements.
+    inputs: [test-inventory]
+    outputs: [sanity-selection]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: regression-suite-designer
+    version: 1.0.0
+    path: skills/regression-suite-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Prioritize enabled tests by criticality and direct impact and retain unlinked cases for review.
+    inputs: [test-inventory]
+    outputs: [regression-selection]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: change-based-test-selector
+    version: 1.0.0
+    path: skills/change-based-test-selector/SKILL.md
+    domain: ci-cd
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Select enabled tests directly tracing changed IDs. Flag missing coverage.
+    inputs: [test-inventory]
+    outputs: [change-selection]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: traceability-matrix-generator
+    version: 1.0.0
+    path: skills/traceability-matrix-generator/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Build a requirement to test matrix with disabled and orphan references separated.
+    inputs: [test-inventory]
+    outputs: [trace-matrix]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: coverage-analyzer
+    version: 1.0.0
+    path: skills/coverage-analyzer/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Measure linked enabled requirement coverage independently from execution outcomes.
+    inputs: [trace-matrix]
+    outputs: [coverage-metrics]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: test-gap-analyzer
+    version: 1.0.0
+    path: skills/test-gap-analyzer/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Distinguish disabled-only coverage from requirements with no tests.
+    inputs: [coverage-metrics]
+    outputs: [coverage-gaps]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: regression-optimizer
+    version: 1.0.0
+    path: skills/regression-optimizer/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Greedily maximize requirement coverage per duration, retaining mandatory tests and reporting missed IDs.
+    inputs: [test-inventory]
+    outputs: [optimized-suite]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: test-parallelization-advisor
+    version: 1.0.0
+    path: skills/test-parallelization-advisor/SKILL.md
+    domain: ci-cd
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Allocate independent enabled tests to workers by longest predicted duration first.
+    inputs: [test-inventory]
+    outputs: [shards]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: flaky-test-analyzer
+    version: 1.0.0
+    path: skills/flaky-test-analyzer/SKILL.md
+    domain: automation
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag tests with both passes and failures on the same build and environment. Mixed outcomes require investigation.
+    inputs: [run-history]
+    outputs: [flaky-candidates]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: quality-trend-analyzer
+    version: 1.0.0
+    path: skills/quality-trend-analyzer/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Summarize pass rate per build in supplied order. Exclude skipped and inconclusive results from the denominator.
+    inputs: [run-history]
+    outputs: [quality-trend]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: release-readiness-reviewer
+    version: 1.0.0
+    path: skills/release-readiness-reviewer/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Check one build against mandatory test IDs, open blockers and non-passing results. Reject ambiguous retries.
+    inputs: [release-evidence]
+    outputs: [readiness]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: go-no-go-advisor
+    version: 1.0.0
+    path: skills/go-no-go-advisor/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Recommend holding or requesting release review. Never authorize deployment.
+    inputs: [readiness]
+    outputs: [release-advice]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: sprint-quality-summary
+    version: 1.0.0
+    path: skills/sprint-quality-summary/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Report distinct test outcomes, attempts and recovered failures in chronological input order.
+    inputs: [run-history]
+    outputs: [sprint-summary]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: allure-report-analyzer
+    version: 1.0.0
+    path: skills/allure-report-analyzer/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Summarize exported Allure result JSON with failed, broken and slowest test IDs.
+    inputs: [allure-results]
+    outputs: [allure-summary]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: performance-regression-analyzer
+    version: 1.0.0
+    path: skills/performance-regression-analyzer/SKILL.md
+    domain: performance
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare nearest-rank p50, p95 and p99 on like-for-like latency samples. Flag small samples and zero baselines.
+    inputs: [latency-samples]
+    outputs: [latency-comparison]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: bottleneck-analyzer
+    version: 1.0.0
+    path: skills/bottleneck-analyzer/SKILL.md
+    domain: performance
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Rank non-overlapping stage durations by total share and average. Parallel spans must be separated first.
+    inputs: [stage-timings]
+    outputs: [stage-ranking]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: bug-detector
+    version: 1.0.0
+    path: skills/bug-detector/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare exact scalar observations against explicit oracles. Separate missing evidence from mismatches.
+    inputs: [observed-checks]
+    outputs: [discrepancies]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: bug-report-generator
+    version: 1.0.0
+    path: skills/bug-report-generator/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Draft reproducible defect records with missing evidence identified. No issue is submitted.
+    inputs: [discrepancies]
+    outputs: [defect-drafts]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: duplicate-bug-detector
+    version: 1.0.0
+    path: skills/duplicate-bug-detector/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find possible duplicates by normalized exact title and area. Never merge issues automatically.
+    inputs: [defect-list]
+    outputs: [duplicate-bugs]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: defect-pattern-analyzer
+    version: 1.0.0
+    path: skills/defect-pattern-analyzer/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Group defects by normalized area and rank recurring areas by frequency.
+    inputs: [defect-list]
+    outputs: [defect-clusters]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: escaped-defect-analyzer
+    version: 1.0.0
+    path: skills/escaped-defect-analyzer/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Calculate production escapes as a share of known QA and production discoveries. Report unclassified issues separately.
+    inputs: [defect-list]
+    outputs: [escape-summary]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: ai-cost-analyzer
+    version: 1.0.0
+    path: skills/ai-cost-analyzer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Estimate cost from supplied uncached per-million token rates in a single currency. No provider calls.
+    inputs: [model-usage]
+    outputs: [usage-cost]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: token-efficiency-analyzer
+    version: 1.0.0
+    path: skills/token-efficiency-analyzer/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Group token usage per model and include rejected calls in tokens per accepted result.
+    inputs: [model-usage]
+    outputs: [token-efficiency]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: model-comparison
+    version: 1.0.0
+    path: skills/model-comparison/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare mean scores only across cases shared by every model. Use one score in the range zero to one per case.
+    inputs: [graded-runs]
+    outputs: [paired-scores]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: prompt-regression-analyzer
+    version: 1.0.0
+    path: skills/prompt-regression-analyzer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Identify per-case grade regressions across two prompt versions with optional absolute tolerance.
+    inputs: [paired-grades]
+    outputs: [prompt-regressions]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: model-drift-analyzer
+    version: 1.0.0
+    path: skills/model-drift-analyzer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Measure signed and absolute mean changes for paired benchmark scores. No statistical significance claim.
+    inputs: [paired-grades]
+    outputs: [grade-drift]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: answer-consistency-reviewer
+    version: 1.0.0
+    path: skills/answer-consistency-reviewer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Group normalized text variants by question. This measures lexical rather than semantic variation.
+    inputs: [repeated-answers]
+    outputs: [answer-variants]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: rag-quality-reviewer
+    version: 1.0.0
+    path: skills/rag-quality-reviewer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Measure precision, recall and reciprocal rank on ordered unique document IDs against supplied relevance labels.
+    inputs: [retrieval-results]
+    outputs: [retrieval-metrics]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: agent-permission-reviewer
+    version: 1.0.0
+    path: skills/agent-permission-reviewer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare recorded operations against an exact allowed set and evidence of required approvals.
+    inputs: [permission-trace]
+    outputs: [permission-findings]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: openapi-analyzer
+    version: 1.0.0
+    path: skills/openapi-analyzer/SKILL.md
+    domain: api
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Inventory OpenAPI 3 HTTP operations, required parameters, request bodies and response codes. Keep unresolved references explicit.
+    inputs: [openapi-document]
+    outputs: [api-inventory]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: api-test-designer
+    version: 1.0.0
+    path: skills/api-test-designer/SKILL.md
+    domain: api
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Draft response coverage and missing-required-input tests. Preserve unspecified expected errors for review.
+    inputs: [api-inventory]
+    outputs: [api-cases]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: api-breaking-change-detector
+    version: 1.0.0
+    path: skills/api-breaking-change-detector/SKILL.md
+    domain: api
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare operation inventories for removed operations, lost response codes and newly mandatory parameters. Schema compatibility is outside scope.
+    inputs: [inventory-pair]
+    outputs: [api-compatibility]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: data-quality-analyzer
+    version: 1.0.0
+    path: skills/data-quality-analyzer/SKILL.md
+    domain: database
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find duplicate scalar keys and blank required fields. Only row numbers and column names are returned.
+    inputs: [tabular-data]
+    outputs: [data-findings]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: test-data-designer
+    version: 1.0.0
+    path: skills/test-data-designer/SKILL.md
+    domain: database
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Create valid baseline and single-field invalid variants for bounded integer columns.
+    inputs: [integer-fields]
+    outputs: [data-blueprint]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: sql-query-generator
+    version: 1.0.0
+    path: skills/sql-query-generator/SKILL.md
+    domain: database
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Render PostgreSQL read-only null and duplicate count queries using simple quoted identifiers. No database connection.
+    inputs: [column-checks]
+    outputs: [read-queries]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: layout-defect-detector
+    version: 1.0.0
+    path: skills/layout-defect-detector/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find viewport overflow and overlapping interactive rectangles in one visible layer. Confirm intended scrolling or overlays.
+    inputs: [layout-snapshot]
+    outputs: [layout-findings]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: text-truncation-detector
+    version: 1.0.0
+    path: skills/text-truncation-detector/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag horizontal or vertical text overflow from captured client and scroll dimensions. Confirm intentional clipping.
+    inputs: [text-measurements]
+    outputs: [overflow-check]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: touch-target-analyzer
+    version: 1.0.0
+    path: skills/touch-target-analyzer/SKILL.md
+    domain: accessibility
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag interactive rectangles below an explicit size threshold in matching units. Default project heuristic is 44.
+    inputs: [layout-snapshot]
+    outputs: [small-controls]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: contrast-analyzer
+    version: 1.0.0
+    path: skills/contrast-analyzer/SKILL.md
+    domain: accessibility
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Measure relative luminance contrast for opaque six-digit sRGB hex colors against supplied thresholds. Default is 4.5.
+    inputs: [color-pairs]
+    outputs: [contrast-ratios]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: missing-translation-detector
+    version: 1.0.0
+    path: skills/missing-translation-detector/SKILL.md
+    domain: accessibility
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find missing, blank and unexpected locale keys in flat dictionaries.
+    inputs: [locale-pair]
+    outputs: [locale-gaps]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: translation-reviewer
+    version: 1.0.0
+    path: skills/translation-reviewer/SKILL.md
+    domain: accessibility
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Check brace and printf placeholders and unchanged translations. No semantic translation grading.
+    inputs: [locale-pair]
+    outputs: [locale-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: environment-drift-detector
+    version: 1.0.0
+    path: skills/environment-drift-detector/SKILL.md
+    domain: ci-cd
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare flat configuration snapshots and disclose only differing key names. Exclusions remain visible.
+    inputs: [config-pair]
+    outputs: [drift]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: build-diff-analyzer
+    version: 1.0.0
+    path: skills/build-diff-analyzer/SKILL.md
+    domain: ci-cd
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare artifact path to checksum manifests. Report unchanged counts and changed paths.
+    inputs: [artifact-checksums]
+    outputs: [build-diff]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: git-diff-analyzer
+    version: 1.0.0
+    path: skills/git-diff-analyzer/SKILL.md
+    domain: ci-cd
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Count changed lines per standard unquoted Git patch file, tracking binary changes and renames without returning source.
+    inputs: [unified-diff]
+    outputs: [change-summary]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: pull-request-qa-reviewer
+    version: 1.0.0
+    path: skills/pull-request-qa-reviewer/SKILL.md
+    domain: ci-cd
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Identify changed source without accompanying test files and surface migration, dependency or binary review needs.
+    inputs: [change-summary]
+    outputs: [pr-checks]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: automation-code-reviewer
+    version: 1.0.0
+    path: skills/automation-code-reviewer/SKILL.md
+    domain: automation
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Heuristic line checks for static waits, focused tests and skipped tests. Report locations only.
+    inputs: [test-sources]
+    outputs: [code-hints]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: assertion-reviewer
+    version: 1.0.0
+    path: skills/assertion-reviewer/SKILL.md
+    domain: automation
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find literal boolean expectations, identical simple operands and files with no recognized assertions. Lexical checks only.
+    inputs: [test-sources]
+    outputs: [assertion-hints]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: locator-strategy-advisor
+    version: 1.0.0
+    path: skills/locator-strategy-advisor/SKILL.md
+    domain: automation
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Rank unique test IDs, role and accessible name pairs, then unique labels. No positional fallback.
+    inputs: [control-candidates]
+    outputs: [locator-options]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: duplicate-test-detector
+    version: 1.0.0
+    path: skills/duplicate-test-detector/SKILL.md
+    domain: automation
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find exact normalized ordered step and oracle matches across test IDs. Data-sensitive differences remain distinct.
+    inputs: [test-steps]
+    outputs: [duplicate-tests]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: automation-candidate-selector
+    version: 1.0.0
+    path: skills/automation-candidate-selector/SKILL.md
+    domain: automation
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Rank projected effort savings for the supplied horizon including implementation and maintenance minutes.
+    inputs: [automation-estimates]
+    outputs: [automation-roi]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: automation-maintenance-analyzer
+    version: 1.0.0
+    path: skills/automation-maintenance-analyzer/SKILL.md
+    domain: automation
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Aggregate actual repair minutes per test and estimate total cost using an explicit hourly rate.
+    inputs: [repair-history]
+    outputs: [repair-cost]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: log-analyzer
+    version: 1.0.0
+    path: skills/log-analyzer/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Count first recognized severity per line and list error locations without copying log contents.
+    inputs: [log-text]
+    outputs: [log-counts]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: stacktrace-analyzer
+    version: 1.0.0
+    path: skills/stacktrace-analyzer/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Extract JVM exception classes and source file locations from stack frames. Do not retain arbitrary messages.
+    inputs: [log-text]
+    outputs: [stack-summary]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: failure-classifier
+    version: 1.0.0
+    path: skills/failure-classifier/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Identify assertion, locator, connectivity and timeout signals without assigning an unverified root cause.
+    inputs: [log-text]
+    outputs: [failure-signals]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: pipeline-failure-analyzer
+    version: 1.0.0
+    path: skills/pipeline-failure-analyzer/SKILL.md
+    domain: ci-cd
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Separate blocking and allowed failed jobs and list skipped downstream jobs from a pipeline export.
+    inputs: [pipeline-jobs]
+    outputs: [failed-jobs]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: test-case-designer
+    version: 1.0.0
+    path: skills/test-case-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Convert explicit complete acceptance scenarios into reviewable tests and list incomplete scenarios without inventing steps.
+    inputs: [criteria-review]
+    outputs: [test-cases]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: test-oracle-designer
+    version: 1.0.0
+    path: skills/test-oracle-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Extract expected statements and line references. Numeric and text expectations remain subject to human approval.
+    inputs: [test-cases]
+    outputs: [test-oracles]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: edge-case-hunter
+    version: 1.0.0
+    path: skills/edge-case-hunter/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find singletons, zero crossings, signed limits and lengths around the maximal inclusive value.
+    inputs: [integer-fields]
+    outputs: [edge-cases]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: error-guessing
+    version: 1.0.0
+    path: skills/error-guessing/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Derive targeted exploratory checks from repeated historical triggers and their observed fault symptoms.
+    inputs: [failure-history]
+    outputs: [error-hypotheses]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: application-behavior-modeler
+    version: 1.0.0
+    path: skills/application-behavior-modeler/SKILL.md
+    domain: exploration
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Group observed transitions per state and action, marking ambiguous destinations. No inferred transitions.
+    inputs: [navigation-graph]
+    outputs: [observed-model]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: figma-compliance
+    version: 1.0.0
+    path: skills/figma-compliance/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare exported flat design properties against measured UI tokens by stable element ID. No Figma access.
+    inputs: [design-pair]
+    outputs: [design-diff]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: design-consistency-reviewer
+    version: 1.0.0
+    path: skills/design-consistency-reviewer/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find inconsistent token values across instances of the same component variant.
+    inputs: [component-tokens]
+    outputs: [inconsistent-tokens]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: visual-regression
+    version: 1.0.0
+    path: skills/visual-regression/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare small equal-sized opaque RGB crops using a per-channel tolerance. No resizing or alignment.
+    inputs: [pixel-pair]
+    outputs: [pixel-diff]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: user-friction-detector
+    version: 1.0.0
+    path: skills/user-friction-detector/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find slow steps and immediate A to B to A returns. These signals need contextual review.
+    inputs: [journey-timings]
+    outputs: [friction-signals]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: loading-state-reviewer
+    version: 1.0.0
+    path: skills/loading-state-reviewer/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Match start, completion and failure events by request ID and report unresolved or late UI states.
+    inputs: [loading-trace]
+    outputs: [loading-issues]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: error-message-reviewer
+    version: 1.0.0
+    path: skills/error-message-reviewer/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag generic errors, unhandled exception text and messages without a recognized Polish or English recovery action.
+    inputs: [error-copy]
+    outputs: [copy-hints]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: skill-gap-detector
+    version: 1.0.0
+    path: skills/skill-gap-detector/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Distinguish unavailable capabilities from available but unapproved providers without enabling them.
+    inputs: [skill-needs]
+    outputs: [skill-gaps]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: skill-designer
+    version: 1.0.0
+    path: skills/skill-designer/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Draft non-executable proposals for missing capabilities only. Blocked capabilities remain blocked.
+    inputs: [skill-gaps]
+    outputs: [skill-proposals]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: skill-duplicate-detector
+    version: 1.0.0
+    path: skills/skill-duplicate-detector/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Group distinct IDs with identical input, output and capability sets. Matching signatures do not establish equivalence.
+    inputs: [skill-contracts]
+    outputs: [overlap-candidates]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: skill-evaluation
+    version: 1.0.0
+    path: skills/skill-evaluation/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Summarize manually graded trials per skill version and compute Wilson lower bounds. No promotion.
+    inputs: [skill-trials]
+    outputs: [skill-scores]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: skill-optimization
+    version: 1.0.0
+    path: skills/skill-optimization/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag expensive or unreliable skill versions against supplied review budgets. Changes require separate evaluation.
+    inputs: [skill-scores]
+    outputs: [optimization-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: workflow-reviewer
+    version: 1.0.0
+    path: skills/workflow-reviewer/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Report duplicate step IDs, discontinuous data types and missing review gates in declarative workflow JSON.
+    inputs: [workflow-spec]
+    outputs: [workflow-issues]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: knowledge-conflict-detector
+    version: 1.0.0
+    path: skills/knowledge-conflict-detector/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Report conflicting explicit values under the same normalized key and scope with source references.
+    inputs: [facts]
+    outputs: [conflicting-facts]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: knowledge-freshness-reviewer
+    version: 1.0.0
+    path: skills/knowledge-freshness-reviewer/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare UTC calendar dates to an explicit review horizon. Future timestamps are separate.
+    inputs: [dated-evidence]
+    outputs: [stale-evidence]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: model-routing-advisor
+    version: 1.0.0
+    path: skills/model-routing-advisor/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Rank approved models satisfying all required capabilities by supplied estimated cost under an explicit budget.
+    inputs: [model-options]
+    outputs: [model-recommendation]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: security-checklist-reviewer
+    version: 1.0.0
+    path: skills/security-checklist-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Reconcile supplied mandatory controls with evidence. A reported pass without a reference stays unverified.
+    inputs: [control-evidence]
+    outputs: [control-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: wcag-reviewer
+    version: 1.0.0
+    path: skills/wcag-reviewer/SKILL.md
+    domain: accessibility
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Review supplied criterion results per page. Missing or unsupported checks remain open. No conformance certification.
+    inputs: [accessibility-evidence]
+    outputs: [accessibility-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: gdpr-checklist-reviewer
+    version: 1.0.0
+    path: skills/gdpr-checklist-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Track supplied privacy checklist evidence, owners and unresolved items per processing activity. No legal verdict.
+    inputs: [privacy-evidence]
+    outputs: [privacy-open-items]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: security-requirements-reviewer
+    version: 1.0.0
+    path: skills/security-requirements-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Check supplied control IDs for linked requirements, explicit expected outcomes and verification cases.
+    inputs: [control-requirements]
+    outputs: [control-trace]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: permission-matrix-reviewer
+    version: 1.0.0
+    path: skills/permission-matrix-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare approved and observed role-action grants in exported matrices. No requests or account changes.
+    inputs: [role-matrix]
+    outputs: [role-diff]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: mobile-permission-reviewer
+    version: 1.0.0
+    path: skills/mobile-permission-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare declared mobile permission names with reviewed feature rationales and recorded use.
+    inputs: [mobile-permissions]
+    outputs: [mobile-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: privacy-reviewer
+    version: 1.0.0
+    path: skills/privacy-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag fields without a stated purpose, retention period or designated owner. Use field metadata only.
+    inputs: [data-inventory]
+    outputs: [privacy-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: sensitive-data-reviewer
+    version: 1.0.0
+    path: skills/sensitive-data-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Flag possible email, credential field and long-number patterns by artifact index. Never return matched values.
+    inputs: [text-artifacts]
+    outputs: [sensitive-locations]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: log-privacy-reviewer
+    version: 1.0.0
+    path: skills/log-privacy-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find potentially sensitive log lines by pattern and return line numbers only. No completeness guarantee.
+    inputs: [log-text]
+    outputs: [privacy-locations]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: session-policy-reviewer
+    version: 1.0.0
+    path: skills/session-policy-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare configured idle and absolute timeouts with an explicit project policy in seconds.
+    inputs: [session-settings]
+    outputs: [session-gaps]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: authentication-flow-reviewer
+    version: 1.0.0
+    path: skills/authentication-flow-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Check recorded login, logout and protected-view events against an explicit signed-out initial state.
+    inputs: [authentication-trace]
+    outputs: [authentication-issues]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: dependency-report-reviewer
+    version: 1.0.0
+    path: skills/dependency-report-reviewer/SKILL.md
+    domain: security
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Summarize existing dependency scanner findings by severity and available remediation metadata. No scanning.
+    inputs: [dependency-findings]
+    outputs: [dependency-summary]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: bug-severity-classifier
+    version: 1.0.0
+    path: skills/bug-severity-classifier/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Propose impact severity from explicit data loss, blocked flow and workaround flags. Human triage required.
+    inputs: [defect-impact]
+    outputs: [severity-proposal]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: bug-priority-advisor
+    version: 1.0.0
+    path: skills/bug-priority-advisor/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Combine impact severity with explicit release blocking and reach. Use project triage for final priority.
+    inputs: [severity-proposal]
+    outputs: [priority-proposal]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: minimal-reproduction-designer
+    version: 1.0.0
+    path: skills/minimal-reproduction-designer/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Propose one-step omission experiments preserving mandatory setup and assertion steps. No replay or minimality claim.
+    inputs: [reproduction-steps]
+    outputs: [reduction-trials]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: root-cause-analyzer
+    version: 1.0.0
+    path: skills/root-cause-analyzer/SKILL.md
+    domain: defects
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Sort supplied hypotheses by supporting minus contrary evidence references and retain contradictions. No proof of causation.
+    inputs: [causal-evidence]
+    outputs: [cause-hypotheses]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: business-loss-analyzer
+    version: 1.0.0
+    path: skills/business-loss-analyzer/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compute scenario loss ranges using supplied exposure, incident fractions and unit costs in one currency.
+    inputs: [impact-inputs]
+    outputs: [loss-range]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: silent-failure-detector
+    version: 1.0.0
+    path: skills/silent-failure-detector/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find success messages contradicted by explicit persisted-state checks. Missing checks remain unknown.
+    inputs: [operation-evidence]
+    outputs: [silent-failures]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: performance-test-designer
+    version: 1.0.0
+    path: skills/performance-test-designer/SKILL.md
+    domain: performance
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Estimate steady-state request rates and concurrent requests for an approved workload model. No traffic generation.
+    inputs: [workload-profile]
+    outputs: [load-plan]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: ux-reviewer
+    version: 1.0.0
+    path: skills/ux-reviewer/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Summarize observed task completion, assisted success and mean completion time per task.
+    inputs: [usability-trials]
+    outputs: [usability-summary]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: empty-state-reviewer
+    version: 1.0.0
+    path: skills/empty-state-reviewer/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Review empty collection captures for explanations, next steps and contradictory loaders.
+    inputs: [empty-states]
+    outputs: [empty-findings]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: dark-mode-reviewer
+    version: 1.0.0
+    path: skills/dark-mode-reviewer/SKILL.md
+    domain: visual
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare measured light and dark contrast ratios per component using an explicit project threshold.
+    inputs: [theme-captures]
+    outputs: [theme-findings]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: qa-daily-assistant
+    version: 1.0.0
+    path: skills/qa-daily-assistant/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Separate completed, active, planned and blocked QA items for a daily update.
+    inputs: [work-items]
+    outputs: [daily-summary]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: qa-retrospective
+    version: 1.0.0
+    path: skills/qa-retrospective/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Cluster recorded blocker reasons by frequency and retain affected work IDs for review.
+    inputs: [work-items]
+    outputs: [retro-themes]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: ai-evaluation-designer
+    version: 1.0.0
+    path: skills/ai-evaluation-designer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Normalize positive rubric weights and derive per-dimension maximum contribution to a supplied threshold.
+    inputs: [grading-rubric]
+    outputs: [evaluation-plan]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: ai-test-designer
+    version: 1.0.0
+    path: skills/ai-test-designer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Derive baseline, whitespace invariance and missing-input review cases from labeled text examples.
+    inputs: [ai-examples]
+    outputs: [evaluation-cases]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: hallucination-reviewer
+    version: 1.0.0
+    path: skills/hallucination-reviewer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Check exact quote attribution and missing citations against supplied excerpts. No semantic truth judgment.
+    inputs: [claim-citations]
+    outputs: [grounding-gaps]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: ai-output-validator
+    version: 1.0.0
+    path: skills/ai-output-validator/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Check required top-level JSON field types and list unexpected keys separately.
+    inputs: [typed-object]
+    outputs: [output-violations]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: context-relevance-analyzer
+    version: 1.0.0
+    path: skills/context-relevance-analyzer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Rank context fragments by normalized query word coverage. Lexical overlap is only a retrieval hint.
+    inputs: [query-context]
+    outputs: [lexical-ranking]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: agent-trajectory-reviewer
+    version: 1.0.0
+    path: skills/agent-trajectory-reviewer/SKILL.md
+    domain: ai-testing
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Compare ordered planned and observed skill IDs and report the first divergence and unfinished suffix.
+    inputs: [plan-trace]
+    outputs: [trajectory-deviations]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: mission-postmortem
+    version: 1.0.0
+    path: skills/mission-postmortem/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Identify first interruption, preceding completed steps and later side effects requiring review.
+    inputs: [mission-events]
+    outputs: [mission-analysis]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: skill-reflection
+    version: 1.0.0
+    path: skills/skill-reflection/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Separate evidenced expected-versus-observed discrepancies from incomplete mission evidence. Do not assign blame.
+    inputs: [mission-analysis]
+    outputs: [reflection]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: lessons-learned-extractor
+    version: 1.0.0
+    path: skills/lessons-learned-extractor/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Draft a regression lesson only from a reviewable discrepancy with evidence. Publication requires independent review.
+    inputs: [reflection]
+    outputs: [lesson-drafts]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: skill-reviewer
+    version: 1.0.0
+    path: skills/skill-reviewer/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Review manifest paths, permission declarations and status for local isolated skills. Never grant trust.
+    inputs: [skill-metadata]
+    outputs: [metadata-review]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: workflow-designer
+    version: 1.0.0
+    path: skills/workflow-designer/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Draft a linear read-only workflow with type checks and final human review. No execution or publication.
+    inputs: [ordered-contracts]
+    outputs: [workflow-spec]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: knowledge-consolidator
+    version: 1.0.0
+    path: skills/knowledge-consolidator/SKILL.md
+    domain: self-improvement
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Consolidate equal scalar facts by scope and preserve each source. Contradictions stay separate.
+    inputs: [facts]
+    outputs: [consolidated-facts]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: bug-archaeologist
+    version: 1.0.0
+    path: skills/bug-archaeologist/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Retrieve past defects in changed areas and prioritize previously reopened cases.
+    inputs: [defect-history]
+    outputs: [historical-defects]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: historical-memory-tester
+    version: 1.0.0
+    path: skills/historical-memory-tester/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Extract linked regression test IDs for historical issues and show gaps without executing them.
+    inputs: [historical-defects]
+    outputs: [retest-proposals]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: regression-predictor
+    version: 1.0.0
+    path: skills/regression-predictor/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Rank changed areas by historical issue count plus reopened cases. Heuristic priority, not a probability.
+    inputs: [defect-history]
+    outputs: [historical-risk]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: invisible-requirements
+    version: 1.0.0
+    path: skills/invisible-requirements/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Generate clarification questions for undocumented cancellation, retry and offline behavior. No implied acceptance criteria.
+    inputs: [action-inventory]
+    outputs: [implicit-questions]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: what-if-analyzer
+    version: 1.0.0
+    path: skills/what-if-analyzer/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Combine process stages with hypothetical interruptions and prompt for recovery and persisted-state evidence.
+    inputs: [process-faults]
+    outputs: [fault-scenarios]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: quality-devils-advocate
+    version: 1.0.0
+    path: skills/quality-devils-advocate/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Challenge claims lacking references, counterexamples or explicit scope.
+    inputs: [review-claims]
+    outputs: [challenge-questions]
+    capabilities: [isolated_js]
+    side_effects: [read]
+  - id: unknown-unknowns-explorer
+    version: 1.0.0
+    path: skills/unknown-unknowns-explorer/SKILL.md
+    domain: exploration-profiles
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
+    description: Find missing intersections in supplied coverage dimensions. Cannot infer truly unknown behavior.
+    inputs: [coverage-dimensions]
+    outputs: [untested-intersections]
+    capabilities: [isolated_js]
+    side_effects: [read]
 workflows:
   - id: run-gherkin
     version: 1.1.0
@@ -146,6 +1814,51 @@ workflows:
   - id: compare-application-maps
     version: 1.0.0
     path: workflows/compare-application-maps.json
+  - id: review-requirements
+    version: 1.0.0
+    path: workflows/review-requirements.json
+  - id: risk-charters
+    version: 1.0.0
+    path: workflows/risk-charters.json
+  - id: audit-coverage
+    version: 1.0.0
+    path: workflows/audit-coverage.json
+  - id: release-review
+    version: 1.0.0
+    path: workflows/release-review.json
+  - id: draft-defects
+    version: 1.0.0
+    path: workflows/draft-defects.json
+  - id: design-api-checks
+    version: 1.0.0
+    path: workflows/design-api-checks.json
+  - id: review-patch
+    version: 1.0.0
+    path: workflows/review-patch.json
+  - id: design-story-tests
+    version: 1.0.0
+    path: workflows/design-story-tests.json
+  - id: review-skill-gaps
+    version: 1.0.0
+    path: workflows/review-skill-gaps.json
+  - id: review-interrupted-mission
+    version: 1.0.0
+    path: workflows/review-interrupted-mission.json
+  - id: review-workflow-draft
+    version: 1.0.0
+    path: workflows/review-workflow-draft.json
+  - id: historical-retest-plan
+    version: 1.0.0
+    path: workflows/historical-retest-plan.json
+  - id: cross-platform-parity
+    version: 1.0.0
+    path: workflows/cross-platform-parity.json
+  - id: digital-twin-tester
+    version: 1.0.0
+    path: workflows/digital-twin-tester.json
+  - id: ui-api-db-consistency
+    version: 1.0.0
+    path: workflows/ui-api-db-consistency.json
 runtime_actions:
   - id: orchestrator.approval-gate
     description: Pause the run and record a human decision.

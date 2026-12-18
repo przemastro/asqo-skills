@@ -1,0 +1,22 @@
+{
+  "id": "agent-permission-reviewer",
+  "version": "1.0.0",
+  "path": "skills/agent-permission-reviewer/SKILL.md",
+  "domain": "ai-testing",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Compare recorded operations against an exact allowed set and evidence of required approvals.",
+  "inputs": [
+    "permission-trace"
+  ],
+  "outputs": [
+    "permission-findings"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

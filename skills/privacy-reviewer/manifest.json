@@ -1,0 +1,22 @@
+{
+  "id": "privacy-reviewer",
+  "version": "1.0.0",
+  "path": "skills/privacy-reviewer/SKILL.md",
+  "domain": "security",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Flag fields without a stated purpose, retention period or designated owner. Use field metadata only.",
+  "inputs": [
+    "data-inventory"
+  ],
+  "outputs": [
+    "privacy-review"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "qa-estimator",
+  "version": "1.0.0",
+  "path": "skills/qa-estimator/SKILL.md",
+  "domain": "requirements",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Estimate QA hours using three-point PERT assumptions and explicit contingency. No inferred team velocity.",
+  "inputs": [
+    "task-estimates"
+  ],
+  "outputs": [
+    "effort-estimate"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

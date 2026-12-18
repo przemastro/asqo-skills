@@ -1,0 +1,22 @@
+{
+  "id": "smoke-suite-designer",
+  "version": "1.0.0",
+  "path": "skills/smoke-suite-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Select enabled smoke tags and critical-path tests. Report disabled matching cases.",
+  "inputs": [
+    "test-inventory"
+  ],
+  "outputs": [
+    "smoke-selection"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

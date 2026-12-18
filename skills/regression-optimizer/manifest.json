@@ -1,0 +1,22 @@
+{
+  "id": "regression-optimizer",
+  "version": "1.0.0",
+  "path": "skills/regression-optimizer/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Greedily maximize requirement coverage per duration, retaining mandatory tests and reporting missed IDs.",
+  "inputs": [
+    "test-inventory"
+  ],
+  "outputs": [
+    "optimized-suite"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

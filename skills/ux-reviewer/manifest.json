@@ -1,0 +1,22 @@
+{
+  "id": "ux-reviewer",
+  "version": "1.0.0",
+  "path": "skills/ux-reviewer/SKILL.md",
+  "domain": "visual",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Summarize observed task completion, assisted success and mean completion time per task.",
+  "inputs": [
+    "usability-trials"
+  ],
+  "outputs": [
+    "usability-summary"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "skill-evaluation",
+  "version": "1.0.0",
+  "path": "skills/skill-evaluation/SKILL.md",
+  "domain": "self-improvement",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Summarize manually graded trials per skill version and compute Wilson lower bounds. No promotion.",
+  "inputs": [
+    "skill-trials"
+  ],
+  "outputs": [
+    "skill-scores"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

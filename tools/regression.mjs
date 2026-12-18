@@ -14,6 +14,249 @@ const scenario=story.replace('#','Scenario:');
 const files=[{file:'search.feature',text:'Feature: Search\n@smoke\n'+scenario+'\n@regression\n'+scenario.replace('Search','Other')}];
 const snapshot={packageName:'qa.demo',screens:[{window:'Shop',labels:['Cart']}]};
 const inputs={
+  ...{
+  "stories": [
+    {
+      "file": "QA-1.md",
+      "text": "# QA-1 Cart\nAs a buyer I want a cart so that I can order\nGiven cart\nWhen I add an item\nThen the cart updates quickly\nLimit: 5\nLimit: 7\nDepends on: QA-2"
+    }
+  ],
+  "risk-register": {
+    "risks": [
+      {
+        "id": "cart",
+        "likelihood": 3,
+        "impact": 5
+      },
+      {
+        "id": "faq",
+        "likelihood": 1,
+        "impact": 2
+      }
+    ]
+  },
+  "test-inventory": {
+    "tests": [
+      {
+        "id": "a",
+        "tags": [
+          "smoke"
+        ],
+        "requirements": [
+          "R1"
+        ],
+        "duration": 2
+      },
+      {
+        "id": "b",
+        "tags": [
+          "sanity"
+        ],
+        "requirements": [
+          "R2"
+        ],
+        "duration": 4
+      },
+      {
+        "id": "c",
+        "tags": [
+          "regression"
+        ],
+        "requirements": [
+          "R1",
+          "R2"
+        ],
+        "duration": 5
+      }
+    ],
+    "requirements": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "changed": [
+      "R2"
+    ]
+  },
+  "release-evidence": {
+    "runs": [
+      {
+        "id": "a",
+        "result": "Pass",
+        "build": "1"
+      },
+      {
+        "id": "b",
+        "result": "Fail",
+        "build": "1"
+      }
+    ],
+    "required": [
+      "a",
+      "b",
+      "c"
+    ],
+    "blockers": []
+  },
+  "observed-checks": {
+    "checks": [
+      {
+        "id": "QA-1",
+        "steps": [
+          "open",
+          "add"
+        ],
+        "expected": "Cart 1",
+        "actual": "Cart 0",
+        "build": "b1",
+        "area": "cart",
+        "evidence": [
+          "img-1"
+        ]
+      }
+    ]
+  },
+  "openapi-document": {
+    "openapi": "3.0.3",
+    "paths": {
+      "/items": {
+        "get": {
+          "parameters": [
+            {
+              "in": "query",
+              "name": "q",
+              "required": true
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      }
+    }
+  },
+  "unified-diff": {
+    "patch": "diff --git a/a.js b/a.js\n--- a/a.js\n+++ b/a.js\n@@ -1 +1 @@\n-old\n+new"
+  },
+  "skill-needs": {
+    "skills": [
+      {
+        "id": "one",
+        "provides": [
+          "map"
+        ],
+        "allowed": true
+      },
+      {
+        "id": "two",
+        "provides": [
+          "plan"
+        ],
+        "allowed": false
+      }
+    ],
+    "required": [
+      "map",
+      "plan",
+      "run"
+    ]
+  },
+  "mission-events": {
+    "runId": "R",
+    "steps": [
+      {
+        "id": "s",
+        "status": "Failed",
+        "expected": "A",
+        "actual": "B",
+        "evidence": [
+          "e1"
+        ]
+      }
+    ]
+  },
+  "ordered-contracts": {
+    "skills": [
+      {
+        "id": "a",
+        "input": "x",
+        "output": "y",
+        "capabilities": []
+      }
+    ]
+  },
+  "defect-history": {
+    "changes": [
+      "cart"
+    ],
+    "defects": [
+      {
+        "id": "D",
+        "area": "cart",
+        "test": "T",
+        "fixed": "b1",
+        "reopened": true
+      }
+    ]
+  },
+  "platform-results": {
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "tests": [
+      {
+        "id": "T",
+        "results": {
+          "android": "Pass",
+          "ios": "Fail"
+        }
+      }
+    ]
+  },
+  "record-pair": {
+    "source": [
+      {
+        "id": "1",
+        "n": 5
+      }
+    ],
+    "target": [
+      {
+        "id": "1",
+        "n": 7
+      }
+    ],
+    "columns": [
+      "n"
+    ]
+  },
+  "layer-exports": {
+    "database": [
+      {
+        "id": "1",
+        "n": 5
+      }
+    ],
+    "ui": [
+      {
+        "id": "1",
+        "n": 5
+      }
+    ],
+    "api": [
+      {
+        "id": "1",
+        "n": 7
+      }
+    ],
+    "columns": [
+      "n"
+    ]
+  }
+},
   'map-pair':{baseline:snapshot,current:{...snapshot,screens:[{window:'Shop',labels:['Order']}]}},
   files:{files,scope:'Regression'},
   context:{files:[{file:'cart.md',text:'# Cart\nFrom 1 to 50'}]},
@@ -57,6 +300,10 @@ async function evaluate(doc,accept) {
       assert.equal(taps,1);
     } else {
       value=await invoke(code,id==='execution-reporter'?{rows:value}:value);
+      if(doc.id==='review-requirements'&&id==='refinement-assistant') {
+        assert.equal(value.stories[0].conflicts[0].key,'limit');
+        assert(value.questions.some(q=>q.lines.includes(5)));
+      }
       if(id==='business-flow-discovery') {
         assert.equal(value.flows[0].actions[0],'Cart');
         assert.equal(value.unvisited[0].label,'Help');

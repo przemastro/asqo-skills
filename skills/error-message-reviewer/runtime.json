@@ -1,0 +1,9 @@
+{
+  "id": "error-message-reviewer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "error-copy",
+  "output": "copy-hints",
+  "capabilities": []
+}

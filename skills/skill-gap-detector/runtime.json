@@ -1,0 +1,9 @@
+{
+  "id": "skill-gap-detector",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "skill-needs",
+  "output": "skill-gaps",
+  "capabilities": []
+}

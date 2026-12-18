@@ -1,0 +1,25 @@
+{
+  "id": "design-api-checks",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "openapi-analyzer",
+      "use": "openapi-analyzer",
+      "input": "openapi-document",
+      "output": "api-inventory"
+    },
+    {
+      "id": "api-test-designer",
+      "use": "api-test-designer",
+      "input": "api-inventory",
+      "output": "api-cases"
+    },
+    {
+      "id": "review",
+      "use": "orchestrator.approval-gate",
+      "input": "api-cases",
+      "output": "approved-api-cases",
+      "question": "Review findings, assumptions and unresolved issues before reuse."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ux-reviewer",
+  "version": "1.0.0",
+  "runtime": "isolated-js-v1",
+  "entry": "run.js",
+  "input": "usability-trials",
+  "output": "usability-summary",
+  "capabilities": []
+}

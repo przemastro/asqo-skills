@@ -1,0 +1,22 @@
+{
+  "id": "automation-candidate-selector",
+  "version": "1.0.0",
+  "path": "skills/automation-candidate-selector/SKILL.md",
+  "domain": "automation",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Rank projected effort savings for the supplied horizon including implementation and maintenance minutes.",
+  "inputs": [
+    "automation-estimates"
+  ],
+  "outputs": [
+    "automation-roi"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

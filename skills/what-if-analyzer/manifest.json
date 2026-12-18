@@ -1,0 +1,22 @@
+{
+  "id": "what-if-analyzer",
+  "version": "1.0.0",
+  "path": "skills/what-if-analyzer/SKILL.md",
+  "domain": "exploration-profiles",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Combine process stages with hypothetical interruptions and prompt for recovery and persisted-state evidence.",
+  "inputs": [
+    "process-faults"
+  ],
+  "outputs": [
+    "fault-scenarios"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}
