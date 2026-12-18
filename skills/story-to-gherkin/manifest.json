@@ -1,0 +1,22 @@
+{
+  "id": "story-to-gherkin",
+  "version": "1.1.0",
+  "path": "skills/story-to-gherkin/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Convert explicit Given, When and Then acceptance criteria to reviewable scenarios.",
+  "inputs": [
+    "stories"
+  ],
+  "outputs": [
+    "drafts"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

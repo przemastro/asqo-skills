@@ -1,0 +1,22 @@
+{
+  "id": "feature-reader",
+  "version": "2.0.0",
+  "path": "skills/feature-reader/SKILL.md",
+  "domain": "automation",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Select tagged scenarios for human review.",
+  "inputs": [
+    "files"
+  ],
+  "outputs": [
+    "scenarios"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

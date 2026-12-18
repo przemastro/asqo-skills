@@ -1,0 +1,22 @@
+{
+  "id": "test-plan-designer",
+  "version": "1.1.0",
+  "path": "skills/test-plan-designer/SKILL.md",
+  "domain": "test-design",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Convert application context and goals into a risk-based functional and non-functional test plan.",
+  "inputs": [
+    "context"
+  ],
+  "outputs": [
+    "plan"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

@@ -4,6 +4,10 @@ skills:
   - id: test-plan-designer
     version: 1.1.0
     path: skills/test-plan-designer/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
     description: Convert application context and goals into a risk-based functional and non-functional test plan.
     inputs: [context]
     outputs: [plan]
@@ -12,6 +16,10 @@ skills:
   - id: story-loader
     version: 1.1.0
     path: skills/story-loader/SKILL.md
+    domain: requirements
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
     description: Load Jira-style Markdown stories from the selected application repository or local files.
     inputs: [files]
     outputs: [stories]
@@ -20,6 +28,10 @@ skills:
   - id: story-to-gherkin
     version: 1.1.0
     path: skills/story-to-gherkin/SKILL.md
+    domain: test-design
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
     description: Convert explicit Given, When and Then acceptance criteria to reviewable scenarios.
     inputs: [stories]
     outputs: [drafts]
@@ -28,6 +40,10 @@ skills:
   - id: execution-reporter
     version: 1.0.1
     path: skills/execution-reporter/SKILL.md
+    domain: reporting
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
     description: Render verified execution records as an offline HTML report.
     inputs: [results]
     outputs: [report]
@@ -36,6 +52,10 @@ skills:
   - id: feature-reader
     version: 2.0.0
     path: skills/feature-reader/SKILL.md
+    domain: automation
+    kind: analysis
+    maturity: VALIDATED
+    mode: isolated-js-v1
     description: Select tagged scenarios for human review.
     inputs: [files]
     outputs: [scenarios]

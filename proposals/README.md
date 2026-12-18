@@ -1,6 +1,6 @@
 # Skill and workflow proposals
 
-Store improvement proposals here only after a run has produced evidence that supports the change. A proposal is not an active skill version.
+The backlog.csv inventory contains unimplemented ideas without run evidence. Store maintenance proposals here only after a run has produced evidence that supports the change. A proposal is not an active skill version.
 
 Each proposal should include:
 

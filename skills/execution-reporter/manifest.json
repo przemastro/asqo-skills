@@ -1,0 +1,22 @@
+{
+  "id": "execution-reporter",
+  "version": "1.0.1",
+  "path": "skills/execution-reporter/SKILL.md",
+  "domain": "reporting",
+  "kind": "analysis",
+  "maturity": "VALIDATED",
+  "mode": "isolated-js-v1",
+  "description": "Render verified execution records as an offline HTML report.",
+  "inputs": [
+    "results"
+  ],
+  "outputs": [
+    "report"
+  ],
+  "capabilities": [
+    "isolated_js"
+  ],
+  "side_effects": [
+    "read"
+  ]
+}

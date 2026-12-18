@@ -8,7 +8,7 @@ The Orchestrator reads these files, validates their contracts, and pins the exac
 
 - catalog.yaml — discoverable skills, workflows, and runtime actions.
 - skills/skill-name/SKILL.md — concise procedure, inputs, outputs, capabilities, and side-effect requirements.
-- workflows/*.yaml — levelled diagnostic and smoke-test plans.
+- workflows/*.json — executable plans. YAML files describe future designs.
 - schemas/ — contracts used by the source loader.
 - proposals/ — reviewed suggestions for future skill/workflow changes.
 
@@ -24,4 +24,8 @@ See the catalog.yaml file and the Orchestrator architecture contract at https://
 
 ## Android stories
 
-`workflows/android-stories.json` describes the five stages. Each executable skill has a runtime.json contract and a run.js entry. Android actions require review and a separate launch. Start Szlak QA 0.2.0 in the foreground on its default route. The first runner supports QA-101 and QA-102. Unstructured prose and arbitrary UI actions are unsupported. Reports and features are downloaded explicitly. Runtime modules receive no GitHub credentials.
+`workflows/android-stories.json` describes the five stages. Each executable skill has a runtime.json contract and a run.js entry. Android actions require review and a separate launch. Start a compatible Szlak QA build in the foreground on its default route. The first runner supports QA-101 and QA-102. Unstructured prose and arbitrary UI actions are unsupported. Reports and features are downloaded explicitly. Runtime modules receive no GitHub credentials.
+
+## Package 0
+
+See [contracts, lifecycle and audit](FOUNDATION.md) and the [design backlog](proposals/backlog.csv). Run `node tools/validate.mjs` and `node --test` before publishing.
