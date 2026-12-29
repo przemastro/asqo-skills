@@ -33,6 +33,8 @@ test('risk draft uses labels, bounds and coverage without inventing acceptance',
 });
 test('report keeps uncertainty and tolerates missing optional fields',async()=>{
  const html=await run('execution-reporter',{rows:[{result:'Inconclusive',scenario:'Scenario: <A>'}]});
+ assert.match(html,/^<!doctype html><html lang="en">/);
+ assert.match(html,/Content-Security-Policy.*default-src &apos;none&apos;/);
  assert.match(html,/Inconclusive/);assert.doesNotMatch(html,/undefined|<A>/);
  await assert.rejects(run('execution-reporter',{rows:[{}]}));
 });
