@@ -2687,7 +2687,7 @@
         "save": "Save"
       },
       "target": {
-        "title": "Koszyk {m}",
+        "title": "Basket {m}",
         "extra": "x"
       }
     },
@@ -2709,7 +2709,7 @@
         "save": "Save"
       },
       "target": {
-        "title": "Koszyk {m}",
+        "title": "Basket {m}",
         "extra": "x"
       }
     },

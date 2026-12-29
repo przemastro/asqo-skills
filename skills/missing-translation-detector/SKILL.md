@@ -16,7 +16,7 @@ Input `locale-pair` → output `locale-gaps`. Local computation only. Review fin
     "save": "Save"
   },
   "target": {
-    "title": "Koszyk {m}",
+    "title": "Basket {m}",
     "extra": "x"
   }
 }

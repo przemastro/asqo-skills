@@ -16,7 +16,7 @@ Input `locale-pair` → output `locale-review`. Local computation only. Review f
     "save": "Save"
   },
   "target": {
-    "title": "Koszyk {m}",
+    "title": "Basket {m}",
     "extra": "x"
   }
 }

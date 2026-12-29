@@ -45,3 +45,16 @@ test('zero-width domain has exactly three boundary probes',async()=>{
  const {cases}=await run('boundary-value-analyzer',{min:-1,max:-1});
  assert.deepEqual(structuredClone(cases),[{value:-2,valid:false},{value:-1,valid:true},{value:0,valid:false}]);
 });
+
+test('refinement prompts use English and preserve quoted evidence',async()=>{
+ const story={id:'QA-1',lines:[{n:1,text:'Response time'}],blockers:[],
+  conflicts:[{key:'limit',values:[{line:1},{line:2}]}],ambiguities:[{text:'Quickly',n:3}],
+  gaps:['negative path'],depends:['QA-2']};
+ const {questions}=await run('refinement-assistant',{stories:[story]});
+ assert.deepEqual(Array.from(questions,q=>q.question),[
+  'Which value applies to limit and under what conditions?',
+  'Which measurable criterion should replace “Quickly”?',
+  'What information would resolve the gap “negative path”?',
+  'Which behaviours depend on QA-2?'
+ ]);
+});
