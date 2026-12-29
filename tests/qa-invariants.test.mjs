@@ -24,7 +24,7 @@ test('review Polish stories with a cyclic dependency without infinite traversal'
  assert.equal(value.stories[0].ambiguities[0].n,5);
  assert.equal(value.cycles.length,1);
  assert.equal(value.impact[0].affected.length,1);
- assert(value.questions.some(q=>q.lines.includes(5)));
+ assert(value.questions.some(q=>q.lines.includes(5)&&q.question.startsWith('Which measurable criterion')));
 });
 test('release recommendations never authorize production and unknown mandatory outcomes block',async()=>{
  for(const result of ['Skipped','Inconclusive','Fail','Pass']){

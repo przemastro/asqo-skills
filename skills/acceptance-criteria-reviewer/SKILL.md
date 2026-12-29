@@ -1,6 +1,6 @@
 ---
 name: acceptance-criteria-reviewer
-description: Check ordered Given When Then or Zakładając Kiedy Wtedy groups. Flag missing steps and preserve source lines.
+description: Check ordered Given, When and Then groups in English or Polish. Flag missing steps and preserve source lines.
 ---
 
 # acceptance-criteria-reviewer

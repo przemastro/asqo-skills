@@ -1,6 +1,6 @@
 ---
 name: refinement-assistant
-description: Build evidence-linked refinement questions in Polish from gaps, conflicts, vague wording and dependencies.
+description: Build evidence-linked refinement questions in English from gaps, conflicts, vague wording and dependencies.
 ---
 
 # refinement-assistant

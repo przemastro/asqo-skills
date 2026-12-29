@@ -41,12 +41,12 @@ Example comparison input
 
 ```json
 {
-  "baseline": {"packageName":"pl.asqo.trails","screens":[{"window":"Plan","labels":["Start","Cel"]}]},
-  "current": {"packageName":"pl.asqo.trails","screens":[{"window":"Plan","labels":["Start","Cel","Tempo"]}]}
+  "baseline": {"packageName":"pl.asqo.trails","screens":[{"window":"Plan","labels":["Start","Goal"]}]},
+  "current": {"packageName":"pl.asqo.trails","screens":[{"window":"Plan","labels":["Start","Goal","Pace"]}]}
 }
 ```
 
-The example shows Tempo as an added label. Missing coverage sets partial to true. Use viewKey for stable screen identity when available. Multiple different screens sharing one window can remain ambiguous. A missing observation alone does not establish a regression.
+The example shows Pace as an added label. Missing coverage sets partial to true. Use viewKey for stable screen identity when available. Multiple different screens sharing one window can remain ambiguous. A missing observation alone does not establish a regression.
 
 Graph nodes group observations by window, optional viewKey and normalized labels. Dynamic text may split a view. Identical labels can merge views. Unvisited means an observed control with no linked tap. Unconfirmed means a tap lacked a supported destination. Unknown means the control inventory was unavailable, as with legacy label-only exports. Observed controls can include off-screen items. Flows and dead ends are review candidates, never confirmed defects. The graph records a trace, not all possible routes.
 
@@ -64,7 +64,7 @@ Start with review-requirements in Custom workflow. Supply a JSON array, for exam
 [
   {
     "file": "QA-1.md",
-    "text": "# QA-1 Koszyk\nJako klient chcę kupić, aby dostać przesyłkę\nZakładając pusty koszyk\nKiedy dodam produkt\nWtedy wynik pojawia się szybko\nLimit: 5\nLimit: 7"
+    "text": "# QA-1 Cart\nAs a customer I want to order so that I can receive the package\nGiven an empty cart\nWhen I add an item\nThen the result appears quickly\nLimit: 5\nLimit: 7"
   }
 ]
 ```

@@ -67,15 +67,15 @@ All entries below run offline. Use the example input in each linked instruction.
 | Skill | Input | Output | Scope |
 |---|---|---|---|
 | [story-analysis](skills/story-analysis/SKILL.md) | stories | story-review | Parse English or Polish stories and preserve line evidence, actor, goal and benefit when explicit. |
-| [acceptance-criteria-reviewer](skills/acceptance-criteria-reviewer/SKILL.md) | story-review | criteria-review | Check ordered Given When Then or Zakładając Kiedy Wtedy groups. Flag missing steps and preserve source lines. |
+| [acceptance-criteria-reviewer](skills/acceptance-criteria-reviewer/SKILL.md) | story-review | criteria-review | Check ordered Given, When and Then groups in English or Polish. Flag missing steps and preserve source lines. |
 | [requirements-gap-detector](skills/requirements-gap-detector/SKILL.md) | criteria-review | gap-review | Flag absent actor, goal, acceptance criteria, missing outcomes and negative paths for clarification. |
 | [ambiguity-detector](skills/ambiguity-detector/SKILL.md) | gap-review | ambiguity-review | Highlight vague English and Polish wording by line number. Matches are review hints. |
 | [requirements-conflict-detector](skills/requirements-conflict-detector/SKILL.md) | ambiguity-review | conflict-review | Find incompatible values for repeated equals or colon assignments inside a story. Check context manually. |
 | [business-rules-extractor](skills/business-rules-extractor/SKILL.md) | conflict-review | rules-review | Extract explicit obligations, conditions, assignments and outcomes with original wording. |
-| [dependency-analyzer](skills/dependency-analyzer/SKILL.md) | rules-review | dependency-review | Link explicit Depends on or Zależy od lines to issue IDs and report external references and cycles. |
+| [dependency-analyzer](skills/dependency-analyzer/SKILL.md) | rules-review | dependency-review | Link explicit dependency declarations in English or Polish to issue IDs and report external references and cycles. |
 | [impact-analyzer](skills/impact-analyzer/SKILL.md) | dependency-review | impact-review | Compute transitive downstream story impact per changed dependency including external IDs. |
 | [testability-reviewer](skills/testability-reviewer/SKILL.md) | impact-review | testability-review | Identify missing observable outcomes, unresolved ambiguity and conflicting expectations for each story. |
-| [refinement-assistant](skills/refinement-assistant/SKILL.md) | testability-review | refinement-report | Build evidence-linked refinement questions in Polish from gaps, conflicts, vague wording and dependencies. |
+| [refinement-assistant](skills/refinement-assistant/SKILL.md) | testability-review | refinement-report | Build evidence-linked refinement questions in English from gaps, conflicts, vague wording and dependencies. |
 | [qa-estimator](skills/qa-estimator/SKILL.md) | task-estimates | effort-estimate | Estimate QA hours using three-point PERT assumptions and explicit contingency. No inferred team velocity. |
 | [boundary-value-analyzer](skills/boundary-value-analyzer/SKILL.md) | integer-range | boundaries | Produce three-point boundary values for inclusive integer limits. |
 | [equivalence-partitioner](skills/equivalence-partitioner/SKILL.md) | integer-range | partitions | Partition integers into below, inside and above an inclusive range. |

@@ -1,6 +1,6 @@
 ---
 name: dependency-analyzer
-description: Link explicit Depends on or Zależy od lines to issue IDs and report external references and cycles.
+description: Link explicit dependency declarations in English or Polish to issue IDs and report external references and cycles.
 ---
 
 # dependency-analyzer

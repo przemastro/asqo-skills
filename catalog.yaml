@@ -140,7 +140,7 @@ skills:
     kind: analysis
     maturity: VALIDATED
     mode: isolated-js-v1
-    description: Check ordered Given When Then or Zakładając Kiedy Wtedy groups. Flag missing steps and preserve source lines.
+    description: Check ordered Given, When and Then groups in English or Polish. Flag missing steps and preserve source lines.
     inputs: [story-review]
     outputs: [criteria-review]
     capabilities: [isolated_js]
@@ -200,7 +200,7 @@ skills:
     kind: analysis
     maturity: VALIDATED
     mode: isolated-js-v1
-    description: Link explicit Depends on or Zależy od lines to issue IDs and report external references and cycles.
+    description: Link explicit dependency declarations in English or Polish to issue IDs and report external references and cycles.
     inputs: [rules-review]
     outputs: [dependency-review]
     capabilities: [isolated_js]
@@ -236,7 +236,7 @@ skills:
     kind: analysis
     maturity: VALIDATED
     mode: isolated-js-v1
-    description: Build evidence-linked refinement questions in Polish from gaps, conflicts, vague wording and dependencies.
+    description: Build evidence-linked refinement questions in English from gaps, conflicts, vague wording and dependencies.
     inputs: [testability-review]
     outputs: [refinement-report]
     capabilities: [isolated_js]

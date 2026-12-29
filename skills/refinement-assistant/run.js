@@ -22,10 +22,10 @@ function evaluate(d){
  for(const s of stories(d)){
   if(!Array.isArray(s.blockers))throw Error('Missing testability review');
   const ask=(question,lines=[])=>questions.push({id:s.id,question,lines});
-  for(const c of s.conflicts)ask('Która wartość jest właściwa dla pola '+c.key+' i w jakich warunkach?',c.values.map(v=>v.line));
-  for(const l of s.ambiguities)ask('Jakim mierzalnym kryterium zastąpić „'+l.text+'”?',[l.n]);
-  for(const gap of s.gaps)ask('Jak uzupełnić wymaganie „'+gap+'”?');
-  for(const id of s.depends)ask('Które zachowania zależą od '+id+'?');
+  for(const c of s.conflicts)ask('Which value applies to '+c.key+' and under what conditions?',c.values.map(v=>v.line));
+  for(const l of s.ambiguities)ask('Which measurable criterion should replace “'+l.text+'”?',[l.n]);
+  for(const gap of s.gaps)ask('What information would resolve the gap “'+gap+'”?');
+  for(const id of s.depends)ask('Which behaviours depend on '+id+'?');
  }
  return {...d,questions};
 }
